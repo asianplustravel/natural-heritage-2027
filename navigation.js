@@ -3,6 +3,7 @@ const tripSections = [
   ['home','Home'],
   ['flights','Flights'],
   ['itinerary','Itinerary'],
+  ['gallery','Photo Gallery'],
   ['hotels','Hotels'],
   ['video','Tour video'],
   ['presentation','Tour slides'],
