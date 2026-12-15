@@ -58,7 +58,7 @@ function goToSection(){
   target.focus({preventScroll:true})
   target.scrollIntoView({block:'start'})
 }
-bar.addEventListener('click',e=>{
+for(const area of [bar,document.querySelector('#quick-access')])area.addEventListener('click',e=>{
   const link=e.target.closest('a[href^="#"]')
   if(!link)return
   e.preventDefault()

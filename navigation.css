@@ -68,11 +68,7 @@
   #deck .bar{gap:4px}
   #deck .bar button{font-size:14px;padding:6px 8px}
 }
-.rosterLink{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;padding:16px;background:#fbecde;border-radius:14px;margin-bottom:30px;text-align:center}
-.rosterLink a{background:#85061a;color:white;border-radius:30px;padding:11px 24px;font-weight:600}
 @media screen and (min-width:1101px) and (max-width:1280px){header{padding-inline:3%;gap:10px}#primaryLinks,#tripMenu{gap:14px;font-size:15px}header .actions{gap:10px;font-size:14px}}
-@media print{.rosterLink{display:none}}
-.rosterLink{margin:30px 0 0}
 #gallery{border-top:1px solid #dec8b9;margin-top:38px;padding-top:14px}
 .albums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .albums a{display:block;background:white;border:1px solid #e8d7cd;border-radius:15px;overflow:hidden;padding-bottom:17px}
@@ -105,3 +101,15 @@
 @media(max-width:410px){.arrivalFields dl{grid-template-columns:1fr}}
 @media print{.arrivalLink{display:none}}
 .hotelPhone{display:inline-block;padding:9px 0 2px;color:#85061a;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media screen{
+ #quick-access{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 38px}
+ #quick-access a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:82px;padding:12px 6px;border:1px solid #ead5bd;border-radius:14px;background:#fbefdf;color:#85061a;font-size:18px;font-weight:650;text-align:center}
+ #quick-access svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ #quick-access a:hover,#quick-access a:focus-visible{background:#85061a;color:#fff1cd;text-decoration:none}
+ #quick-access a:focus-visible{outline:3px solid #c1822a;outline-offset:3px}
+}
+@media screen and (max-width:840px){
+ #quick-access{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
+ #quick-access a{flex-direction:column;gap:6px;font-size:17px;line-height:1.25;min-height:92px}
+}
+@media print{#quick-access{display:none}}
