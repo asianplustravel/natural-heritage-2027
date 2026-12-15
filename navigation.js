@@ -1,4 +1,4 @@
-/* Add [section ID, label] here. Items after the first four appear in More. */
+/* Add [section ID, label] here. Items after the first five appear in More. */
 const tripSections = [
   ['home','Home'],
   ['flights','Flights'],
@@ -22,6 +22,10 @@ const entries = tripSections.filter(([id])=>document.getElementById(id)).map(([i
   link.textContent = label
   return link
 })
+const rosterLink=document.createElement('a')
+rosterLink.href='van-room.html'
+rosterLink.textContent='Van & Room List'
+entries.splice(3,0,rosterLink)
 function setOpen(open){
   toggle.setAttribute('aria-expanded',String(open))
   panel.hidden = !open
@@ -29,7 +33,7 @@ function setOpen(open){
 function layoutMenu(){
   setOpen(false)
   toggle.querySelector('span').textContent = compact.matches ? 'Menu' : 'More'
-  entries.forEach((link,i)=>(compact.matches || i>=4 ? panel : primary).append(link))
+  entries.forEach((link,i)=>(compact.matches || i>=5 ? panel : primary).append(link))
   ;(compact.matches ? panel : bar).append(actions)
   toggle.hidden = !panel.children.length
 }
