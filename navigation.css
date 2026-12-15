@@ -72,3 +72,4 @@
 .rosterLink a{background:#85061a;color:white;border-radius:30px;padding:11px 24px;font-weight:600}
 @media screen and (min-width:1101px) and (max-width:1280px){header{padding-inline:3%;gap:10px}#primaryLinks,#tripMenu{gap:14px;font-size:15px}header .actions{gap:10px;font-size:14px}}
 @media print{.rosterLink{display:none}}
+.rosterLink{margin:30px 0 0}
