@@ -68,3 +68,29 @@ bar.addEventListener('click',e=>{
 })
 window.addEventListener('hashchange',goToSection)
 if(location.hash)goToSection()
+document.querySelector('.arrivalLink').addEventListener('click',e=>{
+  e.preventDefault()
+  if(location.hash!=='#hotels')history.pushState(null,'','#hotels')
+  goToSection()
+})
+document.querySelectorAll('.copyStay').forEach(button=>{
+  const stay=button.closest('.stay')
+  const hotel=stay.querySelector('strong').textContent
+  const address=stay.querySelector('address')
+  const status=stay.querySelector('output')
+  button.setAttribute('aria-label','Copy address for '+hotel)
+  button.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(hotel+', '+address.textContent)
+      status.textContent='Address copied'
+    }catch{
+      const selection=window.getSelection()
+      const range=document.createRange()
+      range.setStartBefore(stay.querySelector('strong'))
+      range.setEndAfter(address)
+      selection.removeAllRanges()
+      selection.addRange(range)
+      status.textContent='Select Copy to save this address.'
+    }
+  }
+})
