@@ -40,4 +40,4 @@ for(const [area,img] of [[presentation,preview],[deck,slide]]){
     }
   },{passive:false})
 }
-display(1)
+if(!document.documentElement.hasAttribute('data-saved-copy'))display(1)

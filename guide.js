@@ -20,7 +20,7 @@ one('#home').style.setProperty('--art','url("'+asset(trip.art)+'")')
 write('#cover','<small>'+range(0,days.length-1)+'</small><h1>'+esc(trip.title)+'<i>'+esc(trip.subtitle)+'</i></h1>'+days.length+' days &nbsp;·&nbsp; '+(days.length-1)+' nights &nbsp; / &nbsp; '+esc(trip.route))
 all('a[href="#pdf"]').forEach(a=>a.href=asset(trip.pdf))
 if(!trip.video)one('#video').hidden=true
-if(trip.video)one('#video iframe').src='https://www.youtube-nocookie.com/embed/'+trip.video+'?start=0&playsinline=1&rel=0'
+if(trip.video&&!document.documentElement.hasAttribute('data-saved-copy')&&navigator.onLine)one('#video iframe').src='https://www.youtube-nocookie.com/embed/'+trip.video+'?start=0&playsinline=1&rel=0'
 one('#video iframe').title=trip.title+' '+trip.subtitle
 one('.videoIntro p').textContent=trip.videoIntro
 one('.videoIntro a').href='https://www.youtube.com/watch?v='+trip.video+'&t=0s'
@@ -68,9 +68,43 @@ function show(i){
  write('#brief','<div class="briefHead"><small>Daily Briefing</small><span>Day '+(i+1)+' of '+days.length+'</span></div><h3>'+when(i)+'</h3>'+(b.notice&&b.updated?'<p class="notice">'+esc(b.notice)+'</p>':'')+
  fields([['Meeting point',b.meeting||(i===0?trip.meeting:'')||pending],['Departure time',b.departure||pending],['Key activities',b.highlights],['Meals',d.meals.join(' · ')],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<a href="#details">Full itinerary for Day '+(i+1)+' ↓</a>')
 }
-all('.dates button').forEach((el,i)=>el.onclick=()=>show(i))
-all('[data-today]').forEach(el=>el.addEventListener('click',()=>{show(clampDay(todayIndex()));if(el.tagName==='BUTTON')one('#itinerary').scrollIntoView()}))
-show(clampDay(todayIndex()))
+let activePlan='today',selectedDay=0,calendarDay=todayIndex()
+function choosePlan(mode,index,now=todayIndex()){
+ activePlan=mode
+ calendarDay=now
+ const desired=mode==='today'?now:mode==='tomorrow'?now+1:index
+ selectedDay=clampDay(desired)
+ show(selectedDay)
+ const message=one('#planMessage')
+ message.replaceChildren()
+ if(mode==='tomorrow'){
+  if(desired<0)message.textContent='No tour tomorrow. Previewing Day 1, '+when(0)+'.'
+  else if(desired>=days.length)message.textContent='No tour tomorrow. The last day is '+when(days.length-1)+'. Showing the final day.'
+  else message.textContent='Tomorrow · '+when(selectedDay)+' · '+days[selectedDay].place
+ }
+ if(mode==='today'&&(now<0||now>=days.length))message.textContent=now<0?'Previewing the first day of your trip.':'Showing the last day of your trip.'
+ if(selectedDay<days.length-1){
+  const next=document.createElement('button')
+  next.type='button'
+  next.textContent='Next day · '+fmt(selectedDay+1)+' →'
+  next.onclick=()=>choosePlan('date',selectedDay+1)
+  message.append(next)
+ }
+ message.hidden=!message.textContent
+ for(const btn of all('.planActions button'))btn.setAttribute('aria-pressed',String(btn.dataset.plan===mode))
+}
+all('.dates button').forEach((el,i)=>el.onclick=()=>choosePlan('date',i))
+all('[data-plan]').forEach(el=>el.addEventListener('click',()=>{
+ choosePlan(el.dataset.plan)
+ if(el.tagName==='BUTTON')one('#itinerary').scrollIntoView({block:'start'})
+}))
+choosePlan('today')
+function checkDay(){
+ if(todayIndex()!==calendarDay)choosePlan(activePlan,selectedDay)
+}
+document.addEventListener('visibilitychange',checkDay)
+window.addEventListener('pageshow',checkDay)
+setInterval(checkDay,60000)
 
 document.body.dataset.print=document.title+' · '+range(0,days.length-1)
 

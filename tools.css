@@ -1,0 +1,90 @@
+@media screen{
+ :root{--reading:1;scroll-padding-bottom:92px}
+ #tripTools{position:fixed;z-index:9;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:2.5vw;display:flex;align-items:center;gap:3px;background:#fffaf4;color:var(--wine);border:1px solid #d8bbaa;border-radius:40px;padding:5px;box-shadow:0 4px 24px #4a081637;font:600 16px/1.15 system-ui,sans-serif}
+ #tripTools button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:46px;min-height:46px;padding:0 10px;border-radius:32px}
+ #tripTools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #tripTools #smaller{font-size:18px}
+ #tripTools #larger{font-size:22px}
+ #tripTools button:not(:disabled):hover,#tripTools button:focus-visible{background:#f7e6d7}
+ #tripTools button:disabled{opacity:.48;cursor:default}
+ #tripTools #helpOpen{background:var(--wine);color:white;padding:0 17px}
+ #tripTools #helpOpen:hover{background:#610617}
+ #offlineOpen:before{content:"";height:22px;width:1px;background:#d9b8ae;margin-right:6px}
+ #tripTools #offlineOpen.ready{color:#195d44}
+ #tripTools #offlineOpen.ready svg{display:none}
+ #tripTools #offlineOpen.ready span:before{content:'✓ '}
+ #scaleFeedback{position:absolute;bottom:calc(100% + 8px);left:8px;background:#44131e;color:white;border-radius:14px;padding:10px 16px}
+ footer.footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ #menuPanel{max-height:calc(100dvh - var(--top-gap) - 76px)}
+ .toolSheet{width:min(94vw,540px);max-height:90dvh;padding:clamp(16px,4vw,28px);background:var(--paper);color:#36191a;border-radius:22px;font-size:calc(17px * var(--reading));line-height:1.5;overscroll-behavior:contain}
+ .sheetTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .sheetTitle h2{font:normal clamp(26px,4vw,36px)/1.1 Georgia;letter-spacing:-.03em;margin:0;color:var(--wine)}
+ .toolSheet button,.toolSheet a{display:flex;align-items:center;justify-content:center;min-height:46px;font:600 1em/1.3 system-ui;color:var(--wine);text-align:center}
+ .toolSheet button{border-color:#bd978c}
+ .toolSheet p{font:inherit;text-align:left;margin:16px 0}
+ .toolSheet a{text-decoration:underline;text-underline-offset:4px}
+ .toolSheet #saveTrip,#urgentCalls a{background:var(--wine);color:white;width:100%;border:0;min-height:54px;border-radius:14px;text-decoration:none}
+ #urgentCalls .calls{display:grid;grid-template-columns:1fr;gap:10px}
+ #urgentCalls .calls a{flex-direction:row;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ #officeCall a{margin:14px 0}
+ #offlineNote{border-left:3px solid var(--wine);background:#faeddb;padding:12px}
+ #offlineNote.good{background:#e2f1e9;border-color:#305f49}
+ #offlinePdf{margin-top:8px}
+ #connectionNote{padding:12px 5%;background:#fbebcd;color:#5f271e;font-weight:600;text-align:center}
+ #tripTools button:focus-visible,.toolSheet :focus-visible{outline:3px solid #287ca3;outline-offset:2px}
+ #itinerary .bar{flex-wrap:wrap;gap:10px}
+ .planActions{display:flex;flex-wrap:wrap;gap:8px}
+ .planActions button[aria-pressed=true]{color:white;background:var(--wine)}
+ .shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #planMessage{background:#f8ecdd;border-left:4px solid var(--wine);padding:12px 16px;margin:10px 0}
+ #planMessage button{margin-left:8px;text-decoration:underline;min-height:44px;color:var(--wine);font-weight:650}
+ html[data-reading] main,html[data-reading] footer.footer{font-size:calc(18px * var(--reading));overflow-wrap:anywhere}
+ html[data-reading] main :is(p,li,dt,dd,summary,td,th,aside,address,.pill,.flight,.hotelPhone,.hotelTools a,.copyStay,.stayBody strong,.albums strong,.calls a,.directory a,.shortcuts a,#quick-access a,.careLinks a,.hotelImages button span,.dates button,.dates strong,.briefHead span,.source,.routeBox summary,h4,.travelLink){font-size:calc(18px * var(--reading))!important;line-height:1.5}
+ html[data-reading] main :is(small,b,.albums small),html[data-reading] .footer-bottom{font-size:calc(16px * var(--reading))!important}
+ html[data-reading] #brief dl div,html[data-reading] #transfer dl div{grid-template-columns:1fr;gap:4px}
+ html[data-reading] .calls a,html[data-reading] .slideHeading{flex-wrap:wrap}
+ html[data-reading] .dates{grid-template-columns:repeat(auto-fit,minmax(102px,1fr))}
+ html[data-reading] .calls a{flex-direction:column}
+ html[data-reading] #hotels .stay{grid-template-columns:minmax(0,1fr)}
+ html[data-reading] .hotelImages{grid-column:1;grid-row:auto}
+ html[data-reading] article{display:block}
+ html[data-reading] article img{position:static;max-height:360px}
+ html[data-reading] .footer-top{grid-template-columns:1fr}
+ html[data-reading] .footer .brand,html[data-reading] .footer-social{grid-column:auto}
+ html[data-reading] .footer-top a{overflow-wrap:anywhere}
+ html[data-reading] .social-icons a{font-size:24px}
+ html[data-reading] .footer-bottom{flex-wrap:wrap}
+ html[data-reading] .arrivalFields dl{grid-template-columns:1fr}
+ html[data-reading] .arrivalFields dl div{grid-column:1}
+ @media(max-width:900px){
+  .shortcuts,html[data-reading] #quick-access{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tripTools{right:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 10px)}
+  #tripTools button{padding:0 6px;min-width:44px}
+  #tripTools #helpOpen{padding:0 11px}
+  .shortcuts a{padding:10px 6px;font-size:16px}
+  .planActions{width:100%;margin-bottom:6px}
+  .planActions .pill{flex:1 1 130px;padding:10px 6px}
+  html[data-reading] .careLinks{grid-template-columns:1fr}
+ }
+ @media(max-width:480px){
+  #tripTools{font-size:15px;gap:0}
+  #tripTools #offlineOpen svg,#offlineOpen:before{display:none}
+  #tripTools #offlineOpen{padding-inline:9px}
+  #tripTools #helpOpen{padding-inline:10px}
+  html[data-reading] #quick-access,html[data-reading] .shortcuts{grid-template-columns:1fr}
+ }
+ @media(max-width:349px){
+  #tripTools #helpOpen svg{display:none}
+  #tripTools{font-size:14px}
+  #tripTools #offlineOpen{padding:0 5px}
+  #tripTools #offlineOpen.ready span:before{content:''}
+  .shortcuts{grid-template-columns:1fr}
+ }
+ @media(max-width:290px){
+  #tripTools{display:grid;grid-template-columns:44px 44px 1fr;border-radius:18px}
+  #tripTools #helpOpen{grid-column:1/-1}
+  footer.footer{padding-bottom:120px}
+  html{scroll-padding-bottom:120px}
+ }
+}
+@media print{#tripTools,.toolSheet,#connectionNote,.planActions,#planMessage{display:none!important}}

@@ -31,7 +31,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 @media(max-width:700px){footer.footer{padding-top:38px}.footer-top{grid-template-columns:1fr;gap:24px;padding-bottom:30px}.footer .brand,.footer-social{grid-column:1/-1}.footer .brand{max-width:165px}.footer-top>div{gap:14px}.footer-bottom{flex-wrap:wrap}}
 @media print{footer.footer{display:none}}
 </style><link rel="stylesheet" href="navigation.css">
-<link rel="stylesheet" href="guide.css?v=hotel1"><meta name="robots" content="noindex,nofollow"></head><body><div class="sakura margins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<link rel="stylesheet" href="guide.css?v=hotel1"><link rel="stylesheet" href="tools.css?v=1"><meta name="robots" content="noindex,nofollow"></head><body><div class="sakura margins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="apt-logo-offwhite.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
 <nav id="tripMenu" aria-label="Trip navigation">
@@ -41,7 +41,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 </nav>
 <div class="actions"><a href="#pdf" target="_blank" rel="noopener">Full program (PDF)</a><button id="openSlides">View slides</button></div>
 </header>
-<section id="home"><div class="sakura blossoms" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="cover"></div></section><main><div id="video" aria-labelledby="videoTitle">
+<div id="connectionNote" role="status" hidden></div><section id="home"><div class="sakura blossoms" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="cover"></div></section><main><div id="video" aria-labelledby="videoTitle">
 <div class="videoIntro"><small>Asian Plus Travel Thailand</small><h2 id="videoTitle">Tour video</h2>
 <p></p>
 <a href="#watch" target="_blank" rel="noopener">Watch on YouTube</a></div>
@@ -59,16 +59,16 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <a href="#gallery"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 6"/></svg>Gallery</a>
 </nav>
 <nav class="shortcuts" aria-label="Travel shortcuts">
-<a href="#itinerary" data-today>Today’s Plan</a><a href="#essentials">Before You Go</a><a class="urgent" href="#safety">Emergency Help</a>
+<a href="#itinerary" data-plan="today">Today’s Plan</a><a href="#itinerary" data-plan="tomorrow">Tomorrow’s Plan</a><a href="#essentials">Before You Go</a><a class="urgent" href="#safety">Emergency Help</a>
 </nav>
 <div id="trip-info" class="block"><small>At a glance</small><h2>Trip Info</h2><p>Travelling at your own pace? <a class="travelLink" href="#care">Comfort &amp; Care</a></p>
 <nav class="directory" aria-label="Trip information"><a href="#flights">Flights</a><a href="#hotels">Hotels</a><a href="#transport">Transport</a></nav></div>
 <div class="flights" id="flights"><table><caption>Flight details</caption><thead><tr><th>Date</th><th>Flight</th><th>Route</th><th>Schedule</th></tr></thead><tbody></tbody></table>
 <p>Times are local to each airport. Check your latest e-ticket before travel.</p>
 <a class="arrivalLink" href="#hotels">First night · Hotel address for your arrival card</a></div>
-<div id="itinerary" class="block"><div class="bar"><h2>Day by day</h2><button data-today class="pill">Today’s Plan</button></div>
+<div id="itinerary" class="block"><div class="bar"><h2>Day by day</h2><div class="planActions"><button data-plan="today" class="pill">Today’s Plan</button><button data-plan="tomorrow" class="pill">Tomorrow’s Plan</button></div></div>
 <p id="period"></p><nav class="dates" aria-label="Choose a day"></nav>
-<div id="brief" aria-live="polite"></div><div id="details"></div></div>
+<div role="status" id="planMessage" hidden></div><div id="brief" aria-live="polite"></div><div id="details"></div></div>
 <details id="hotels"><summary>Hotels, addresses &amp; maps</summary><a class="travelLink" href="#hotel-care">Check-in, accessibility &amp; checkout tips</a><div id="stays"></div></details>
 <details id="included"><summary>What’s included &amp; excluded</summary><div id="terms"></div></details>
 <p><a id="print-guide" href="#pdf" target="_blank" rel="noopener">Open full program (PDF)</a></p>
@@ -131,9 +131,33 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 </dialog>
 <dialog id="deck" aria-label="Tour slides"><img id="slide" alt="Tour presentation"><div class="bar"><button id="deckFirst">First slide</button><button id="prev">Previous</button><output aria-live="polite"></output><button id="next">Next</button><button onclick="this.closest('dialog').close()">Close</button></div><p>For the daily schedule, please follow the <a style="text-decoration:underline" href="#pdf" target="_blank" rel="noopener">full program (PDF)</a>.</p></dialog>
 <footer id="contact" class="footer wrap"><div class="footer-top"><a href="https://www.asianplustravel.com/" target="_blank" rel="noopener" class="brand"><img src="apt-logo-offwhite.svg" alt="Asian Plus Travel Thailand" loading="lazy" width="720" height="240"></a><p><strong>Asian Plus Travel Thailand</strong><br>Asian Plus Travel and Service Co., Ltd.<br>259/208 Mahidol Road, Chang Klan,<br>Muang, Chiang Mai 50100, Thailand<br><br>License No.: 21/00808<br>Tax ID: 0505568025440</p><div class="footer-social"><h3>Connect With Us</h3><a href="https://www.asianplustravel.com/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">www.asianplustravel.com</a><div class="social-icons"><a href="https://www.facebook.com/AsianPlusTravel" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><span class="icon-facebook" aria-hidden="true"></span></a><a href="https://www.youtube.com/@asianplustravelservice" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><span class="icon-youtube-play" aria-hidden="true"></span></a><a href="https://wa.me/message/EOUIMMHVPNECG1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><span class="icon-whatsapp" aria-hidden="true"></span></a></div></div></div><div class="footer-bottom"><span>&copy; <span id="year">2026</span> Asian Plus Travel Thailand. All rights reserved.</span><a href="#">Back to top</a></div></footer>
+<div id="tripTools" role="group" aria-label="Travel tools">
+<button id="smaller" aria-label="Decrease text size">A−</button><button id="larger" aria-label="Increase text size">A+</button>
+<button id="offlineOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Offline</span></button>
+<button id="helpOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c1.2 3.1 3.3 5.2 6.6 6.7l2.3-3 5 2V20c0 3-8.3.7-13.3-4.3S1 3 4 3Z"/></svg>Emergency</button>
+<output id="scaleFeedback" aria-live="polite" hidden></output>
+</div>
+<dialog class="toolSheet" id="helpSheet" aria-labelledby="helpTitle">
+<div class="sheetTitle"><h2 id="helpTitle">Emergency help</h2><button autofocus>Close</button></div>
+<p>In Thailand, tap a number to open your dialler. Tell the operator where you are.</p>
+<div id="urgentCalls"></div>
+<div id="officeCall"></div>
+<p>Calls require phone service. If you have no signal, ask a guide or someone nearby for help.</p>
+<a href="#safety">All safety information ↓</a>
+</dialog>
+<dialog class="toolSheet" id="offlineSheet" aria-labelledby="offlineTitle">
+<div class="sheetTitle"><h2 id="offlineTitle">Offline guide</h2><button autofocus>Close</button></div>
+<p>Save this trip in this browser before leaving Wi-Fi. Reopen the same link on this device to read it without internet.</p>
+<p><strong>Included in the offline guide</strong><br>Daily plans, flights, hotel details and photos, travel advice, emergency numbers and the full program PDF.</p>
+<p><strong>Internet needed</strong><br>YouTube, tour slides, maps, shared albums, WhatsApp and external websites.</p>
+<p id="offlineNote" role="status"></p>
+<button id="saveTrip">Save for offline use</button>
+<a href="#pdf" id="offlinePdf" download>Download program PDF</a>
+</dialog>
+
 <script src="trip-data.js?v=hotel1"></script>
 <script src="program.js?v=hotel1"></script>
-<script src="guide.js?v=hotel1"></script>
-<script src="slides.js?v=hotel1"></script>
+<script src="guide.js?v=tools1"></script>
+<script src="slides.js?v=tools2"></script>
 <script src="navigation.js?v=hotel1"></script>
-</body></html>
+<script src="tools.js?v=1"></script></body></html>
