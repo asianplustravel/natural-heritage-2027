@@ -36,7 +36,7 @@ const cachedPage=document.documentElement.hasAttribute('data-saved-copy')
 const mediaPaths=[trip.hero,trip.art,trip.pdf,'apt-logo-offwhite.svg','apt-favicon.svg','apt-icons.woff',
  ...days.map(d=>d.photo),...trip.hotels.flatMap(h=>(h.photos||[]).map(p=>p.file))]
 const localAssets=[...new Set([
- asset('./'),asset('index.html'),asset('natural-heritage-2027/'),asset('natural-heritage-2027/index.html'),
+ asset('./'),asset('index.html'),asset('trips.js?v=3'),asset('Montserrat-Variable.woff2'),asset('PlayfairDisplay-Variable.woff2'),asset('natural-heritage-2027/'),asset('natural-heritage-2027/index.html'),
  ...mediaPaths.filter(Boolean).map(asset),...all('script[src]').map(s=>s.src),...all('link[rel="stylesheet"]').map(l=>l.href)
 ])].filter(url=>new URL(url).origin===location.origin)
 const savedKey=asset('offline-snapshot-date')

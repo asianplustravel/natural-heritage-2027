@@ -9,7 +9,7 @@ function layout(){
  toggle.querySelector('span').textContent=compact.matches?'Menu':'More'
  bar.append(actions)
  write('#primaryLinks',compact.matches?'':links(primaryLinks))
- panel.innerHTML=(compact.matches?links(primaryLinks)+'<small>More</small>':'')+links(moreLinks)
+ panel.innerHTML=(compact.matches?links(primaryLinks)+'<small>More</small>':'')+links(moreLinks)+`<a href="../">All trips</a>`
  if(compact.matches)panel.append(actions)
 }
 layout()
