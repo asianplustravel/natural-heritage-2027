@@ -38,14 +38,6 @@ const trip = {
       "tel": "+6653711533",
       "label": "Tel. +66 53 711 533",
       "map": "https://www.google.com/maps/search/?api=1&query=Wiang%20Inn%20Hotel%2C%20Mueang%20Chiang%20Rai%2C%20Chiang%20Rai%2C%20Thailand",
-      "arrival": {
-        "Accommodation": "Hotel",
-        "Province": "Chiang Rai",
-        "District": "Mueang Chiang Rai",
-        "Subdistrict": "Wiang",
-        "Postcode": "57000",
-        "Address": "Wiang Inn Hotel, 893 Phaholyothin Road"
-      },
       "photoSource": "https://www.chiangraiguide.com/en/categories/accommodations/wiang-inn-hotel/",
       "credit": "Chiang Rai Guide",
       "photos": [
@@ -68,7 +60,6 @@ const trip = {
       "tel": "+6653767015",
       "label": "Tel. +66 53 767 015 (ext. 21700–21702)",
       "map": "https://www.google.com/maps/search/?api=1&query=Doi%20Tung%20Lodge%2C%20Mae%20Fa%20Luang%2C%20Chiang%20Rai%2C%20Thailand",
-      "arrival": {},
       "photoSource": "https://shop.doitung.com/en/hotel/doitung-lodge/",
       "credit": "DoiTung Lodge",
       "photos": [
@@ -91,7 +82,6 @@ const trip = {
       "tel": "+66954156514",
       "label": "Tel. +66 95 415 6514",
       "map": "https://www.google.com/maps/search/?api=1&query=Sleeping%20Tree%20Hotel%2C%20Fang%2C%20Chiang%20Mai%2C%20Thailand",
-      "arrival": {},
       "photoSource": "https://sleepingtreehotel.blogspot.com/2017/07/sleeping-tree-hotel.html",
       "credit": "Sleeping Tree Hotel blog",
       "photos": [
@@ -114,7 +104,6 @@ const trip = {
       "tel": "+6653253900",
       "label": "Tel. +66 (0) 5325 3900",
       "map": "https://www.google.com/maps/search/?api=1&query=Dusit%20Princess%20Chiang%20Mai%2C%20Mueang%20Chiang%20Mai%2C%20Chiang%20Mai%2C%20Thailand",
-      "arrival": {},
       "photoSource": "https://www.dusit.com/dusitprincess-chiangmai/gallery/",
       "credit": "Dusit Princess",
       "photos": [

@@ -1,0 +1,29 @@
+{
+  "name": "Natural Heritage of Northern Thailand 2027",
+  "short_name": "Natural Heritage",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#85061a",
+  "background_color": "#fffaf4",
+  "icons": [
+    {
+      "src": "sakura-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "sakura-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "sakura-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

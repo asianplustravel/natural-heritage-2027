@@ -27,13 +27,12 @@ for(const id of ['help','offline']){
  sheet.querySelector('.sheetTitle button').onclick=()=>sheet.close()
  sheet.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))sheet.close()})
 }
-one('#urgentCalls').append(one('#safety .calls').cloneNode(true))
-one('#officeCall').append(one('#team a[href^="tel:"]').cloneNode(true))
+for(const item of one('#team').children)one('#officeCall').append(item.cloneNode(true))
 const offlineBtn=one('#offlineOpen'),saveButton=one('#saveTrip'),offlineNote=one('#offlineNote')
 const cacheName='apt-natural-heritage-2027-guide-v1'
 const supported=window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
 const cachedPage=document.documentElement.hasAttribute('data-saved-copy')
-const mediaPaths=[trip.hero,trip.art,trip.pdf,'apt-logo-offwhite.svg','apt-favicon.svg','apt-icons.woff',
+const mediaPaths=['natural-heritage-2027/trip.webmanifest','natural-heritage-2027/sakura-180.png','natural-heritage-2027/sakura-192.png','natural-heritage-2027/sakura-512.png',trip.hero,trip.art,trip.pdf,'apt-logo-offwhite.svg','apt-favicon.svg','apt-icons.woff',
  ...days.map(d=>d.photo),...trip.hotels.flatMap(h=>(h.photos||[]).map(p=>p.file))]
 const localAssets=[...new Set([
  asset('./'),asset('index.html'),asset('trips.js?v=3'),asset('Montserrat-Variable.woff2'),asset('PlayfairDisplay-Variable.woff2'),asset('natural-heritage-2027/'),asset('natural-heritage-2027/index.html'),
@@ -60,9 +59,10 @@ function offlineUI(){
  if(!supported)offlineNote.textContent='Offline storage needs HTTPS and a supported browser. Download the PDF while online.'
  else if(saving)offlineNote.textContent='Saving your guide. Keep this window open.'
  else if(savedAt)offlineNote.textContent='Saved '+savedAt+'. '+(offline?'Reconnect and reload for updates.':'Update this copy before travelling.')
- else offlineNote.textContent=offline?'Connect to the internet to save the guide.':'Save once while online. Clearing browser data removes your copy.'
+ else offlineNote.textContent=offline?'Connect to the internet to save the guide.':'Save now while online. Reopen this link in the same browser to read it offline.'
 }
 async function readSnapshot(){
+ savedAt=''
  if(supported&&await caches.has(cacheName)){
   const cache=await caches.open(cacheName)
   const stamp=await cache.match(savedKey)
@@ -75,7 +75,12 @@ async function saveOffline(){
  offlineUI()
  try{
   const registration=await navigator.serviceWorker.register(asset('trip-worker.js'),{scope:asset('./')})
-  await navigator.serviceWorker.ready
+  let timer
+  try{
+   await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error('Worker activation timed out')),20000)
+   })])
+  }finally{clearTimeout(timer)}
   if(!registration.active)throw Error('Worker unavailable')
   const cache=await caches.open(cacheName)
   await cache.addAll(localAssets.map(url=>new Request(url,{cache:'reload',redirect:'error'})))

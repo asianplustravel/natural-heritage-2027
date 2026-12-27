@@ -26,8 +26,6 @@ one('.videoIntro p').textContent=trip.videoIntro
 one('.videoIntro a').href='https://www.youtube.com/watch?v='+trip.video+'&t=0s'
 write('#flights tbody',trip.flights.map(f=>'<tr><td>'+fmt(f.day-1,{...full,month:'short'})+'</td><th scope="row">'+esc(f.number)+'</th><td>'+esc(f.route)+'</td><td>'+esc(f.hours)+'</td></tr>').join(''))
 const fields=rows=>'<dl>'+rows.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'
-const firstHotel=trip.hotels[days[0].hotel] || trip.hotels[0]
-if(firstHotel)one('#firstStay').textContent='First night · '+firstHotel.name
 function hotelImages(h,id){
  if(!h.photos?.length)return ''
  return '<div class="hotelImages">'+h.photos.map((photo,k)=>
@@ -37,21 +35,30 @@ function hotelImages(h,id){
 write('#stays','<p>'+esc(trip.hotelNote)+'</p><p>Tap a photo to enlarge it. Photos are for reference. Your room and bed layout may vary.</p>'+trip.hotels.map((h,id)=>{
  const dates=days.flatMap((d,i)=>d.hotel===id?[i]:[])
  if(!dates.length)return ''
- return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address><a class="hotelPhone" href="tel:'+esc(h.tel)+'">'+esc(h.label)+'</a>'+(Object.keys(h.arrival).length?'<div class="arrivalFields"><h4>First night · Arrival card details</h4>'+fields(Object.entries(h.arrival))+'</div>':'')+'</div>'+hotelImages(h,id)+'<div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
+ return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address><a class="hotelPhone" href="tel:'+esc(h.tel)+'">'+esc(h.label)+'</a>'+'</div>'+hotelImages(h,id)+'<div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
 }).join(''))
 write('#terms',['included','excluded'].map(k=>'<h4>'+k[0].toUpperCase()+k.slice(1)+'</h4><ul>'+trip[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join(''))
 write('#transfer','<h3>'+esc(trip.arrival)+'</h3><p>'+esc(trip.transport)+'</p>'+fields([['Meeting point',trip.meeting||pending],['Luggage allowance',trip.luggage||pending]]))
 const call=(label,n)=>'<a class="pill" href="tel:'+n.replace(/[^+0-9]/g,'')+'">'+esc(label)+' · '+esc(n)+'</a>'
-write('#team','<div class="tools">'+call('Call APT',trip.teamPhone)+'<a class="pill chat" target="_blank" rel="noopener">WhatsApp APT</a>'+(trip.guidePhone?call('Call guide',trip.guidePhone):'')+'</div><p>'+esc(trip.hours||'Office enquiries only. For an emergency, use the numbers above.')+'</p>')
+write('#team',call('Asian Plus Travel office',trip.teamPhone)+(trip.guidePhone?call('Tour guide',trip.guidePhone):'')+(trip.hours?'<p>'+esc(trip.hours)+'</p>':''))
 all('.chat,[aria-label="WhatsApp"]').forEach(a=>a.href=trip.whatsapp)
 one('#insurance').textContent=trip.insurance
 write('.albums',days.map((d,i)=>d.album?'<a target="_blank" rel="noopener noreferrer" href="'+esc(d.album)+'"><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><small>Day '+(i+1)+' · '+fmt(i)+'</small><strong>'+esc(d.albumTitle)+'</strong></a>':'').join(''))
 const stay=d=>trip.hotels[d.hotel]?.name
 const when=i=>fmt(i,{...full,weekday:'long'})
 write('.dates',days.map((d,i)=>'<button aria-label="'+when(i)+'"><strong>'+fmt(i)+'</strong>'+fmt(i,{weekday:'short'})+'</button>').join(''))
+function departureFields(b){
+ if(b.departure)return [['Confirmed departure',b.departure]]
+ return [['Planned departure',b.scheduled],['Confirmed departure',pending]]
+}
+function departureNote(b){
+ if(b.departure)return '<p class="departureNote"><strong>Confirmed departure · '+esc(b.departure)+'</strong></p>'
+ if(!b.scheduled)return ''
+ return '<p class="departureNote"><strong>Planned departure · '+esc(b.scheduled)+'</strong><br>Check the final time with your guide.</p>'
+}
 write('#details',days.map((d,i)=>{
  const f=trip.flights.filter(f=>f.day===i+1).map(f=>'<div class="flight"><strong>'+esc(f.number)+'</strong> · '+esc(f.route)+' · '+esc(f.hours)+'</div>').join('')
- return '<article><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><div><b>Day '+(i+1)+' · '+fmt(i)+' · '+esc(d.place)+'</b><h3>'+esc(d.title)+'</h3>'+f+d.paragraphs.map((line,j)=>'<p>'+(!j&&(d.briefing.departure||d.briefing.scheduled)?esc(d.briefing.departure||d.briefing.scheduled)+' Hrs. ':'')+line+'</p>').join('')+'<aside>'+(stay(d)?'Overnight at '+esc(stay(d))+'<br>':'')+esc(d.meals.join(' · '))+'</aside></div></article>'
+ return '<article><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><div><b>Day '+(i+1)+' · '+fmt(i)+' · '+esc(d.place)+'</b><h3>'+esc(d.title)+'</h3>'+f+departureNote(d.briefing)+d.paragraphs.map(line=>'<p>'+line+'</p>').join('')+'<aside>'+(stay(d)?'Overnight at '+esc(stay(d))+'<br>':'')+esc(d.meals.join(' · '))+'</aside></div></article>'
 }).join(''))
 function dayGuide(d,i){
  if(!d.route?.length)return ''
@@ -66,7 +73,26 @@ function show(i){
  all('.dates button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)))
  all('#details article').forEach((a,j)=>a.hidden=j!==i)
  write('#brief','<div class="briefHead"><small>Daily Briefing</small><span>Day '+(i+1)+' of '+days.length+'</span></div><h3>'+when(i)+'</h3>'+(b.notice&&b.updated?'<p class="notice">'+esc(b.notice)+'</p>':'')+
- fields([['Meeting point',b.meeting||(i===0?trip.meeting:'')||pending],['Departure time',b.departure||pending],['Key activities',b.highlights],['Meals',d.meals.join(' · ')],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<a href="#details">Full itinerary for Day '+(i+1)+' ↓</a>')
+ fields([['Meeting point',b.meeting||(i===0?trip.meeting:'')||pending],...departureFields(b),['Key activities',b.highlights],['Meals',d.meals.join(' · ')],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
+ const copy=one('#copyDay')
+ copy.onclick=async()=>{
+  const url=dayURL(i)
+  url.search=''
+  url.searchParams.set('day',String(i+1))
+  const status=one('#dayStatus')
+  try{
+   await navigator.clipboard.writeText(url.href)
+   status.textContent='Day '+(i+1)+' link copied.'
+  }catch{
+   const input=document.createElement('input')
+   input.readOnly=true
+   input.value=url.href
+   input.setAttribute('aria-label','Day '+(i+1)+' link')
+   status.replaceChildren('Select and copy this link.',input)
+   input.focus()
+   input.select()
+  }
+ }
 }
 let activePlan='today',selectedDay=0,calendarDay=todayIndex()
 function choosePlan(mode,index,now=todayIndex()){
@@ -87,20 +113,50 @@ function choosePlan(mode,index,now=todayIndex()){
   const next=document.createElement('button')
   next.type='button'
   next.textContent='Next day · '+fmt(selectedDay+1)+' →'
-  next.onclick=()=>choosePlan('date',selectedDay+1)
+  next.onclick=()=>openPlan('date',selectedDay+1)
   message.append(next)
  }
  message.hidden=!message.textContent
  for(const btn of all('.planActions button'))btn.setAttribute('aria-pressed',String(btn.dataset.plan===mode))
 }
-all('.dates button').forEach((el,i)=>el.onclick=()=>choosePlan('date',i))
-all('[data-plan]').forEach(el=>el.addEventListener('click',()=>{
- choosePlan(el.dataset.plan)
- if(el.tagName==='BUTTON')one('#itinerary').scrollIntoView({block:'start'})
+function dayURL(i,section='itinerary'){
+ const url=new URL(location.href)
+ url.searchParams.set('day',String(i+1))
+ url.hash=section
+ return url
+}
+function linkedDay(){
+ const value=new URL(location.href).searchParams.get('day')
+ return /^[1-9]\d*$/.test(value)&&Number(value)<=days.length?Number(value)-1:null
+}
+function openPlan(mode,index){
+ choosePlan(mode,index)
+ const url=dayURL(selectedDay)
+ if(location.href!==url.href)history.pushState(null,'',url)
+ one('#itinerary').scrollIntoView({block:'start'})
+}
+function restorePlan(){
+ const day=linkedDay()
+ if(day===null)choosePlan('today')
+ else choosePlan('date',day)
+}
+all('.dates button').forEach((el,i)=>el.onclick=()=>openPlan('date',i))
+all('[data-plan]').forEach(el=>el.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ openPlan(el.dataset.plan)
 }))
-choosePlan('today')
+restorePlan()
+if(!location.hash&&linkedDay()!==null)requestAnimationFrame(()=>one('#itinerary').scrollIntoView({block:'start'}))
+window.addEventListener('popstate',()=>{
+ const day=linkedDay()
+ if(day!==null&&day!==selectedDay)choosePlan('date',day)
+ else if(day===null&&activePlan!=='today')restorePlan()
+})
 function checkDay(){
- if(todayIndex()!==calendarDay)choosePlan(activePlan,selectedDay)
+ if(todayIndex()===calendarDay)return
+ choosePlan(activePlan,selectedDay)
+ if(linkedDay()!==null&&activePlan!=='date')history.replaceState(null,'',dayURL(selectedDay,location.hash||'itinerary'))
 }
 document.addEventListener('visibilitychange',checkDay)
 window.addEventListener('pageshow',checkDay)

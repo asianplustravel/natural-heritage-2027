@@ -23,10 +23,11 @@
  .toolSheet button{border-color:#bd978c}
  .toolSheet p{font:inherit;text-align:left;margin:16px 0}
  .toolSheet a{text-decoration:underline;text-underline-offset:4px}
- .toolSheet #saveTrip,#urgentCalls a{background:var(--wine);color:white;width:100%;border:0;min-height:54px;border-radius:14px;text-decoration:none}
- #urgentCalls .calls{display:grid;grid-template-columns:1fr;gap:10px}
- #urgentCalls .calls a{flex-direction:row;justify-content:space-between;gap:10px;flex-wrap:wrap}
- #officeCall a{margin:14px 0}
+ .toolSheet #saveTrip{background:var(--wine);color:white;width:100%;border:0;min-height:54px;border-radius:14px;text-decoration:none}
+ #team,#officeCall{display:grid;gap:12px;margin:16px 0}
+ #team a,#officeCall a{display:flex;flex-direction:column;text-align:center;gap:4px;min-height:68px;border:0;border-radius:14px;color:#fff;background:var(--wine);padding:14px;font-size:calc(18px * var(--reading));overflow-wrap:anywhere}
+ #team a{max-width:490px}
+ #team a:hover,#officeCall a:hover{background:#610617}
  #offlineNote{border-left:3px solid var(--wine);background:#faeddb;padding:12px}
  #offlineNote.good{background:#e2f1e9;border-color:#305f49}
  #offlinePdf{margin-top:8px}
@@ -54,8 +55,6 @@
  html[data-reading] .footer-top a{overflow-wrap:anywhere}
  html[data-reading] .social-icons a{font-size:24px}
  html[data-reading] .footer-bottom{flex-wrap:wrap}
- html[data-reading] .arrivalFields dl{grid-template-columns:1fr}
- html[data-reading] .arrivalFields dl div{grid-column:1}
  @media(max-width:900px){
   .shortcuts,html[data-reading] #quick-access{grid-template-columns:repeat(2,minmax(0,1fr))}
   #tripTools{right:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 10px)}
@@ -88,3 +87,67 @@
  }
 }
 @media print{#tripTools,.toolSheet,#connectionNote,.planActions,#planMessage{display:none!important}}
+.dayActions{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+#copyDay{font-size:calc(16px * var(--reading,1));font-weight:600;min-height:46px;padding:8px 17px;border:1px solid var(--wine);border-radius:28px;color:var(--wine);background:#fffaf4}
+#copyDay:hover,#copyDay:focus-visible{background:var(--wine);color:white}
+#dayStatus:not(:empty){margin-top:10px;font-weight:600}
+#dayStatus input{display:block;width:100%;padding:10px;font-size:16px}
+#details .departureNote{background:#fbefdf;border-left:4px solid var(--wine);padding:10px 16px;color:var(--wine)}
+@media print{#copyDay,#dayStatus{display:none}}
+
+#van-allocation{scroll-margin-top:calc(var(--top-gap,80px) + 12px);margin-top:24px;border-top:1px solid #ddc2aa;padding-top:12px}
+#vanSearch{display:block;width:100%;max-width:580px;font:inherit;border:1px solid #99675c;background:white;padding:12px;border-radius:10px;margin-top:8px}
+#vanRoster label{font-weight:650;color:var(--wine)}
+#vanGroups{margin-bottom:18px}
+#vanGroups li{padding:8px 2px;border-bottom:1px solid #e2cebe;overflow-wrap:anywhere}
+#vanGroups ol{padding-left:32px}
+@media print{#vanRoster{display:none!important}}
+#vanGroups summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none}
+#vanGroups summary::-webkit-details-marker{display:none}
+#vanGroups summary svg{flex:none}
+#vanGroups summary span{font:500 16px system-ui;color:#503c33}
+#vanGroups summary:after{content:'+';margin-left:auto;font-size:24px}
+#vanGroups details[open] summary:after{content:'−'}
+.roomRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#fffaf4;border:1px solid #e6cfb6;border-radius:14px;margin:10px 0;padding:16px}
+.roomRow>div:first-child{display:grid;gap:10px;font-size:calc(17px * var(--reading,1));font-weight:600;overflow-wrap:anywhere}
+.roomRow mark{background:#ffe6a3;color:#590513;border-radius:4px}
+.bedType{color:var(--wine);text-align:center;min-width:105px;padding-left:12px;border-left:1px solid #dfcfc3;display:grid;font-size:calc(17px * var(--reading,1))}
+.bedType span{font-size:calc(15px * var(--reading,1));color:#503c33}
+.bedType svg{vertical-align:middle;margin:0 2px}
+@media(max-width:540px){.roomRow{grid-template-columns:1fr;padding:14px}.bedType{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:0;border-top:1px solid #dfcfc3;padding:10px 0 0}.bedType svg{margin:0}#vanGroups summary{gap:6px}#vanGroups summary span{font-size:14px}}
+
+.guidelineLinks{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.guidelineLinks a{flex:1 1 220px;text-align:center}
+#trip-guidelines h3{color:var(--wine);font-size:clamp(27px,3vw,36px);margin:0 0 14px}
+#trip-guidelines #essentials,#trip-guidelines #safety{padding-top:14px;scroll-margin-top:var(--top-gap,80px)}
+#trip-guidelines #safety{margin-top:22px}
+#trip-guidelines .team{padding:0}
+@media print{#trip-guidelines{display:none}}
+
+@media screen and (max-width:1199px){
+ #menuPanel a{gap:12px}
+ #menuPanel a svg{flex:none;color:var(--wine)}
+}
+@media screen and (max-width:900px){
+ html{scroll-padding:0;overflow:clip;height:100%}
+ body{position:fixed;inset:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:clip}
+ #guideViewport{position:relative;flex:1 1 auto;min-height:0;overflow:auto;scroll-padding-top:var(--top-gap);scroll-padding-bottom:12px}
+ #tripTools{position:relative;inset:auto;transform:none;flex:none;width:100%;max-width:none;border:0;border-top:1px solid #d8bbaa;border-radius:0;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 12px #4a08160c}
+ #tripTools button{max-width:170px}
+ #tripTools #offlineOpen,#tripTools #helpOpen{flex:1}
+ footer.footer{padding-bottom:24px}
+ #menuPanel{max-height:calc(100dvh - var(--top-gap) - 82px - env(safe-area-inset-bottom,0px))}
+}
+
+.toolSheet .sheetTitle button{flex:none;white-space:nowrap;padding:6px 12px}
+.toolSheet .sheetTitle{position:sticky;top:0;z-index:1;background:var(--paper);padding:8px 0;box-shadow:0 -28px 0 var(--paper)}
+.toolSheet .sheetTitle h2{overflow-wrap:normal}
+#offlineSheet summary{font-size:calc(17px * var(--reading));padding:6px 0;min-height:46px}
+#pinGuide summary{display:flex;gap:10px;align-items:center;list-style:none}
+#pinGuide summary::-webkit-details-marker{display:none}
+#pinGuide summary:after{content:'+';margin-left:auto;font-size:22px}
+#pinGuide[open] summary:after{content:'−'}
+#pinGuide img{display:block;width:36px;height:36px;border-radius:8px;flex:none}
+#offlineSheet #saveTrip:disabled{opacity:.68;cursor:default}
+@media(display-mode:standalone){#pinGuide{display:none}}
+@media(max-height:470px){.toolSheet .sheetTitle{position:static}}
