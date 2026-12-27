@@ -82,7 +82,13 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <h3 id="van-heading">Van Allocation</h3>
 <p>5 vans · 39 travellers · 20 rooms · As of 18 December 2026</p>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="minivan" viewBox="0 0 44 28"><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22H2V7Q2 3 6 3H29Q32 3 34 7L38 14L41 16V22H38M30 22H14M3 14H38M12 4V14M22 4V14M29 4V14M39 18H41M22 17H25"/><circle cx="9.5" cy="22" r="3.5"/><circle cx="34" cy="22" r="3.5"/></g></symbol><symbol id="narrow" viewBox="0 0 26 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12V5Q4 2 7 2H19Q22 2 22 5V12M2 19H24V15L21 11H5L2 15ZM2 15H24M4 19V22M22 19V22"/><rect x="8" y="6" width="10" height="5" rx="1.5"/></g></symbol><symbol id="wide" viewBox="0 0 40 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12V5Q4 2 7 2H33Q36 2 36 5V12M2 19H38V15L35 11H5L2 15ZM2 15H38M4 19V22M36 19V22"/><rect x="7" y="6" width="12" height="5" rx="1.5"/><rect x="21" y="6" width="12" height="5" rx="1.5"/></g></symbol></defs></svg>
-<p id="vanFallback">Please contact your guide or the tour team privately to check your van number.</p>
+<div id="vanRoster" hidden>
+<label for="vanSearch">Find your van and room by name</label>
+<input type="search" autocomplete="off" spellcheck="false" id="vanSearch" placeholder="Enter a name">
+<p role="status" id="vanResult"></p>
+<div id="vanGroups"></div>
+</div>
+<p id="vanFallback">Loading van and room assignments…</p>
 <a class="pill chat" target="_blank" rel="noopener">Message Asian Plus Travel on WhatsApp</a>
 </section></div></div>
 <section class="block" id="trip-guidelines" aria-labelledby="guidelines-title">
@@ -165,14 +171,14 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 </details>
 <details><summary>What works offline?</summary>
 <p><strong>Saved on this device</strong><br>Daily plans, flights, hotel details and photos, travel advice, tour team contacts and the full program PDF.</p>
-<p><strong>Internet needed</strong><br>YouTube, tour slides, maps, shared albums, WhatsApp and external websites.</p>
+<p><strong>Internet needed</strong><br>Van and room assignments, YouTube, tour slides, maps, shared albums, WhatsApp and external websites.</p>
 <p>Reopen this link in the same browser. Clearing browser data removes your copy.</p>
 </details>
 </dialog>
 
 <script src="../trip-data.js?v=van1"></script>
 <script src="../program.js?v=hotel1"></script>
-<script src="../guide.js?v=room1"></script>
+<script src="../guide.js?v=allocation1"></script>
 <script src="../slides.js?v=tools2"></script>
 <script src="../navigation.js?v=mobile1"></script>
 <script src="../tools.js?v=mobile4"></script></body></html>

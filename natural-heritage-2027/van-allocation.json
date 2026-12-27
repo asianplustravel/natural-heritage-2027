@@ -1,0 +1,151 @@
+[
+  [
+    {
+      "type": "Twin",
+      "guests": [
+        "CALEB CHUA SOON BOON",
+        "CHRISTOPHER CHUA CHEE KIAT"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "LUCY CHUA YAM KHIM",
+        "ALICE TAN AH ENG"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "PAULINE CHUA SOO HUANG",
+        "VINCENT YEO SIEW NGAN"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "ALICE LAI HOW KUEN",
+        "EDMUND KOH BOCK CHENG"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Double",
+      "guests": [
+        "CHRISTOPHER LETCHUMANAN KUNJURAMAN",
+        "KRISHNA SOONTHERI"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "POA KHENG SIN",
+        "KAM WAI PENG"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "MAXINE TAN SIOK KHIM",
+        "LIM SEOW MEI"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "LALITHA GOVINDEN",
+        "LIEW WOON YIN"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Single",
+      "guests": [
+        "ANDREW CHIA LYE HOCK"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "CECILIA LEE YEN FEUNG",
+        "WAILEEN SONG POH CHOO"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "MARGARET KHOO CHIAN HUA",
+        "SUSAN LEK MUI KHENG"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "VIJAY KUMAR SETHI",
+        "SHEILA LEE YEOW KUM"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Double",
+      "guests": [
+        "JOHN ZING",
+        "ALICE TAY SAI GEK"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "JUDY HAN TIEW JIONG",
+        "LEE JEE TU"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "MICHELLE CHOY SOK HAR",
+        "CHOY SOOK FONG"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "ANGELIA TAN GEOK HUA",
+        "SAM LOH THIN CHEONG"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Double",
+      "guests": [
+        "ROSALIND WONG LAI MENG",
+        "VICTOR LEONG PEI WANG"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "TAN SWEE LIAN",
+        "TNG SOK HUANG"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "LIM POH BEE",
+        "SHAMALA DEVI DO V SINNATHAMBY"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "CAROL TAN HWEE CHOO",
+        "JOSEPH CHIA KWAN SAN"
+      ]
+    }
+  ]
+]

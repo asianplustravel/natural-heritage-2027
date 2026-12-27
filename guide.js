@@ -194,3 +194,68 @@ hotelViewer.addEventListener('keydown',e=>{
  }
 })
 hotelViewer.addEventListener('close',()=>photoTrigger?.focus({preventScroll:true}))
+
+// Fetch separately so personal data is not included in saved offline guides.
+async function loadVanAllocation(){
+ const fallback=one('#vanFallback')
+ try{
+  const response=await fetch(asset('natural-heritage-2027/van-allocation.json?v=20261218'),{cache:'no-store',credentials:'omit'})
+  if(!response.ok)throw Error('Allocation unavailable')
+  const vans=await response.json()
+  if(!Array.isArray(vans)||!vans.length)throw Error('Empty allocation')
+  renderVanAllocation(vans)
+  if(location.hash==='#van-allocation')one('#van-allocation').scrollIntoView({block:'start'})
+ }catch{
+  fallback.hidden=false
+  fallback.textContent='Connect to the internet and reload to see your van and room. You can also contact the tour team below.'
+ }
+}
+function renderVanAllocation(vans){
+ const input=one('#vanSearch'),groups=one('#vanGroups')
+ const normalize=value=>value.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+ function filter(){
+  const words=input.value.trim().split(/\s+/).map(normalize).filter(Boolean)
+  let count=0
+  groups.replaceChildren()
+  vans.forEach((rooms,k)=>{
+   const matches=name=>words.every(word=>normalize(name).includes(word))
+   const selected=rooms.filter(room=>room.guests.some(matches))
+   if(!selected.length)return
+   const total=rooms.flatMap(room=>room.guests).length
+   const block=document.createElement('details')
+   const summary=document.createElement('summary')
+   const icon=(id,width,height)=>'<svg aria-hidden="true" width="'+width+'" height="'+height+'"><use href="#'+id+'"/></svg>'
+   summary.innerHTML=icon('minivan',37,25)+'<strong>Van '+(k+1)+'</strong><span>'+total+' travellers</span>'
+   block.append(summary)
+   for(const room of selected){
+    const row=document.createElement('div')
+    row.className='roomRow'
+    const guests=document.createElement('div')
+    for(const name of room.guests){
+     const found=matches(name)
+     if(found)count++
+     const person=document.createElement(found&&words.length?'mark':'span')
+     person.textContent=name
+     guests.append(person)
+    }
+    const bed=document.createElement('div')
+    bed.className='bedType'
+    const single=icon('narrow',26,24)
+    const beds={Twin:[single+single,'2 beds'],Double:[icon('wide',40,24),'1 large bed'],Single:[single,'1 bed']}
+    const [picture,description]=beds[room.type]
+    bed.innerHTML='<div>'+picture+'</div><strong>'+room.type+'</strong><span>'+description+'</span>'
+    row.append(guests,bed)
+    block.append(row)
+   }
+   block.open=!!words.length
+   groups.append(block)
+  })
+  one('#vanResult').textContent=!words.length?'Select a van to see who shares each room and the bed type.':count?count+(count===1?' match':' matches'):'No matches. Check the spelling or ask your guide.'
+ }
+ input.oninput=filter
+ filter()
+ one('#vanRoster').hidden=false
+ one('#vanFallback').hidden=true
+}
+loadVanAllocation()
+window.addEventListener('online',()=>{if(one('#vanRoster').hidden)loadVanAllocation()})
