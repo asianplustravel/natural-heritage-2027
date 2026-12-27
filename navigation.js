@@ -1,78 +1,45 @@
-/* Add [section ID, label] here. Items after the first five appear in More. */
-const tripSections = [
-  ['home','Home'],
-  ['flights','Flights'],
-  ['itinerary','Itinerary'],
-  ['gallery','Photo Gallery'],
-  ['hotels','Hotels'],
-  ['video','Tour video'],
-  ['presentation','Tour slides'],
-  ['included','Inclusions & exclusions'],
-  ['contact','Contact us']
-]
-const menu = document.querySelector('#tripMenu')
-const toggle = menu.querySelector('#more')
-const panel = menu.querySelector('#menuPanel')
-const primary = menu.querySelector('#primaryLinks')
-const compact = matchMedia('(max-width: 1100px)')
-const actions = document.querySelector('header .actions')
-const bar = document.querySelector('header')
-const entries = tripSections.filter(([id])=>document.getElementById(id)).map(([id,label])=>{
-  const link = document.createElement('a')
-  link.href = '#'+id
-  link.textContent = label
-  return link
-})
-const rosterLink=document.createElement('a')
-rosterLink.href='van-room.html'
-rosterLink.textContent='Van & Room List'
-entries.splice(3,0,rosterLink)
-function setOpen(open){
-  toggle.setAttribute('aria-expanded',String(open))
-  panel.hidden = !open
+const primaryLinks={home:'Home',itinerary:'Itinerary','trip-info':'Trip Info',essentials:'Travel Essentials',safety:'Safety & Contacts',gallery:'Gallery'}
+const moreLinks={care:'Comfort & Care',faq:'Travel FAQ',about:'About APT',presentation:'Tour Slides',included:'What’s Included',video:'Tour Video'}
+const links=obj=>Object.entries(obj).map(([id,label])=>'<a href="#'+id+'">'+esc(label)+'</a>').join('')
+const panel=one('#menuPanel'),toggle=one('#more'),menu=one('#tripMenu'),bar=one('header'),actions=one('.actions')
+const compact=matchMedia('(max-width: 1199px)')
+function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+function layout(){
+ setOpen(false)
+ toggle.querySelector('span').textContent=compact.matches?'Menu':'More'
+ bar.append(actions)
+ write('#primaryLinks',compact.matches?'':links(primaryLinks))
+ panel.innerHTML=(compact.matches?links(primaryLinks)+'<small>More</small>':'')+links(moreLinks)
+ if(compact.matches)panel.append(actions)
 }
-function layoutMenu(){
-  setOpen(false)
-  toggle.querySelector('span').textContent = compact.matches ? 'Menu' : 'More'
-  entries.forEach((link,i)=>(compact.matches || i>=5 ? panel : primary).append(link))
-  ;(compact.matches ? panel : bar).append(actions)
-  toggle.hidden = !panel.children.length
-}
-layoutMenu()
-compact.addEventListener('change',layoutMenu)
+layout()
+compact.addEventListener('change',layout)
 toggle.onclick=()=>setOpen(panel.hidden)
-document.addEventListener('click',e=>{
-  if(!menu.contains(e.target) || e.target.closest('a,#openSlides'))setOpen(false)
-})
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && !panel.hidden){setOpen(false);toggle.focus()}
-})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);toggle.focus()}})
 document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setOpen(false)})
-function goToSection(){
-  const id = location.hash.slice(1)
-  if(!tripSections.some(([key])=>key===id))return
-  const target=document.getElementById(id)
-  if(!target)return
-  if(target.tagName==='DETAILS')target.open=true
-  target.tabIndex=-1
-  target.focus({preventScroll:true})
-  target.scrollIntoView({block:'start'})
+function go(hash){
+ const el=document.getElementById(hash.slice(1)||'home')
+ if(!el)return
+ if(el.tagName==='DETAILS')el.open=true
+ const target=el.tagName==='DETAILS'?el.querySelector('summary'):el
+ if(target!==el||target.tabIndex>=0)target.focus({preventScroll:true})
+ else{target.tabIndex=-1;target.focus({preventScroll:true})}
+ el.scrollIntoView({block:'start'})
 }
-for(const area of [bar,document.querySelector('#quick-access')])area.addEventListener('click',e=>{
-  const link=e.target.closest('a[href^="#"]')
-  if(!link)return
-  e.preventDefault()
-  setOpen(false)
-  if(location.hash!==link.hash)history.pushState(null,'',link.hash)
-  goToSection()
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(!menu.contains(e.target)||link||e.target.closest('#openSlides'))setOpen(false)
+ if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ const href=link.getAttribute('href')
+ if(!href?.startsWith('#'))return
+ e.preventDefault()
+ const hash=href==='#'?'#home':href
+ if(location.hash!==hash)location.hash=hash
+ go(hash)
 })
-window.addEventListener('hashchange',goToSection)
-if(location.hash)goToSection()
-document.querySelector('.arrivalLink').addEventListener('click',e=>{
-  e.preventDefault()
-  if(location.hash!=='#hotels')history.pushState(null,'','#hotels')
-  goToSection()
-})
+window.addEventListener('hashchange',()=>go(location.hash))
+if(location.hash)requestAnimationFrame(()=>go(location.hash))
+
 document.querySelectorAll('.copyStay').forEach(button=>{
   const stay=button.closest('.stay')
   const hotel=stay.querySelector('strong').textContent

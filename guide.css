@@ -1,0 +1,139 @@
+[hidden]{display:none!important}
+:root{--wine:#85061a;--gold:#ffe097;--line:#e1cdbb;--paper:#fffaf4}
+#cover{position:relative;z-index:1}
+#cover small{color:inherit}
+#menuPanel small{display:block;margin:6px 12px 0;padding:12px 0 4px;border-top:1px solid var(--line);color:var(--wine)}
+#menuPanel a{min-height:46px}
+#tripMenu a,header .actions,#more{white-space:nowrap}
+@media(max-width:1199px){
+#primaryLinks{display:none}
+#more{border:1px solid var(--gold);padding:0 16px}
+#menuPanel .actions{display:grid;padding:6px 0;gap:6px;border-top:1px solid var(--line)}
+#openSlides{background:var(--wine);min-height:46px;color:white}
+}
+@media(min-width:1200px){header{padding-inline:3%;gap:12px}#tripMenu,#primaryLinks,header .actions{gap:clamp(14px,1.25vw,24px)}}
+@media(max-width:360px){#menuPanel{width:89vw}}
+.block{border-top:1px solid var(--line);padding:36px 0 30px}
+.block h2{margin:6px 0 20px}
+.block small,#brief small{color:var(--wine)}
+.block h3{font-size:clamp(26px,2.5vw,36px);letter-spacing:-.025em;line-height:1.16}
+#details h3{font-size:clamp(32px,3.2vw,48px)}
+#quick-access{margin-bottom:12px}
+.shortcuts,.directory,.calls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shortcuts{margin-bottom:36px}
+.shortcuts a,.directory a,.pill,.calls a{display:flex;align-items:center;justify-content:center;padding:12px 16px;min-height:48px;color:var(--wine);border:1px solid #bc8a80;border-radius:14px;font-weight:650;text-align:center;line-height:1.32}
+.shortcuts a{min-height:58px;font-size:18px}
+.shortcuts .urgent,.pill.chat{background:var(--wine);color:white;border-color:var(--wine)}
+.directory a{justify-content:space-between;background:#f8eddf;border-color:#ecd9c5}
+.directory a:after{content:'↓';font-size:21px}
+.pill{display:inline-flex;border-radius:35px;font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+main a:focus-visible,main button:focus-visible,summary:focus-visible{outline:3px solid #166786;outline-offset:3px}
+.shortcuts a:hover,.directory a:hover,.pill:hover,.calls a:hover{background:#621020;color:#fff}
+#period{margin:0;color:#69453e}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:18px 0}
+.dates button{min-height:60px;font-size:16px;line-height:1.4}
+#brief,.panel,.help{border-radius:18px;padding:clamp(18px,3vw,36px);background:#fbefdf;border:1px solid #e9d5bd}
+#brief{margin:0 0 32px;border-left:5px solid var(--wine)}
+.briefHead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.briefHead span{font-weight:650;background:var(--wine);color:white;border-radius:22px;padding:5px 13px;font-size:16px}
+#brief h3,.panel h3,.help h3,.team h3{color:var(--wine)}
+#brief dl,#transfer dl{margin:18px 0 8px}
+#brief dl div,#transfer dl div{display:grid;grid-template-columns:minmax(175px,23%) 1fr;border-top:1px solid #e5cfb6;padding:10px 0;gap:10px}
+#brief dt,#transfer dt{font-weight:650;color:var(--wine)}
+#brief dd,#transfer dd{margin:0}
+#brief a,.source{display:inline-flex;align-items:center;min-height:46px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#brief a{color:var(--wine)}
+.notice{background:white;padding:14px;border-left:4px solid var(--wine)}
+.help{background:var(--wine);color:var(--paper);border:0}
+.help h3{margin-top:0;color:var(--gold)}
+.calls a{background:var(--paper);flex-direction:column;border:0}
+.calls strong{font: bold 32px Georgia}
+.source{margin-top:10px;font-size:16px}
+.team{padding:12px 0}
+summary{padding:10px 0;line-height:1.3;min-height:48px}
+details{padding:8px 0}
+details p,.panel p,#about p{max-width:72ch}
+.hotelPhone,.videoIntro a{min-height:44px}
+@media(max-width:800px){
+body{font-size:18px}
+.block{padding:26px 0}
+.block .bar{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.block .bar h2{margin:0}
+.dates{grid-template-columns:repeat(4,1fr);gap:6px}
+.dates strong{font-size:16px}
+.shortcuts,.calls{grid-template-columns:1fr;gap:9px}
+.calls a{flex-direction:row;justify-content:space-between}
+.shortcuts a{min-height:50px}
+#brief dl div,#transfer dl div{grid-template-columns:1fr;gap:3px}
+#brief small{font-size:14px;letter-spacing:.07em}
+.directory{grid-template-columns:1fr;gap:8px}
+summary{font-size:19px}
+#video .videoIntro a{font-size:16px}
+#brief h3{font-size:28px}
+#brief{padding:16px}
+#brief .briefHead{flex-wrap:wrap}
+.dates button{padding:9px 1px}
+#details article img{width:100%;height:auto}
+.pill{max-width:100%}
+}
+@media(max-width:350px){.dates{grid-template-columns:repeat(3,1fr)}}
+@media print{
+#brief,.shortcuts,#trip-info,#essentials,#about,#safety,#transport,#period,[data-today]{display:none!important}
+#details article[hidden]{display:block!important}
+.block{border:0;padding:0}
+body:before{content:attr(data-print)}
+}
+
+@media(min-width:1200px) and (max-width:1350px){
+  header{gap:10px;padding-inline:2.5%}
+  #tripMenu,#primaryLinks,header .actions{gap:13px}
+  header .brand{width:130px}
+  header .actions{font-size:15px}
+  #openSlides{padding-inline:13px}
+}
+@media(max-width:1199px){
+  #menuPanel .actions{justify-content:stretch}
+  #menuPanel .actions a{justify-content:center}
+}
+@media print{#details article[hidden]{display:block!important}}
+#care .welcome{max-width:72ch;margin:0 0 22px}
+.careLinks{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.careLinks a{border:1px solid #cfb19a;border-radius:26px;display:flex;align-items:center;padding:9px 18px;min-height:48px;font-weight:600;color:var(--wine)}
+.careLinks a:hover,.careLinks a:focus-visible{background:var(--wine);color:#fff}
+#care h4,.routeBox h4{font-size:19px;color:var(--wine);margin:18px 0 6px}
+#care h4+p{margin-top:0}
+#care p a,.travelLink{color:var(--wine);font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.travelLink{display:inline-flex;align-items:center;min-height:48px}
+#brief .routeBox{border-block:1px solid #d8b994;margin:12px 0 0;padding:2px 0}
+.routeBox summary{font-size:18px}
+.stops{list-style:none;margin:12px 0 18px;padding:0 0 0 4px}
+.stops li{position:relative;border-left:2px solid #cb9a68;padding:0 0 14px 21px;line-height:1.35}
+.stops li:last-child{padding-bottom:0;border-color:transparent}
+.stops li:before{content:"";position:absolute;left:-7px;top:5px;background:var(--paper);border:2px solid var(--wine);width:8px;height:8px;border-radius:50%}
+.stops li:first-child:before,.stops li:last-child:before{background:var(--wine)}
+
+
+
+
+
+
+#brief .routeBox a{display:inline}
+#brief .routeBox p{max-width:65ch}
+@media(max-width:850px){.careLinks{display:grid;grid-template-columns:1fr 1fr}.careLinks a{padding:10px 12px;justify-content:center;line-height:1.3;text-align:center;border-radius:12px;font-size:16px}}
+@media(max-width:550px){.careLinks{gap:8px}}
+@media print{#care,.travelLink{display:none}}
+
+@media(max-width:350px){
+ header{gap:6px;padding-inline:3%}
+ header .brand{width:min(42vw,120px)}
+ #more{padding-inline:10px}
+ .careLinks,.dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .careLinks{grid-template-columns:1fr}
+ main,footer,header,dialog{overflow-wrap:anywhere}
+ .slideHeading,.calls a,.footer-bottom{flex-wrap:wrap}
+ .slideControls button{padding-inline:6px}
+ .footer-bottom a,#tripMenu a{white-space:normal}
+ .calls a{justify-content:center;gap:8px}
+ #quick-access a{padding-inline:4px}
+}
