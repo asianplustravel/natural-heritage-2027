@@ -45,7 +45,21 @@ const trip = {
         "Subdistrict": "Wiang",
         "Postcode": "57000",
         "Address": "Wiang Inn Hotel, 893 Phaholyothin Road"
-      }
+      },
+      "photoSource": "https://www.chiangraiguide.com/en/categories/accommodations/wiang-inn-hotel/",
+      "credit": "Chiang Rai Guide",
+      "photos": [
+        {
+          "file": "hotels/wiang-inn-1.webp",
+          "label": "Entrance",
+          "alt": "Hotel entrance with the Wiang Inn sign"
+        },
+        {
+          "file": "hotels/wiang-inn-2.webp",
+          "label": "Guest room",
+          "alt": "Twin beds beneath a mural"
+        }
+      ]
     },
     {
       "name": "Doi Tung Lodge",
@@ -54,7 +68,21 @@ const trip = {
       "tel": "+6653767015",
       "label": "Tel. +66 53 767 015 (ext. 21700–21702)",
       "map": "https://www.google.com/maps/search/?api=1&query=Doi%20Tung%20Lodge%2C%20Mae%20Fa%20Luang%2C%20Chiang%20Rai%2C%20Thailand",
-      "arrival": {}
+      "arrival": {},
+      "photoSource": "https://shop.doitung.com/en/hotel/doitung-lodge/",
+      "credit": "DoiTung Lodge",
+      "photos": [
+        {
+          "file": "hotels/doi-tung-1.jpg",
+          "label": "Twin room",
+          "alt": "Twin beds and a balcony facing the trees"
+        },
+        {
+          "file": "hotels/doi-tung-2.jpg",
+          "label": "Double room",
+          "alt": "Wood-panelled room with a double bed"
+        }
+      ]
     },
     {
       "name": "Sleeping Tree Hotel",
@@ -63,7 +91,21 @@ const trip = {
       "tel": "+66954156514",
       "label": "Tel. +66 95 415 6514",
       "map": "https://www.google.com/maps/search/?api=1&query=Sleeping%20Tree%20Hotel%2C%20Fang%2C%20Chiang%20Mai%2C%20Thailand",
-      "arrival": {}
+      "arrival": {},
+      "photoSource": "https://sleepingtreehotel.blogspot.com/2017/07/sleeping-tree-hotel.html",
+      "credit": "Sleeping Tree Hotel blog",
+      "photos": [
+        {
+          "file": "hotels/sleeping-tree-1.jpg",
+          "label": "Twin room",
+          "alt": "Twin beds and a desk beside the window"
+        },
+        {
+          "file": "hotels/sleeping-tree-2.jpg",
+          "label": "Double room",
+          "alt": "Double bed with a view towards the seating area"
+        }
+      ]
     },
     {
       "name": "Dusit Princess Chiang Mai",
@@ -72,7 +114,21 @@ const trip = {
       "tel": "+6653253900",
       "label": "Tel. +66 (0) 5325 3900",
       "map": "https://www.google.com/maps/search/?api=1&query=Dusit%20Princess%20Chiang%20Mai%2C%20Mueang%20Chiang%20Mai%2C%20Chiang%20Mai%2C%20Thailand",
-      "arrival": {}
+      "arrival": {},
+      "photoSource": "https://www.dusit.com/dusitprincess-chiangmai/gallery/",
+      "credit": "Dusit Princess",
+      "photos": [
+        {
+          "file": "hotels/dusit-princess-1.jpg",
+          "label": "Reception",
+          "alt": "Reception desk in the hotel lobby"
+        },
+        {
+          "file": "hotels/dusit-princess-2.jpg",
+          "label": "Guest room",
+          "alt": "Twin beds beside a botanical wall painting"
+        }
+      ]
     }
   ],
   "flights": [

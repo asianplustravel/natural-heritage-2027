@@ -28,10 +28,16 @@ write('#flights tbody',trip.flights.map(f=>'<tr><td>'+fmt(f.day-1,{...full,month
 const fields=rows=>'<dl>'+rows.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'
 const firstHotel=trip.hotels[days[0].hotel] || trip.hotels[0]
 if(firstHotel)one('#firstStay').textContent='First night · '+firstHotel.name
-write('#stays','<p>'+esc(trip.hotelNote)+'</p>'+trip.hotels.map((h,id)=>{
+function hotelImages(h,id){
+ if(!h.photos?.length)return ''
+ return '<div class="hotelImages">'+h.photos.map((photo,k)=>
+ '<button type="button" data-hotel="'+id+'" data-photo="'+k+'" aria-haspopup="dialog" aria-label="Enlarge '+esc(h.name)+' · '+esc(photo.label)+'"><img loading="lazy" decoding="async" src="'+esc(asset(photo.file))+'" alt="'+esc(photo.alt)+'"><span>'+esc(photo.label)+' <i aria-hidden="true">⤢</i></span></button>'
+ ).join('')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(h.photoSource)+'">Photos: '+esc(h.credit)+'</a></div>'
+}
+write('#stays','<p>'+esc(trip.hotelNote)+'</p><p>Tap a photo to enlarge it. Photos are for reference. Your room and bed layout may vary.</p>'+trip.hotels.map((h,id)=>{
  const dates=days.flatMap((d,i)=>d.hotel===id?[i]:[])
  if(!dates.length)return ''
- return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address><a class="hotelPhone" href="tel:'+esc(h.tel)+'">'+esc(h.label)+'</a>'+(Object.keys(h.arrival).length?'<div class="arrivalFields"><h4>First night · Arrival card details</h4>'+fields(Object.entries(h.arrival))+'</div>':'')+'</div><div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
+ return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address><a class="hotelPhone" href="tel:'+esc(h.tel)+'">'+esc(h.label)+'</a>'+(Object.keys(h.arrival).length?'<div class="arrivalFields"><h4>First night · Arrival card details</h4>'+fields(Object.entries(h.arrival))+'</div>':'')+'</div>'+hotelImages(h,id)+'<div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
 }).join(''))
 write('#terms',['included','excluded'].map(k=>'<h4>'+k[0].toUpperCase()+k.slice(1)+'</h4><ul>'+trip[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join(''))
 write('#transfer','<h3>'+esc(trip.arrival)+'</h3><p>'+esc(trip.transport)+'</p>'+fields([['Meeting point',trip.meeting||pending],['Luggage allowance',trip.luggage||pending]]))
@@ -67,3 +73,34 @@ all('[data-today]').forEach(el=>el.addEventListener('click',()=>{show(clampDay(t
 show(clampDay(todayIndex()))
 
 document.body.dataset.print=document.title+' · '+range(0,days.length-1)
+
+const hotelViewer=one('#hotelViewer')
+let selectedHotel,photoNumber,photoTrigger
+function displayPhoto(n){
+ const hotel=trip.hotels[selectedHotel],count=hotel.photos.length
+ photoNumber=(n+count)%count
+ const photo=hotel.photos[photoNumber]
+ one('#hotelPhotoTitle').textContent=hotel.name
+ const img=hotelViewer.querySelector('img')
+ img.alt=photo.alt
+ img.src=asset(photo.file)
+ hotelViewer.querySelector('output').textContent=photo.label+' · '+(photoNumber+1)+' / '+count
+}
+one('#stays').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-photo]')
+ if(!button)return
+ photoTrigger=button
+ selectedHotel=Number(button.dataset.hotel)
+ displayPhoto(Number(button.dataset.photo))
+ hotelViewer.showModal()
+})
+one('#photoClose').onclick=()=>hotelViewer.close()
+one('#photoPrev').onclick=()=>displayPhoto(photoNumber-1)
+one('#photoNext').onclick=()=>displayPhoto(photoNumber+1)
+hotelViewer.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault()
+  displayPhoto(photoNumber+(e.key==='ArrowRight'?1:-1))
+ }
+})
+hotelViewer.addEventListener('close',()=>photoTrigger?.focus({preventScroll:true}))

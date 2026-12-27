@@ -137,3 +137,30 @@ body:before{content:attr(data-print)}
  .calls a{justify-content:center;gap:8px}
  #quick-access a{padding-inline:4px}
 }
+
+#hotels .stay{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 28px}
+#hotels .hotelTools{grid-column:1}
+.hotelImages{grid-column:2;grid-row:1 / 3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.hotelImages button{padding:0;overflow:hidden;border-radius:14px;background:#f9ecdf;color:var(--wine);cursor:zoom-in;text-align:left}
+.hotelImages img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#hotels .hotelImages span{display:flex;justify-content:space-between;align-items:center;gap:6px;background:none;color:inherit;font-size:16px;border-radius:0;padding:9px 12px;min-height:46px}
+.hotelImages i{font:normal 24px/1 system-ui}
+.hotelImages button:hover{background:var(--wine);color:white}
+.hotelImages a{grid-column:1/-1;font-size:15px;text-decoration:underline;text-underline-offset:4px;display:flex;align-items:center;min-height:44px;width:fit-content}
+#hotelViewer{width:min(94vw,1050px);max-width:96vw;max-height:95dvh}
+.viewerTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.viewerTop h2{font-size:clamp(22px,3vw,32px);color:var(--paper);margin:0;letter-spacing:-.02em;line-height:1.15}
+#hotelViewer button{min-height:44px;padding:6px 12px;font-size:16px}
+#hotelViewer output{text-align:center;margin-inline:10px}
+#hotelViewer img{max-height:62dvh;border-radius:8px}
+@media(max-width:1050px){
+ #hotels .stay{grid-template-columns:minmax(0,1fr)}
+ .hotelImages{grid-column:1;grid-row:auto}
+ .hotelImages img{aspect-ratio:16/10}
+}
+@media(max-width:550px){
+ .hotelImages{grid-template-columns:minmax(0,1fr)}
+ .hotelImages img{aspect-ratio:16/9}
+ #hotelViewer output{order:-1;flex:1 0 100%;margin:0 0 6px}
+}
+@media print{.hotelImages,#hotelViewer{display:none!important}}
