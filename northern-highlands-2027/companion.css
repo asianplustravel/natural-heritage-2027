@@ -64,3 +64,12 @@ img.hotelImage,.land,#snaps img{aspect-ratio:1.65;object-fit:cover;margin:10px 0
  .bed-cell>span,.bed-head>span{display:flex;flex-direction:column;gap:2px;width:auto;font-size:min(1em,4.45vw)}
  .bed-icon{width:2.4em}
 }
+
+#room-allocation :is(thead th:last-child,.van-cell){text-align:center;vertical-align:middle}
+.van-cell>span{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;font-weight:700;vertical-align:middle}
+.van-icon{width:1.6em;height:1.6em;color:#28533e;flex:none}
+@media(max-width:760px){
+ #room-allocation :is(thead th:last-child,.van-cell){padding-inline:1px;font-size:min(1em,4.45vw)}
+ .van-cell>span{gap:.18em}
+ .van-icon{width:1.43em;height:1.43em}
+}
