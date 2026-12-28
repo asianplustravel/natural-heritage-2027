@@ -73,3 +73,15 @@ img.hotelImage,.land,#snaps img{aspect-ratio:1.65;object-fit:cover;margin:10px 0
  .van-cell>span{gap:.18em}
  .van-icon{width:1.43em;height:1.43em}
 }
+
+.daily-albums{display:grid;gap:12px;margin:24px 0}
+.album-row,.album-row>div{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.album-row{justify-content:space-between;background:#e1ecd9;padding:18px 22px;border-radius:18px}
+.album-row span{background:#f9dfe4;color:#73223f;padding:6px 14px;border-radius:12px;font-weight:700}
+.album-row strong{font:700 1.27em Georgia,serif;color:var(--pine)}
+main #memories .album-row a,main a.day-photos{display:inline-flex;gap:10px;justify-content:center;align-items:center;text-decoration:none;font-weight:650;border-radius:28px;padding:12px 18px;line-height:1.4}
+main #memories .album-row a{background:#274b39;color:white}
+main a.day-photos{margin-top:12px;background:#f8dfe3;color:#73223f}
+main #memories .album-row a:hover,main a.day-photos:hover{background:#812748;color:white}
+.album-row svg,.day-photos svg{flex:none}
+@media(max-width:760px){.album-row{display:grid;gap:14px;padding:16px}.album-row>div{gap:10px}.album-row strong{font-size:1.12em}.album-row span{padding:5px 9px}main #memories .album-row a{padding:12px}}
