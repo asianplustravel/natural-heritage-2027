@@ -199,7 +199,7 @@ hotelViewer.addEventListener('close',()=>photoTrigger?.focus({preventScroll:true
 async function loadVanAllocation(){
  const fallback=one('#vanFallback')
  try{
-  const response=await fetch(asset('natural-heritage-2027/van-allocation.json?v=20261218'),{cache:'no-store',credentials:'omit'})
+  const response=await fetch(asset('natural-heritage-2027/van-allocation.json?v=20261228'),{cache:'no-store',credentials:'omit'})
   if(!response.ok)throw Error('Allocation unavailable')
   const vans=await response.json()
   if(!Array.isArray(vans)||!vans.length)throw Error('Empty allocation')
