@@ -51,14 +51,14 @@ function departureFields(b){
  if(b.departure)return [['Confirmed departure',b.departure]]
  return [['Planned departure',b.scheduled],['Confirmed departure',pending]]
 }
+function mealLabel(meals){return meals.length < 2 ? meals.join('') : meals.slice(0,-1).join(', ') + ' & ' + meals[meals.length-1]}
 function departureNote(b){
  if(b.departure)return '<p class="departureNote"><strong>Confirmed departure · '+esc(b.departure)+'</strong></p>'
  if(!b.scheduled)return ''
  return '<p class="departureNote"><strong>Planned departure · '+esc(b.scheduled)+'</strong><br>Check the final time with your guide.</p>'
 }
 write('#details',days.map((d,i)=>{
- const f=trip.flights.filter(f=>f.day===i+1).map(f=>'<div class="flight"><strong>'+esc(f.number)+'</strong> · '+esc(f.route)+' · '+esc(f.hours)+'</div>').join('')
- return '<article><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><div><b>Day '+(i+1)+' · '+fmt(i)+' · '+esc(d.place)+'</b><h3>'+esc(d.title)+'</h3>'+f+departureNote(d.briefing)+d.paragraphs.map(line=>'<p>'+line+'</p>').join('')+'<aside>'+(stay(d)?'Overnight at '+esc(stay(d))+'<br>':'')+esc(d.meals.join(' · '))+'</aside></div></article>'
+ return '<article><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><div><b>Day '+(i+1)+' · '+fmt(i)+' · '+esc(d.place)+'</b><h3>'+esc(d.title)+'</h3>'+departureNote(d.briefing)+d.paragraphs.map(line=>'<p>'+line+'</p>').join('')+'<aside>'+(stay(d)?'Overnight at '+esc(stay(d))+'<br>':'')+esc(mealLabel(d.meals))+'</aside></div></article>'
 }).join(''))
 function dayGuide(d,i){
  if(!d.route?.length)return ''
@@ -73,7 +73,7 @@ function show(i){
  all('.dates button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)))
  all('#details article').forEach((a,j)=>a.hidden=j!==i)
  write('#brief','<div class="briefHead"><small>Daily Briefing</small><span>Day '+(i+1)+' of '+days.length+'</span></div><h3>'+when(i)+'</h3>'+(b.notice&&b.updated?'<p class="notice">'+esc(b.notice)+'</p>':'')+
- fields([['Meeting point',b.meeting||(i===0?trip.meeting:'')||pending],...departureFields(b),['Key activities',b.highlights],['Meals',d.meals.join(' · ')],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
+ fields([['Meeting point',b.meeting||(i===0?trip.meeting:'')||pending],...departureFields(b),['Key activities',b.highlights],['Meals',mealLabel(d.meals)],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
  const copy=one('#copyDay')
  copy.onclick=async()=>{
   const url=dayURL(i)

@@ -1,7 +1,7 @@
 const days = [
   {
     "place": "Chiang Rai",
-    "title": "White Temple & the ASEAN Flower Festival",
+    "title": "Chiang Mai Arrival / White Temple / ASEAN Flower Festival / Chiang Rai",
     "paragraphs": [
       "11:05 Hrs. Arrive at Chiang Mai International Airport on flight <strong>TR696</strong>. The Asian Plus Travel team will meet you, assist with luggage and take you to lunch.",
       "After lunch, depart by scenic drive to Chiang Rai (approximately 3 hours’ drive). On the way, make a short stop at <strong>Mae Kachan Hot Spring</strong>. Take a brief rest and observe the natural hot spring vents and mineral water channels, where locals traditionally boil quail eggs using the geothermal heat. You may also enjoy a quick foot-soak before continuing the journey to Chiang Rai.",
@@ -155,11 +155,11 @@ const days = [
     ]
   },
   {
-    "place": "Ang Khang",
+    "place": "Doi Ang Khang",
     "title": "Mountain blossoms & Hinoki Land",
     "paragraphs": [
-      "Check out and depart for <strong>Doi Angkhang</strong> (approximately 1 hour’s drive), a high mountain area covering more than 8,000 acres along the Thai–Myanmar border (1,400 meters above sea level), home to several hill tribe communities.",
-      "Visit the <strong>Royal Angkhang Agricultural Station Project</strong>, established as a research and experimental station for temperate crops such as winter vegetables, fruits, and flowers. One of the highlights during the season is the Cherry Blossom (known locally as “Phaya Seur-Klong”), a beautiful northern blossom naturally distributed in the mountainous regions of Thailand.",
+      "Check out and depart for <strong>Doi Ang Khang</strong> (approximately 1 hour’s drive), a high mountain area covering more than 8,000 acres along the Thai–Myanmar border (1,400 meters above sea level), home to several hill tribe communities.",
+      "Visit the <strong>Royal Ang Khang Agricultural Station Project</strong>, established as a research and experimental station for temperate crops such as winter vegetables, fruits, and flowers. One of the highlights during the season is the Cherry Blossom (known locally as “Phaya Seur-Klong”), a beautiful northern blossom naturally distributed in the mountainous regions of Thailand.",
       "Lunch will be enjoyed at a local restaurant serving a variety of freshly cooked dishes, highlighting the gentle flavors of Thai cuisine in a natural environment.",
       "Depart for <strong>Hinoki Land</strong> (approximately 1 hour’s drive), a Japanese-themed cultural park and the first and only Hinoki wood kingdom in Thailand. This unique attraction showcases authentic Japanese-inspired architecture constructed from fragrant hinoki cypress wood, beautifully harmonized with the scenic Northern Thai Mountain landscape.",
       "Stroll through traditional Japanese-style buildings, admire the iconic red torii gates and castle replica, and enjoy the peaceful atmosphere that blends cultural elegance with natural beauty, perfect for photography and a relaxing cultural experience.",
@@ -168,7 +168,7 @@ const days = [
     ],
     "photo": "5.jpg",
     "album": "https://photos.app.goo.gl/Hb4PJmdSzNbwkdzt5",
-    "albumTitle": "Doi Angkhang & Hinoki Land",
+    "albumTitle": "Doi Ang Khang & Hinoki Land",
     "hotel": 3,
     "meals": [
       "Breakfast",
@@ -179,7 +179,7 @@ const days = [
       "meeting": "",
       "departure": "",
       "scheduled": "08:30",
-      "highlights": "Royal Angkhang Agricultural Station • Hinoki Land • Khum Khantoke",
+      "highlights": "Royal Ang Khang Agricultural Station • Hinoki Land • Khum Khantoke",
       "walking": "The route includes outdoor gardens and mountain roads.",
       "bring": "A warm layer and comfortable walking shoes.",
       "updated": "",
@@ -195,7 +195,7 @@ const days = [
     ]
   },
   {
-    "place": "Inthanon",
+    "place": "Doi Inthanon",
     "title": "Thailand’s highest peak",
     "paragraphs": [
       "Pick up from the hotel lobby and depart for <strong>Doi Inthanon National Park</strong>, renowned for its cool mountain climate, lush evergreen forests, and beautiful natural scenery.",
@@ -237,11 +237,11 @@ const days = [
   },
   {
     "place": "Chiang Mai",
-    "title": "A garden tram ride & farewell",
+    "title": "Royal Flora Ratchaphruek / Chiang Mai Departure",
     "paragraphs": [
       "Check out and depart to visit <strong>Royal Flora Ratchaphruek</strong>, featuring beautifully landscaped flower gardens, organic demonstration plots, and a diverse collection of tropical plants. Enjoy a relaxing tram ride around the expansive park, passing international garden zones, themed pavilions, and vibrant seasonal flower displays set against a scenic mountain backdrop.",
       "Lunch will be served at a selected local restaurant, providing a relaxed and unhurried final taste of Northern Thai hospitality before transferring to the airport.",
-      "Depart Chiang Mai on <strong>TR699</strong> at 16:40 and arrive in Singapore at 20:55."
+      "16:40 Hrs. Depart from Chiang Mai International Airport on flight <strong>TR699</strong>."
     ],
     "photo": "7.jpg",
     "album": "https://photos.app.goo.gl/mJNCpt3y4viCigdDA",
