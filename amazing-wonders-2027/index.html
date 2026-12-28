@@ -28,7 +28,7 @@
 .vans b{display:block;margin-bottom:8px}
 #room-allocation tr.chosen,.vans .chosen{background:#fadce1!important;outline:2px solid #812748;outline-offset:-2px}
 @media(max-width:600px){#room-allocation table{font-size:15px}#room-allocation th,#room-allocation td{padding:9px 5px}.alloc-nav{gap:7px}.alloc-nav a{font-size:15px;padding:11px 12px}}
-</style><link rel="stylesheet" href="../northern-highlands-2027/companion.css?v=slides01"><link rel="stylesheet" href="journey.css?v=4"></head><body>
+</style><link rel="stylesheet" href="../northern-highlands-2027/companion.css?v=slides01"><link rel="stylesheet" href="journey.css?v=5"></head><body>
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="assets/logo.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
 
@@ -72,7 +72,13 @@
 <use href="#paddies" clip-path="url(#flowers)"/>
 </g></svg><button id="motion" aria-label="Pause motion" title="Pause motion"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg></button><div class="eyebrow">14–21 January 2027 | 8 Days 7 Nights</div><h1>Amazing Wonders<br>of Northern Thailand</h1><p>A Cultural and Scenic Journey through Northern Thailand</p>
 <div class="cta"><a class="pill" href="#itinerary">Explore itinerary ↓</a><button class="pill pale" data-slide="4">Route map ↗</button></div></section>
-<main><div id="presentation" role="region" aria-labelledby="slidesTitle">
+<main><div id="video" role="region" aria-labelledby="videoTitle">
+<div class="videoIntro"><small>Asian Plus Travel Thailand</small><h2 id="videoTitle">Tour video</h2><p id="pending">Coming soon</p></div>
+<div id="tourPoster"><img loading="lazy" width="560" height="373" src="assets/day-4.webp" alt="The winding No. 3 Road in Nan">
+<svg class="filmPlay" aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#792529" fill-opacity=".92" stroke="#fff7e9" stroke-width="2"/><path fill="#fff7e9" d="M32 24L56 40 32 56Z"/></svg>
+<div class="filmCaption" aria-hidden="true">Amazing Wonders of Northern Thailand<span>14–21 JANUARY 2027</span></div>
+</div></div>
+<div id="presentation" role="region" aria-labelledby="slidesTitle">
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge</button></div>
 <button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Amazing Wonders of Northern Thailand · Slide 1" width="1920" height="1080" loading="lazy"></button>
 <div class="slideControls"><button id="inlineFirst">First slide</button><button id="inlinePrev">Previous</button><output aria-live="polite"></output><button id="inlineNext">Next</button></div>
@@ -145,7 +151,7 @@ function menuIcon(id){
 }
 const primaryLinks={home:'Home',itinerary:'Itinerary','trip-info':'Hotels & Trip Info','trip-guidelines':'Trip Guidelines',gallery:'Photo Gallery'}
 Object.assign(menuSymbols,{today:menuSymbols.itinerary,arrival:menuSymbols.directory,dining:menuSymbols.included,packing:menuSymbols['trip-info'],help:menuSymbols.care,memories:menuSymbols.gallery})
-const moreLinks={today:'My Trip',arrival:'Chiang Mai Arrival',help:'Emergency Contacts',packing:'Packing & Weather',dining:'Dining',care:'Comfort & Care',faq:'Travel FAQ',about:'About APT',presentation:'Tour Slides',included:'What’s Included'}
+const moreLinks={today:'My Trip',arrival:'Chiang Mai Arrival',help:'Emergency Contacts',packing:'Packing & Weather',dining:'Dining',care:'Comfort & Care',faq:'Travel FAQ',about:'About APT',video:'Tour Video',presentation:'Tour Slides',included:'What’s Included'}
 const links=obj=>Object.entries(obj).map(([id,label])=>'<a href="#'+id+'">'+esc(label)+'</a>').join('')
 const panel=one('#menuPanel'),toggle=one('#more'),menu=one('#tripMenu'),bar=one('header'),actions=one('.actions')
 const compact=matchMedia('(max-width: 1199px)')
