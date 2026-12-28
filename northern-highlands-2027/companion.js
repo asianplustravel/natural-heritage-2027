@@ -40,8 +40,8 @@
   packed()
   const days=['Chiang Mai & Chamcha Market','Doi Inthanon & Wachirathan','Doi Angkhang to Doi Tung','Doi Tung & Mae Sai','White Temple & Singha Park']
   const events=[
-    [10,'08:00','Singapore Changi Airport · Scoot TR676 at 09:00 Singapore time. Check your ticket for boarding details.'],
-    [10,'11:05','Arrival at Chiang Mai Airport. Meet the team after customs.'],
+    [10,'09:00','Scoot TR676 · Singapore Changi Airport. Arrive in Chiang Mai at 11:05 Chiang Mai time. Check your ticket for boarding details.','+08:00'],
+    [10,'11:05','Scoot TR676 · Chiang Mai Airport. Meet the team after customs.'],
     [11,'08:30','Meet in the lobby at Dusit Princess Chiang Mai.'],
     [12,'07:00','Check out of Dusit Princess Chiang Mai before departure. Bring your luggage.'],
     [13,'08:30','Doi Tung Lodge after breakfast. Confirm the meeting spot with your guide.'],
@@ -56,8 +56,10 @@
     by('journey').textContent=after?'The onward journey':days[i]
     by('where').textContent=after?'See the main group programme for 14–21 January.':'Day '+(i+1)+' of 5 · '+['Arrive in Chiang Mai','Day trip from Chiang Mai','Overnight at Doi Tung Lodge','Overnight at Doi Tung Lodge','Rejoin the main group in Chiang Mai'][i]
     by('dayLink').href=after?'#continue':'#day'+(i+1)
-    const event=events.find(([d,time])=>d>day || (d===day && time>=stamp.slice(11,16)))
-    by('departureTime').textContent=event?event[0]+' Jan · '+event[1]+(event===events[1]?' arrival':''):'Main group'
+    const event=events.find(([d,time,,offset])=>Date.now()<Date.parse('2027-01-'+d+'T'+time+':00'+(offset||'+07:00')))
+    const heading=by('departureTime').previousElementSibling
+    heading.textContent=event===events[0]?'Departure · Singapore time':event===events[1]?'Arrival · Chiang Mai time':'Next Departure · Thailand time'
+    by('departureTime').textContent=event?event[0]+' Jan · '+event[1]:'Main group'
     by('meet').textContent=event?event[2]:'The last scheduled departure for this programme has passed. See the onward itinerary below.'
   }
   refresh()
