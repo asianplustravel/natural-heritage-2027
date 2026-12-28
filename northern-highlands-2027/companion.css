@@ -128,3 +128,8 @@ main #video{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap
 #deck .zoomTools button,#deck .bar button{font-size:14px;padding:3px 6px}
 #deck .zoomHint,#deck .fileLinks{display:none}
 }
+
+.saveSlides{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+.saveSlides a{display:inline-flex;align-items:center;min-height:46px;border-radius:28px;color:#fff;background:#274b39;padding:8px 20px;font:600 16px/1.4 system-ui}
+.saveSlides small{font:15px/1.4 system-ui;color:#4c5749}
+@media(max-width:480px){#presentation .slideHeading{flex-wrap:wrap;gap:8px}#deck .fileLinks{gap:10px;font-size:14px}}

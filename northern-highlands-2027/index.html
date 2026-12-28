@@ -35,7 +35,7 @@
 .vans b{display:block;margin-bottom:8px}
 #room-allocation tr.chosen,.vans .chosen{background:#fadce1!important;outline:2px solid #812748;outline-offset:-2px}
 @media(max-width:600px){#room-allocation table{font-size:15px}#room-allocation th,#room-allocation td{padding:9px 5px}.alloc-nav{gap:7px}.alloc-nav a{font-size:15px;padding:11px 12px}}
-</style><link rel="stylesheet" href="companion.css?v=zoom02"></head><body>
+</style><link rel="stylesheet" href="companion.css?v=zoom03"></head><body>
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="../apt-logo-offwhite.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
 <nav id="tripMenu" aria-label="Trip navigation">
@@ -87,6 +87,7 @@
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge &amp; zoom</button></div>
 <button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Northern Highlands Discovery · Slide 1" width="1920" height="1080" loading="eager" decoding="async"></button>
 <div class="slideControls"><button id="inlineFirst">First slide</button><button id="inlinePrev">Previous</button><output aria-live="polite"></output><button id="inlineNext">Next</button></div>
+<div class="saveSlides"><a href="Northern-Highlands-2027-Slides.pdf" download>↓ Download slides (PDF)</a><small>11 slides · 8.3 MB</small></div>
 </div>
 <section id="today" class="compass">
 <div class="row"><h2>My Trip</h2><div class="paths"><button id="smaller" aria-label="Decrease text size">A−</button><span id="size" aria-live="polite">100%</span><button id="larger" aria-label="Increase text size">A+</button></div></div>
@@ -128,7 +129,7 @@
 <div class="zoomHint">Pinch or double-tap to zoom · Drag to read</div>
 <div class="zoomStage"><img id="slide" alt="Tour presentation" draggable="false"></div>
 <div class="bar"><button id="deckFirst" aria-label="First slide">First</button><button id="prev">Previous</button><output aria-live="polite"></output><button id="next">Next</button></div>
-<div class="fileLinks"><a href="program.pdf?v=jan14" target="_blank" rel="noopener">Full program (PDF)</a><a id="fullSlide" target="_blank" rel="noopener">Open full size ↗</a></div></dialog>
+<div class="fileLinks"><a href="Northern-Highlands-2027-Slides.pdf" download>Download slides (PDF)</a><a id="fullSlide" target="_blank" rel="noopener">Open full size ↗</a></div></dialog>
 <dialog id="photoViewer" aria-label="Tour viewer"><div class="controls"><button id="photoPrev">← Previous</button><output aria-live="polite"></output><button id="photoNext">Next →</button><button id="photoClose" aria-label="Close">✕</button></div><div class="screen"><img alt=""></div><a id="original" target="_blank" rel="noopener">Open full size ↗</a></dialog>
 <script>
 const one=s=>document.querySelector(s),write=(s,h)=>one(s).innerHTML=h,esc=s=>s.replaceAll('&','&amp;')
