@@ -6,10 +6,10 @@ const trip = {
   "zone": "Asia/Bangkok",
   "timeLabel": "Thailand",
   "hero": "ang-khang.jpg",
-  "art": "art4.webp",
+  "art": "rose-hills.webp",
   "pdf": "Natural-Heritage-5-11-Jan-2027.pdf?v=TR696-TR699-nh38rooms",
   "video": "ExYRzFBBicQ",
-  "videoIntro": "Follow the route from Chiang Mai to Chiang Rai, through the gardens of Doi Tung and the cherry blossoms of Doi Ang Khang.",
+  "videoIntro": "Follow the route from Chiang Mai to Chiang Rai, through Mae Fah Luang Garden at Doi Tung and the cherry blossoms of Doi Ang Khang.",
   "slides": [
     "slides/1.png?v=nh38rooms",
     "slides/2.png?v=nh38rooms",
