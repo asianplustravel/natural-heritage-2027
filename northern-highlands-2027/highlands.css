@@ -7,10 +7,19 @@ dialog{width:min(96vw,1600px);background:#f5f6ef;padding:12px;border:none;border
 @media(max-width:800px){html{--top-gap:78px}#home{min-height:550px;padding:52px 4% 0;background-size:auto 100%}#home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#ffd5dc66 0%,#ffdedddd 48%,transparent 72%)}h1{font-size:clamp(40px,9.8vw,58px);max-width:12em}#home p{max-width:18em}.pill{font-size:15px;padding:12px 15px}.cta{gap:8px;flex-wrap:wrap}main>section,#video{padding:34px 0}.daygrid,#included,.hotels{display:block}.hotels>div{margin-bottom:12px}aside,.photos,.days{grid-template-columns:repeat(2,1fr);gap:12px}aside{margin-bottom:18px}.days a{padding:10px;font-size:16px}.photo span{font-size:14px}.photo img{border-radius:10px}.controls{font-size:14px;flex-wrap:wrap}.controls button{padding:8px 10px}.controls output{order:-1;flex-basis:100%}footer{font-size:15px;gap:14px}footer .brand{width:100px}}
 @media(max-width:370px){#home{min-height:595px}.cta{flex-direction:column}}
 /* Tea leaves and cherry blossoms */
-.breeze,#motion,.landscape{display:none}
+.breeze,#motion,.landscape,.sprig{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
+ .sprig{display:block;position:absolute;bottom:0;left:-1%;width:min(28%,460px);z-index:-1;overflow:visible;pointer-events:none}
+ .sprig.east{left:auto;right:-2%;width:min(21%,360px);transform:scaleX(-1)}
+ .sway{transform-origin:0 244px;animation:sakura-sway 6.4s ease-in-out infinite alternate}
+ .east .sway{animation-delay:-4s;animation-duration:7.2s}
+ .flutter{transform-origin:0 0;animation:sakura-flutter 3.3s ease-in-out infinite alternate}
+ @keyframes sakura-sway{0%{transform:rotate(-2.4deg)}42%{transform:rotate(1deg)}65%{transform:rotate(.4deg)}100%{transform:rotate(2.3deg)}}
+ @keyframes sakura-flutter{from{transform:rotate(-5deg) scaleY(.94)}to{transform:rotate(5deg) scaleY(1)}}
+ .still .sway,.still .flutter{animation-play-state:paused}
+ @media(max-width:800px){.sprig{width:45%}.sprig.east{width:37%;bottom:25px}}
  #home{overflow:hidden;background-image:none}
- .landscape{display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;background:url(hills.webp) center bottom/cover no-repeat;transform-origin:55% 65%;animation:hills-breathe 24s ease-in-out infinite alternate}
+ .landscape{display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;background:url(hills.webp) center bottom/cover no-repeat;}
  .landscape:before,.landscape:after{content:"";position:absolute;pointer-events:none}
  .landscape:before{inset:44% -12% 8%;background:radial-gradient(ellipse 22% 15% at 40% 58%,#fffef3a3,transparent),radial-gradient(ellipse 19% 11% at 65% 37%,#fffaf391,transparent),radial-gradient(ellipse 20% 8% at 22% 41%,#fffbefa6,transparent);animation:highland-mist 19s ease-in-out infinite alternate}
  .landscape:after{inset:0;background:radial-gradient(ellipse 17% 27% at 81% 48%,#ffe6a952,transparent);animation:soft-light 8s ease-in-out infinite alternate}
@@ -24,7 +33,7 @@ dialog{width:min(96vw,1600px);background:#f5f6ef;padding:12px;border:none;border
  .still .breeze i,.still .breeze i svg,.still .landscape,.still .landscape:before,.still .landscape:after{animation-play-state:paused}
  @keyframes valley-fall{0%{transform:translateY(0);opacity:0}15%,85%{opacity:var(--density)}100%{transform:translateY(calc(100vh + 70px));opacity:0}}
  @keyframes valley-turn{0%{transform:translateX(calc(-1 * var(--drift))) rotate(-38deg) rotateY(0deg)}55%{transform:translateX(var(--drift)) rotate(56deg) rotateY(56deg)}100%{transform:translateX(0) rotate(149deg) rotateY(18deg)}}
- @keyframes hills-breathe{to{transform:scale(1.045)}}
+
  @keyframes highland-mist{from{transform:translateX(-9%);opacity:.35}to{transform:translateX(10%);opacity:.85}}
  @keyframes soft-light{from{opacity:.15}to{opacity:1}}
 }
