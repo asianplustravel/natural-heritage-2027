@@ -53,14 +53,14 @@
     const i=Math.max(0,Math.min(day-10,4))
     const after=day>14
     by('when').textContent=day<10?'Coming up · 10 January':after?'Northern Highlands · 10–14 January':'Today’s Journey · '+day+' January'
-    by('journey').textContent=after?'The onward journey':days[i]
-    by('where').textContent=after?'See the main group programme for 14–21 January.':'Day '+(i+1)+' of 5 · '+['Arrive in Chiang Mai','Day trip from Chiang Mai','Overnight at Doi Tung Lodge','Overnight at Doi Tung Lodge','Rejoin the main group in Chiang Mai'][i]
-    by('dayLink').href=after?'#continue':'#day'+(i+1)
+    by('journey').textContent=after?'Northern Highlands Discovery':days[i]
+    by('where').textContent=after?'Thank you for travelling with us.':'Day '+(i+1)+' of 5 · '+['Arrive in Chiang Mai','Day trip from Chiang Mai','Overnight at Doi Tung Lodge','Overnight at Doi Tung Lodge','Overnight at Dusit Princess Chiang Mai'][i]
+    by('dayLink').href=after?'#itinerary':'#day'+(i+1)
     const event=events.find(([d,time,,offset])=>Date.now()<Date.parse('2027-01-'+d+'T'+time+':00'+(offset||'+07:00')))
     const heading=by('departureTime').previousElementSibling
     heading.textContent=event===events[0]?'Departure · Singapore time':event===events[1]?'Arrival · Chiang Mai time':'Next Departure · Thailand time'
-    by('departureTime').textContent=event?event[0]+' Jan · '+event[1]:'Main group'
-    by('meet').textContent=event?event[2]:'The last scheduled departure for this programme has passed. See the onward itinerary below.'
+    by('departureTime').textContent=event?event[0]+' Jan · '+event[1]:'Chiang Mai'
+    by('meet').textContent=event?event[2]:'Final stop on 14 January · Dusit Princess Chiang Mai.'
   }
   refresh()
   setInterval(refresh,30000)
