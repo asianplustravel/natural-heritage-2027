@@ -20,8 +20,15 @@ one('#home').style.setProperty('--art','url("'+asset(trip.art)+'")')
 write('#cover','<small>'+range(0,days.length-1)+'</small><h1>'+esc(trip.title)+'<i>'+esc(trip.subtitle)+'</i></h1>'+days.length+' days &nbsp;·&nbsp; '+(days.length-1)+' nights &nbsp; / &nbsp; '+esc(trip.route))
 all('a[href="#pdf"]').forEach(a=>a.href=asset(trip.pdf))
 if(!trip.video)one('#video').hidden=true
-if(trip.video&&!document.documentElement.hasAttribute('data-saved-copy')&&navigator.onLine)one('#video iframe').src='https://www.youtube-nocookie.com/embed/'+trip.video+'?start=0&playsinline=1&rel=0'
-one('#video iframe').title=trip.title+' '+trip.subtitle
+const tourPlayer=one('#video iframe')
+tourPlayer.title=trip.title+' '+trip.subtitle
+one('#tourPoster').addEventListener('click',event=>{
+ if(!trip.video||!navigator.onLine||document.documentElement.hasAttribute('data-saved-copy'))return
+ tourPlayer.src='https://www.youtube-nocookie.com/embed/'+trip.video+'?autoplay=1&start=0&playsinline=1&rel=0'
+ event.currentTarget.remove()
+ tourPlayer.hidden=false
+ tourPlayer.focus({preventScroll:true})
+})
 one('.videoIntro p').textContent=trip.videoIntro
 one('.videoIntro a').href='https://www.youtube.com/watch?v='+trip.video+'&t=0s'
 write('#flights tbody',trip.flights.map(f=>'<tr><td>'+fmt(f.day-1,{...full,month:'short'})+'</td><th scope="row">'+esc(f.number)+'</th><td>'+esc(f.route)+'</td><td>'+esc(f.hours)+'</td></tr>').join(''))

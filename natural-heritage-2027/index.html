@@ -94,6 +94,13 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 #guideViewport:has(.wind-toggle[aria-pressed=true]) .sakura i{animation-play-state:paused}
 @media print{.garden-pair{display:none}}
 
+#video iframe[hidden]{display:none}
+#tourPoster{display:grid;grid-area:1/1;align-items:center;justify-items:center;padding:0;width:100%;overflow:hidden;border-radius:16px;background:#a63c49}
+#tourPoster img{grid-area:1/1;width:100%;height:auto;display:block}
+#tourPoster svg{grid-area:1/1;width:clamp(46px,11%,76px);filter:drop-shadow(0 2px 6px #46132355)}
+#tourPoster:hover rect,#tourPoster:focus-visible rect{fill:#e30012}
+#tourPoster:focus-visible{outline:3px solid #983745;outline-offset:4px}
+@media(max-width:850px){#tourPoster{border-radius:12px}}
 </style><meta name="robots" content="noindex,nofollow"></head><body><div id="guideViewport"><div class="sakura margins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="../apt-logo-offwhite.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
@@ -108,7 +115,11 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <div class="videoIntro"><small>Asian Plus Travel Thailand</small><h2 id="videoTitle">Tour video</h2>
 <p></p>
 <a href="#watch" target="_blank" rel="noopener">Watch on YouTube</a></div>
-<iframe title="Tour video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<button id="tourPoster" type="button" aria-label="Play Natural Heritage of Northern Thailand on YouTube">
+<img src="sakura-video.jpg" width="1920" height="1080" alt="" loading="lazy">
+<svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#d32836"/><path fill="white" d="M28 13l19 11-19 11z"/></svg>
+</button>
+<iframe hidden title="Tour video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 </div>
 <div id="presentation" role="region" aria-labelledby="slidesTitle">
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge</button></div>
@@ -236,7 +247,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 
 <script src="../trip-data.js?v=nhRoseCover"></script>
 <script src="../program.js?v=nh38rooms"></script>
-<script src="../guide.js?v=nh38rooms"></script>
+<script src="../guide.js?v=nhVideoRose1"></script>
 <script src="../slides.js?v=tools2"></script>
 <script src="../navigation.js?v=mobile1"></script>
 <script src="../tools.js?v=mobile4"></script></body></html>
