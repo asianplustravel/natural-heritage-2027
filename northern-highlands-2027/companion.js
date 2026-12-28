@@ -62,20 +62,4 @@
   refresh()
   setInterval(refresh,30000)
   document.addEventListener('visibilitychange',refresh)
-  const pick=by('pick'),share=by('sharePics'),clear=by('clearPics'),status=by('picStatus')
-  let files=[],urls=[]
-  function preview(){
-    urls.forEach(u=>URL.revokeObjectURL(u))
-    files=Array.from(pick.files).filter(f=>f.type.startsWith('image/'))
-    urls=files.map(f=>URL.createObjectURL(f))
-    by('snaps').replaceChildren(...urls.map((src,i)=>{
-      const img=new Image();img.src=src;img.alt=files[i].name;img.loading='lazy';return img
-    }))
-    clear.hidden=!files.length
-    share.hidden=!files.length||!navigator.canShare?.({files})
-    status.textContent=files.length&&share.hidden?'For this selection, use Share in your device’s photo app.':''
-  }
-  pick.onchange=preview
-  clear.onclick=()=>{pick.value='';preview()}
-  share.onclick=async()=>{try{await navigator.share({files,title:'Northern Highlands Discovery'})}catch(e){if(e.name!=='AbortError')status.textContent='Share these pictures from your photo app.'}}
 })()
