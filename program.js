@@ -3,7 +3,7 @@ const days = [
     "place": "Chiang Rai",
     "title": "White Temple & the ASEAN Flower Festival",
     "paragraphs": [
-      "Fly from Singapore on <strong>TR696</strong> at 09:00 and arrive at Chiang Mai International Airport at 11:05. The Asian Plus Travel Team will welcome you, help with your luggage and take you to lunch.",
+      "11:05 Hrs. Arrive at Chiang Mai International Airport on flight <strong>TR696</strong>. The Asian Plus Travel team will meet you, assist with luggage and take you to lunch.",
       "After lunch, depart by scenic drive to Chiang Rai (approximately 3 hours’ drive). On the way, make a short stop at <strong>Mae Kachan Hot Spring</strong>. Take a brief rest and observe the natural hot spring vents and mineral water channels, where locals traditionally boil quail eggs using the geothermal heat. You may also enjoy a quick foot-soak before continuing the journey to Chiang Rai.",
       "Upon arrival in Chiang Rai, visit the <strong>White Temple (Wat Rong Khun)</strong>. Fragments of mirrored glass catch the light across the white façade. Then transfer to the hotel for check-in and time to rest and refresh after the journey.",
       "Dinner will be specially arranged at a quality local restaurant in a calm and pleasant atmosphere.",
