@@ -1,4 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northern Highlands Discovery | Asian Plus Travel</title>
+<link rel="preload" as="image" href="tour-1-960.webp" media="(max-width: 700px)">
+<link rel="preload" as="image" href="tour-1-1440.webp" media="(min-width: 701px)">
 <meta name="description" content="A Scenic Journey through Northern Thailand’s Highlands · 10–14 January 2027. Chiang Mai, Doi Inthanon, Doi Angkhang, Doi Tung and Mae Sai."><meta name="theme-color" content="#234b38"><meta property="og:image" content="https://www.asianplustravel.net/northern-highlands-2027/s1.webp"><link rel="icon" href="highlands.svg" type="image/svg+xml">
 <link rel="icon" sizes="32x32" type="image/png" href="highlands-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="highlands-192.png">
@@ -83,7 +85,7 @@
 <video hidden controls playsinline preload="none" poster="p5.webp" aria-label="Northern Highlands Discovery tour video"></video></div>
 <div id="presentation" role="region" aria-labelledby="slidesTitle">
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge</button></div>
-<button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Northern Highlands Discovery · Slide 1" width="1920" height="1080" loading="lazy"></button>
+<button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Northern Highlands Discovery · Slide 1" width="1920" height="1080" loading="eager" decoding="async"></button>
 <div class="slideControls"><button id="inlineFirst">First slide</button><button id="inlinePrev">Previous</button><output aria-live="polite"></output><button id="inlineNext">Next</button></div>
 </div>
 <section id="today" class="compass">
@@ -200,14 +202,44 @@ const deck=document.querySelector('#deck'),slide=document.querySelector('#slide'
 let page=1
 const presentation=document.querySelector('#presentation')
 const preview=presentation.querySelector('img')
+const smallScreen=matchMedia('(max-width: 700px)')
+const upcoming=new Image()
+upcoming.fetchPriority='low'
+const original=n=>asset(trip.slides[n-1])
+function thumbnail(n){
+  if(n===11)return original(n)
+  return asset('tour-'+n+'-'+(smallScreen.matches?960:1440)+(n===10?'.svg':'.webp'))
+}
+let nearby=!('IntersectionObserver' in window)
+function warmNext(){
+  if(navigator.connection?.saveData||navigator.onLine===false||(!nearby&&!deck.open))return
+  const active=deck.open?slide:preview
+  if(!active.complete||!active.naturalWidth)return
+  const next=page%trip.slides.length+1
+  const url=deck.open?original(next):thumbnail(next)
+  if(upcoming.getAttribute('src')!==url)upcoming.src=url
+}
+if(!nearby)new IntersectionObserver(([entry])=>{
+  nearby=entry.isIntersecting
+  if(nearby)warmNext()
+},{rootMargin:'500px'}).observe(presentation)
+for(const img of [preview,slide]){
+  img.addEventListener('load',warmNext)
+  img.addEventListener('error',()=>{
+    const fallback=img===preview?original(page):thumbnail(page)
+    if(img.getAttribute('src')!==fallback)img.src=fallback
+  })
+}
 function display(n){
   page=(n-1+trip.slides.length)%trip.slides.length+1
-  preview.src=asset(trip.slides[page-1])
-  preview.alt=trip.title+' · Slide '+page
-  document.querySelector('#fullSlide').href=preview.src
-  if(deck.open){slide.src=preview.src;slide.alt=preview.alt}
+  const target=deck.open?slide:preview
+  const url=deck.open?original(page):thumbnail(page)
+  target.alt=trip.title+' · Slide '+page
+  if(target.getAttribute('src')!==url)target.src=url
+  document.querySelector('#fullSlide').href=original(page)
   for(const area of [presentation,deck])area.querySelector('output').textContent=page+' / '+trip.slides.length
 }
+smallScreen.addEventListener?.('change',()=>display(page))
 let slideOpener
 function enlarge(event){
   slideOpener=event.currentTarget
@@ -215,6 +247,7 @@ function enlarge(event){
   display(page)
 }
 deck.addEventListener('close',()=>{
+  display(page)
   const target=slideOpener?.getClientRects().length ? slideOpener : document.getElementById('more')
   target.focus({preventScroll:true})
 })
@@ -241,7 +274,7 @@ for(const [area,img] of [[presentation,preview],[deck,slide]]){
 }
 if(!document.documentElement.hasAttribute('data-saved-copy'))display(1)
 
-document.querySelectorAll('[data-slide]').forEach(btn=>btn.onclick=event=>{display(Number(btn.dataset.slide));enlarge(event)})
+document.querySelectorAll('[data-slide]').forEach(btn=>btn.onclick=event=>{page=Number(btn.dataset.slide);enlarge(event)})
 deck.addEventListener('click',e=>{if(e.target===deck)deck.close()})
 })()
 const viewer=one('#photoViewer'),frame=one('.screen img'),photos=[...document.querySelectorAll('[data-photo] img')]
