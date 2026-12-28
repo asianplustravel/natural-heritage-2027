@@ -1,0 +1,20 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>Northern Highlands Discovery</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5aebc"/><stop offset=".52" stop-color="#ffe5c0"/></linearGradient>
+<linearGradient id="leaf" x2=".4" y2="1"><stop stop-color="#649453"/><stop offset="1" stop-color="#153d32"/></linearGradient>
+<linearGradient id="pink" x2="0" y2="1"><stop stop-color="#fff0eb"/><stop offset=".55" stop-color="#ffb1be"/><stop offset="1" stop-color="#da5078"/></linearGradient>
+<path id="petal" d="M0 6C-38-7-67-57-40-86Q-25-101-13-96L0-80L13-96Q25-101 40-86C67-57 38-7 0 6" fill="url(#pink)" stroke="#ad385b" stroke-width="5" stroke-linejoin="round"/>
+</defs>
+<rect width="512" height="512" fill="url(#sky)"/>
+<circle cx="326" cy="157" r="64" fill="#fff9d7"/>
+<path fill="#8ca486" d="M0 188Q71 145 148 208Q206 194 243 175Q279 155 332 196Q379 176 425 152Q462 137 512 165V512H0Z"/>
+<path fill="#447764" d="M0 225Q126 167 227 239Q330 250 512 172V512H0Z"/>
+<path fill="url(#leaf)" d="M0 227Q156 206 285 294Q386 254 512 245V512H0Z"/>
+<path fill="#b4ce72" d="M0 248Q153 228 285 309Q120 257 0 285ZM0 310Q150 282 250 335Q102 313 0 365Z"/>
+<path fill="#164638" d="M512 203C392 275 221 254 0 455V512H512Z"/>
+<path fill="#b7d672" d="M512 202C396 269 172 273 0 455C219 300 395 318 512 238ZM512 273C407 342 219 322 49 512H95C247 366 446 369 512 308ZM512 354C449 406 318 389 178 512H244C359 428 458 452 512 391ZM512 443Q420 462 348 512H433L512 485Z"/>
+<g transform="translate(164 195) rotate(-12) scale(1.03)">
+<use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/>
+<circle r="25" fill="#a42d56"/><circle r="15" fill="#ffd772"/>
+</g></svg>
