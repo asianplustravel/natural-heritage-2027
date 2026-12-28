@@ -85,3 +85,22 @@ main a.day-photos{margin-top:12px;background:#f8dfe3;color:#73223f}
 main #memories .album-row a:hover,main a.day-photos:hover{background:#812748;color:white}
 .album-row svg,.day-photos svg{flex:none}
 @media(max-width:760px){.album-row{display:grid;gap:14px;padding:16px}.album-row>div{gap:10px}.album-row strong{font-size:1.12em}.album-row span{padding:5px 9px}main #memories .album-row a{padding:12px}}
+
+main #video{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:5%;padding:38px 0;margin-bottom:34px;border-bottom:1px solid #c7d5be}
+#tourPoster,#video video{grid-area:1/1;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#e1ecd9}
+#tourPoster img{width:100%;height:100%;object-fit:cover}
+.videoIntro small,#pending{color:var(--rose)}
+#pending{display:inline-block;padding:8px 18px;border:1px solid var(--rose);border-radius:28px;margin:6px 0;font-weight:600}
+#pending[hidden]{display:none}
+#slidePreview img{background:#e1ecd9}
+#presentation .slideHeading button,#presentation .slideControls button{color:var(--pine);border-color:var(--pine)}
+#presentation #inlineNext,#presentation button:not(#slidePreview):hover{background:#274b39;color:white}
+#deck{background:#234b38;color:#fff;width:min(96vw,1200px)}
+#deck img{width:100%;max-height:70dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
+#deck .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 0}
+#deck button{border:1px solid #ffd7dc;border-radius:24px;min-height:44px;padding:6px 14px;font-size:16px}
+#deck p{font-size:15px;margin:4px 0}
+#fullSlide{font-size:16px;text-decoration:underline}
+#slidePreview{touch-action:pan-y pinch-zoom}
+@media(max-width:850px){main #video{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px 0;margin-bottom:24px}#tourPoster{border-radius:12px}.videoIntro h2{font-size:29px}#pending{font-size:15px;padding:6px 12px}}
+@media(max-width:480px){#deck .bar{gap:5px}#deck button{padding:5px 8px;font-size:15px}#deck{padding:8px}#deck output{font-size:15px}#deck #deckFirst,#presentation #inlineFirst{border-color:transparent}}
