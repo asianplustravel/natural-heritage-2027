@@ -9,8 +9,6 @@
   const guest = by('guestNo')
   function remember() {
     save('seat',guest.value)
-    const result = document.querySelector('#lookup output').textContent
-    by('identity').textContent = result ? result.split(' · ').slice(-3).join(' · ') : 'Find my room & van'
   }
   guest.addEventListener('change',remember)
   guest.value=get('seat')
