@@ -36,7 +36,7 @@ const fields=rows=>'<dl>'+rows.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)
 function hotelImages(h,id){
  if(!h.photos?.length)return ''
  return '<div class="hotelImages">'+h.photos.map((photo,k)=>
- '<button type="button" data-hotel="'+id+'" data-photo="'+k+'" aria-haspopup="dialog" aria-label="Enlarge '+esc(h.name)+' · '+esc(photo.label)+'"><img loading="lazy" decoding="async" src="'+esc(asset(photo.file))+'" alt="'+esc(photo.alt)+'"><span>'+esc(photo.label)+' <i aria-hidden="true">⤢</i></span></button>'
+ '<button type="button" data-hotel="'+id+'" data-photo="'+k+'" aria-haspopup="dialog" aria-label="Enlarge '+esc(h.name)+' · '+esc(photo.label)+'"><img loading="lazy" decoding="async" src="'+esc(asset(photo.preview||photo.file))+'" alt="'+esc(photo.alt)+'"><span>'+esc(photo.label)+' <i aria-hidden="true">⤢</i></span></button>'
  ).join('')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(h.photoSource)+'">Photos: '+esc(h.credit)+'</a></div>'
 }
 write('#stays','<p>'+esc(trip.hotelNote)+'</p><p>Tap a photo to enlarge it. Photos are for reference. Your room and bed layout may vary.</p>'+trip.hotels.map((h,id)=>{

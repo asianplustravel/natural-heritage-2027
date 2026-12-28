@@ -5,7 +5,7 @@ const trip = {
   "start": "2027-01-05",
   "zone": "Asia/Bangkok",
   "timeLabel": "Thailand",
-  "hero": "ang-khang.jpg",
+  "hero": "natural-heritage-2027/cherry.webp",
   "art": "rose-hills.webp",
   "pdf": "Natural-Heritage-5-11-Jan-2027.pdf?v=TR696-TR699-nh38rooms",
   "video": "ExYRzFBBicQ",
@@ -16,17 +16,17 @@ const trip = {
     "slides/3.png?v=nh38rooms",
     "slides/4.png?v=nh38rooms",
     "slides/5.png?v=nh38rooms",
-    "slides/6.png?v=nh38rooms",
-    "slides/7.png?v=nh38rooms",
-    "slides/8.png?v=nh38rooms",
-    "slides/9.png?v=nh38rooms",
-    "slides/10.png?v=nh38rooms",
-    "slides/11.png?v=nh38rooms",
-    "slides/12.png?v=nh38rooms",
-    "slides/13.png?v=nh38rooms",
-    "slides/14.png?v=nh38rooms",
-    "slides/15.png?v=nh38rooms",
-    "slides/16.png?v=nh38rooms",
+    "slides/6.png?v=nhRose2",
+    "slides/7.png?v=nhRose2",
+    "slides/8.png?v=nhRose2",
+    "slides/9.png?v=nhRose2",
+    "slides/10.png?v=nhRose2",
+    "slides/11.png?v=nhRose2",
+    "slides/12.png?v=nhRose2",
+    "slides/13.png?v=nhRose2",
+    "slides/14.png?v=nhRose2",
+    "slides/15.png?v=nhRose2",
+    "slides/16.png?v=nhRose2",
     "slides/17.png?v=nh38rooms",
     "slides/18.png?v=nh38rooms"
   ],
@@ -42,11 +42,13 @@ const trip = {
       "credit": "Chiang Rai Guide",
       "photos": [
         {
+          "preview": "natural-heritage-2027/wiang-inn-1.webp",
           "file": "hotels/wiang-inn-1.webp",
           "label": "Entrance",
           "alt": "Hotel entrance with the Wiang Inn sign"
         },
         {
+          "preview": "natural-heritage-2027/wiang-inn-2.webp",
           "file": "hotels/wiang-inn-2.webp",
           "label": "Guest room",
           "alt": "Twin beds beneath a mural"
@@ -64,11 +66,13 @@ const trip = {
       "credit": "DoiTung Lodge",
       "photos": [
         {
+          "preview": "natural-heritage-2027/doi-tung-1.webp",
           "file": "hotels/doi-tung-1.jpg",
           "label": "Twin room",
           "alt": "Twin beds and a balcony facing the trees"
         },
         {
+          "preview": "natural-heritage-2027/doi-tung-2.webp",
           "file": "hotels/doi-tung-2.jpg",
           "label": "Double room",
           "alt": "Wood-panelled room with a double bed"
@@ -86,11 +90,13 @@ const trip = {
       "credit": "Sleeping Tree Hotel blog",
       "photos": [
         {
+          "preview": "natural-heritage-2027/sleeping-tree-1.webp",
           "file": "hotels/sleeping-tree-1.jpg",
           "label": "Twin room",
           "alt": "Twin beds and a desk beside the window"
         },
         {
+          "preview": "natural-heritage-2027/sleeping-tree-2.webp",
           "file": "hotels/sleeping-tree-2.jpg",
           "label": "Double room",
           "alt": "Double bed with a view towards the seating area"
@@ -108,11 +114,13 @@ const trip = {
       "credit": "Dusit Princess",
       "photos": [
         {
+          "preview": "natural-heritage-2027/dusit-princess-1.webp",
           "file": "hotels/dusit-princess-1.jpg",
           "label": "Reception",
           "alt": "Reception desk in the hotel lobby"
         },
         {
+          "preview": "natural-heritage-2027/dusit-princess-2.webp",
           "file": "hotels/dusit-princess-2.jpg",
           "label": "Guest room",
           "alt": "Twin beds beside a botanical wall painting"

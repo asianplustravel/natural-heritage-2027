@@ -4,6 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" sizes="180x180" href="sakura-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="sakura-192.png">
+<link rel="preload" as="image" href="cherry.webp" fetchpriority="high">
 <link rel="manifest" href="trip.webmanifest"><style>
 *{box-sizing:border-box}body{margin:0;background:#fffaf4;color:#36191a;font:17px/1.55 system-ui,sans-serif}header,footer,.bar,.dates{display:flex;align-items:center;justify-content:space-between}header,footer{padding:18px 6%;color:white;background:#85061a}header{padding-block:11px}.brand{display:block;width:clamp(120px,14vw,165px);height:auto}footer .brand{width:126px}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}button{border:none;background:none}header button{font-size:15px;border:1px solid #ffdb95;border-radius:30px;padding:7px 18px;color:#ffe1a0}section#home{position:relative;isolation:isolate;background:linear-gradient(110deg,#ae0015 30%,#82031c);color:white;padding:clamp(65px,6vw,112px) 6% clamp(112px,10vw,176px);overflow:hidden}section#home:before,section#home:after{content:'';position:absolute;inset:0;z-index:-1}section#home:before{background:linear-gradient(90deg,#a90016 1%,transparent 36%),var(--hero) center 72%/cover;left:40%;mask-image:linear-gradient(to right,transparent,black 26%)}section#home:after{background:var(--art) right bottom/100% 100% no-repeat;transform:scaleX(-1);right:46%;top:8%;mask-image:linear-gradient(black 0%,transparent 19%,transparent 57%,black 80%)}h1,h2,h3{font:normal clamp(42px,6.1vw,106px)/1 Georgia;margin:16px 0;letter-spacing:-.045em}h1{color:#ffe083}h1 i{display:block;font-size:.69em;line-height:1.25;color:#fff6dc}small,b{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}main{width:min(88%,1220px);margin:40px auto 65px}h2{font-size:clamp(36px,4vw,58px);color:#91091c}.bar span{font-size:15px}.dates{gap:6px;margin:16px 0 28px}.dates button{flex:1;padding:14px 3px;border:1px solid #dfcfc3;border-radius:10px;font-size:15px}.dates strong{display:block;font-size:18px}.dates button:hover{border-color:#980219}button[aria-pressed=true]{background:#a30019;color:white;border-color:transparent}article{display:grid;grid-template-columns:45% 1fr;gap:5%;align-items:center;margin-bottom:38px}article img{width:100%;height:100%;min-height:320px;max-height:460px;object-fit:cover;border-radius:18px}h3{font-size:clamp(32px,3.2vw,48px);line-height:1.1}b{color:#a30019}aside{padding:14px 0;border-top:1px solid #dfcfc3;font-size:16px}footer{font-size:15px}a:hover,header button:hover{text-decoration:underline}
 @media(max-width:800px){header button{font-size:14px;padding:6px 12px}section#home{font-size:clamp(13px,3.8vw,17px);padding:45px 6% 205px}section#home:before{inset:36% 0 0;background:var(--hero) center 72%/cover;mask-image:linear-gradient(transparent,black 50%)}section#home:after{inset:0;transform:none;mask-image:linear-gradient(black,transparent 27%,transparent 80%,black);background-size:130% 100%}h1{font-size:10vw}small{font-size:12px}main{margin-top:16px}.bar span{display:none}.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.dates button,.dates strong{font-size:14px}.dates button{padding:9px 0}.dates em{display:none}article{display:block}article img{min-height:0;height:215px;margin-bottom:17px}}
@@ -18,7 +19,7 @@ dialog{border:0;background:#650313;color:white;border-radius:14px;width:min(96vw
 .flights{margin-bottom:30px;break-inside:avoid}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}caption{text-align:left;font:normal 2rem Georgia;color:#91091c;margin-bottom:14px}th,td{padding:12px 14px;border-bottom:1px solid #e4cfc7}thead{background:#870818;color:white;text-transform:uppercase;letter-spacing:.08em;font-size:14px}tbody th,.flight{color:#91091c}.flight{border-left:3px solid #ac0622;padding:8px 14px;background:#faeee7;font-size:16px}
 @media screen and (max-width:800px){thead{position:absolute;clip-path:inset(100%)}tbody,table,caption{display:block}tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #e4cfc7;padding:10px 0;gap:3px}td,th{border:0;padding:0;font-size:16px}tbody th{grid-area:1/1}td:first-child{grid-area:1/2;text-align:right}td:nth-child(3){grid-column:1/-1}td:last-child{grid-column:1/-1;font-weight:600}caption{margin:0}.flights{margin-bottom:10px}}
 @media print{thead{background:white;color:black}th,td{padding:5px;font-size:12px}}
-@font-face{font-family:APTIcons;src:url(apt-icons.woff) format("woff");font-display:block}
+@font-face{font-family:APTIcons;src:url(social.woff) format("woff");font-display:block}
 footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%,(100% - 1260px)/2) 0;font:14px/1.55 system-ui,sans-serif}
 .footer-top{display:grid;grid-template-columns:1fr 1.6fr auto;gap:clamp(20px,2.5vw,40px);padding-bottom:54px}
 .footer .brand{width:100%;max-width:200px;align-self:start}
@@ -116,7 +117,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <p></p>
 <a href="#watch" target="_blank" rel="noopener">Watch on YouTube</a></div>
 <button id="tourPoster" type="button" aria-label="Play Natural Heritage of Northern Thailand on YouTube">
-<img src="sakura-video.jpg" width="1920" height="1080" alt="" loading="lazy">
+<img src="poster.webp" width="1920" height="1080" alt="" loading="lazy">
 <svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#d32836"/><path fill="white" d="M28 13l19 11-19 11z"/></svg>
 </button>
 <iframe hidden title="Tour video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -245,9 +246,9 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 </details>
 </dialog>
 
-<script src="../trip-data.js?v=nhRoseCover"></script>
-<script src="../program.js?v=nh38rooms"></script>
-<script src="../guide.js?v=nhVideoRose1"></script>
+<script src="../trip-data.js?v=nhMobile2"></script>
+<script src="../program.js?v=nhMobile2"></script>
+<script src="../guide.js?v=nhMobile2"></script>
 <script src="../slides.js?v=nhFast1"></script>
 <script src="../navigation.js?v=mobile1"></script>
-<script src="../tools.js?v=mobile4"></script></body></html>
+<script src="../tools.js?v=nhMobile2"></script></body></html>

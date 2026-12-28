@@ -243,7 +243,7 @@ const days = [
       "Lunch will be served at a selected local restaurant, providing a relaxed and unhurried final taste of Northern Thai hospitality before transferring to the airport.",
       "16:40 Hrs. Depart from Chiang Mai International Airport on flight <strong>TR699</strong>."
     ],
-    "photo": "7.jpg",
+    "photo": "natural-heritage-2027/day-7.webp",
     "album": "https://photos.app.goo.gl/mJNCpt3y4viCigdDA",
     "albumTitle": "Royal Flora & Farewell",
     "hotel": null,
