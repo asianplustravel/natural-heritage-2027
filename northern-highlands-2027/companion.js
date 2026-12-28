@@ -38,7 +38,6 @@
   packed()
   const days=['Chiang Mai & Chamcha Market','Doi Inthanon & Wachirathan','Doi Angkhang to Doi Tung','Doi Tung & Mae Sai','White Temple & Singha Park']
   const events=[
-    [10,'09:00','Scoot TR676 · Singapore Changi Airport. Arrive in Chiang Mai at 11:05 Chiang Mai time. Check your ticket for boarding details.','+08:00'],
     [10,'11:05','Scoot TR676 · Chiang Mai Airport. Meet the team after customs.'],
     [11,'08:30','Meet in the lobby at Dusit Princess Chiang Mai.'],
     [12,'07:00','Check out of Dusit Princess Chiang Mai before departure. Bring your luggage.'],
@@ -54,9 +53,9 @@
     by('journey').textContent=after?'Northern Highlands Discovery':days[i]
     by('where').textContent=after?'Thank you for travelling with us.':'Day '+(i+1)+' of 5 · '+['Arrive in Chiang Mai','Day trip from Chiang Mai','Overnight at Doi Tung Lodge','Overnight at Doi Tung Lodge','Overnight at Dusit Princess Chiang Mai'][i]
     by('dayLink').href=after?'#itinerary':'#day'+(i+1)
-    const event=events.find(([d,time,,offset])=>Date.now()<Date.parse('2027-01-'+d+'T'+time+':00'+(offset||'+07:00')))
+    const event=events.find(([d,time])=>Date.now()<Date.parse('2027-01-'+d+'T'+time+':00'+'+07:00'))
     const heading=by('departureTime').previousElementSibling
-    heading.textContent=event===events[0]?'Departure · Singapore time':event===events[1]?'Arrival · Chiang Mai time':'Next Departure · Thailand time'
+    heading.textContent=event===events[0]?'Arrival · Chiang Mai time':'Next Departure · Thailand time'
     by('departureTime').textContent=event?event[0]+' Jan · '+event[1]:'Chiang Mai'
     by('meet').textContent=event?event[2]:'Final stop on 14 January · Dusit Princess Chiang Mai.'
   }
