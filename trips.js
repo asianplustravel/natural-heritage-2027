@@ -1,5 +1,7 @@
 // Add one entry per published tour. Dates use YYYY-MM-DD in Thailand.
 const trips=[
+ {name:'Amazing Wonders of Northern Thailand',route:'Chiang Mai · Lamphun · Lampang · Phrae · Nan · Phayao',
+  start:'2027-01-14',end:'2027-01-21',cover:'amazing-wonders-2027/assets/sapan.jpg',path:'amazing-wonders-2027/'},
  {name:'Northern Highlands Discovery',route:'Chiang Mai · Doi Angkhang · Doi Tung · Mae Sai',
   start:'2027-01-10',end:'2027-01-14',cover:'northern-highlands-2027/p5.webp',path:'northern-highlands-2027/'},
  {name:'Natural Heritage of Northern Thailand',route:'Chiang Mai & Chiang Rai',
