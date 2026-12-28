@@ -3,7 +3,7 @@ const days = [
     "place": "Chiang Rai",
     "title": "White Temple & the ASEAN Flower Festival",
     "paragraphs": [
-      "Arrive at Chiang Mai International Airport, where you will be warmly welcomed by the Asian Plus Travel Team. Assistance with luggage will be provided before transferring to a carefully selected local restaurant for a delightful welcome lunch, thoughtfully chosen to introduce you to authentic Northern Thai flavors.",
+      "Fly from Singapore on <strong>TR696</strong> at 09:00 and arrive at Chiang Mai International Airport at 11:05. The Asian Plus Travel Team will welcome you, help with your luggage and take you to lunch.",
       "After lunch, depart by scenic drive to Chiang Rai (approximately 3 hours’ drive). On the way, make a short stop at <strong>Mae Kachan Hot Spring</strong>. Take a brief rest and observe the natural hot spring vents and mineral water channels, where locals traditionally boil quail eggs using the geothermal heat. You may also enjoy a quick foot-soak before continuing the journey to Chiang Rai.",
       "Upon arrival in Chiang Rai, visit the <strong>White Temple (Wat Rong Khun)</strong>. Fragments of mirrored glass catch the light across the white façade. Then transfer to the hotel for check-in and time to rest and refresh after the journey.",
       "Dinner will be specially arranged at a quality local restaurant in a calm and pleasant atmosphere.",
@@ -164,7 +164,7 @@ const days = [
       "Depart for <strong>Hinoki Land</strong> (approximately 1 hour’s drive), a Japanese-themed cultural park and the first and only Hinoki wood kingdom in Thailand. This unique attraction showcases authentic Japanese-inspired architecture constructed from fragrant hinoki cypress wood, beautifully harmonized with the scenic Northern Thai Mountain landscape.",
       "Stroll through traditional Japanese-style buildings, admire the iconic red torii gates and castle replica, and enjoy the peaceful atmosphere that blends cultural elegance with natural beauty, perfect for photography and a relaxing cultural experience.",
       "Proceed to Chiang Mai (approximately 2½ hours’ drive) along picturesque mountain routes. Upon arrival, transfer to the hotel for check-in and leisure time.",
-      "Dinner will be enjoyed at a selected restaurant, offering a calm and refined setting along with carefully curated dishes to ensure a relaxed and enjoyable evening."
+      "In the evening, enjoy a traditional Northern Thai dinner at <strong>Khum Khantoke</strong> in Chiang Mai, accompanied by Lanna music and dance."
     ],
     "photo": "5.jpg",
     "album": "https://photos.app.goo.gl/Hb4PJmdSzNbwkdzt5",
@@ -179,7 +179,7 @@ const days = [
       "meeting": "",
       "departure": "",
       "scheduled": "08:30",
-      "highlights": "Royal Angkhang Agricultural Station • Hinoki Land",
+      "highlights": "Royal Angkhang Agricultural Station • Hinoki Land • Khum Khantoke",
       "walking": "The route includes outdoor gardens and mountain roads.",
       "bring": "A warm layer and comfortable walking shoes.",
       "updated": "",
@@ -190,7 +190,8 @@ const days = [
       "Fang",
       "Doi Ang Khang",
       "Hinoki Land",
-      "Chiang Mai"
+      "Chiang Mai",
+      "Khum Khantoke"
     ]
   },
   {
@@ -199,10 +200,10 @@ const days = [
     "paragraphs": [
       "Pick up from the hotel lobby and depart for <strong>Doi Inthanon National Park</strong>, renowned for its cool mountain climate, lush evergreen forests, and beautiful natural scenery.",
       "Upon arrival, visit <strong>Wachirathan Waterfall</strong>, one of Northern Thailand’s most impressive waterfalls, cascading dramatically down a high cliff into the valley below. The waterfall is easily accessible and offers excellent photo opportunities in a scenic natural setting.",
-      "Continue to a <strong>Karen Hill Tribe Village</strong> to experience their traditional lifestyle. Surrounded by vibrant green forests, terraced rice fields, and coffee plantations that support the local families, the village presents a picturesque mountain landscape.",
-      "Lunch will be provided at a selected local restaurant in a relaxed atmosphere.",
-      "Drive up to the summit area of <strong>Doi Inthanon</strong> to visit Thailand’s highest peak at 2,565 meters above sea level. Enjoy a gentle walk along the <strong>Angka Nature Trail</strong>, a short and well-maintained wooden boardwalk surrounded by moss-covered trees and highland vegetation, offering a refreshing and comfortable nature experience. Thereafter, transfer back to the hotel.",
-      "Dinner will be arranged at a selected local restaurant as a pleasant farewell evening, featuring a tasteful selection of Thai specialties in a comfortable setting."
+      "Visit <strong>Mae Klang Luang</strong>, a Karen village surrounded by terraced rice fields and coffee plantations. Learn how local families grow coffee in the highlands.",
+      "Enjoy lunch at Hmong Kitchen.",
+      "Drive up to the summit area of <strong>Doi Inthanon</strong> to visit Thailand’s highest peak at 2,565 meters above sea level. Enjoy a gentle walk along the <strong>Angka Nature Trail</strong>, a short and well-maintained wooden boardwalk surrounded by moss-covered trees and highland vegetation, offering a refreshing and comfortable nature experience. Stop at the <strong>Hmong Market</strong> before returning to Chiang Mai.",
+      "Join the group for a farewell dinner at Dusit Princess Chiang Mai."
     ],
     "photo": "6.jpg",
     "album": "https://photos.app.goo.gl/kbweF39q3Pj1MTeV8",
@@ -217,7 +218,7 @@ const days = [
       "meeting": "",
       "departure": "",
       "scheduled": "08:30",
-      "highlights": "Wachirathan Waterfall • Karen village • Angka Nature Trail",
+      "highlights": "Wachirathan Waterfall • Mae Klang Luang • Angka Nature Trail • Hmong Market",
       "walking": "The trail includes a wooden boardwalk. Ask about an alternative if needed.",
       "bring": "A jacket and shoes with a good grip.",
       "updated": "",
@@ -227,8 +228,10 @@ const days = [
     "route": [
       "Chiang Mai",
       "Wachirathan Waterfall",
-      "Karen village",
+      "Mae Klang Luang",
+      "Hmong Kitchen",
       "Doi Inthanon & Angka Trail",
+      "Hmong Market",
       "Chiang Mai"
     ]
   },
@@ -238,7 +241,7 @@ const days = [
     "paragraphs": [
       "Check out and depart to visit <strong>Royal Flora Ratchaphruek</strong>, featuring beautifully landscaped flower gardens, organic demonstration plots, and a diverse collection of tropical plants. Enjoy a relaxing tram ride around the expansive park, passing international garden zones, themed pavilions, and vibrant seasonal flower displays set against a scenic mountain backdrop.",
       "Lunch will be served at a selected local restaurant, providing a relaxed and unhurried final taste of Northern Thai hospitality before transferring to the airport.",
-      "Then transfer to Chiang Mai International Airport for flight to Singapore."
+      "Depart Chiang Mai on <strong>TR699</strong> at 16:40 and arrive in Singapore at 20:55."
     ],
     "photo": "7.jpg",
     "album": "https://photos.app.goo.gl/mJNCpt3y4viCigdDA",
