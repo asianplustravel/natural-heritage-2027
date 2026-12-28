@@ -4,7 +4,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" sizes="180x180" href="sakura-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="sakura-192.png">
-<link rel="preload" as="image" href="cherry.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width:600px)" href="hills-mobile.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:601px)" href="../rose-hills.webp" fetchpriority="high">
 <link rel="manifest" href="trip.webmanifest"><style>
 *{box-sizing:border-box}body{margin:0;background:#fffaf4;color:#36191a;font:17px/1.55 system-ui,sans-serif}header,footer,.bar,.dates{display:flex;align-items:center;justify-content:space-between}header,footer{padding:18px 6%;color:white;background:#85061a}header{padding-block:11px}.brand{display:block;width:clamp(120px,14vw,165px);height:auto}footer .brand{width:126px}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}button{border:none;background:none}header button{font-size:15px;border:1px solid #ffdb95;border-radius:30px;padding:7px 18px;color:#ffe1a0}section#home{position:relative;isolation:isolate;background:linear-gradient(110deg,#ae0015 30%,#82031c);color:white;padding:clamp(65px,6vw,112px) 6% clamp(112px,10vw,176px);overflow:hidden}section#home:before,section#home:after{content:'';position:absolute;inset:0;z-index:-1}section#home:before{background:linear-gradient(90deg,#a90016 1%,transparent 36%),var(--hero) center 72%/cover;left:40%;mask-image:linear-gradient(to right,transparent,black 26%)}section#home:after{background:var(--art) right bottom/100% 100% no-repeat;transform:scaleX(-1);right:46%;top:8%;mask-image:linear-gradient(black 0%,transparent 19%,transparent 57%,black 80%)}h1,h2,h3{font:normal clamp(42px,6.1vw,106px)/1 Georgia;margin:16px 0;letter-spacing:-.045em}h1{color:#ffe083}h1 i{display:block;font-size:.69em;line-height:1.25;color:#fff6dc}small,b{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}main{width:min(88%,1220px);margin:40px auto 65px}h2{font-size:clamp(36px,4vw,58px);color:#91091c}.bar span{font-size:15px}.dates{gap:6px;margin:16px 0 28px}.dates button{flex:1;padding:14px 3px;border:1px solid #dfcfc3;border-radius:10px;font-size:15px}.dates strong{display:block;font-size:18px}.dates button:hover{border-color:#980219}button[aria-pressed=true]{background:#a30019;color:white;border-color:transparent}article{display:grid;grid-template-columns:45% 1fr;gap:5%;align-items:center;margin-bottom:38px}article img{width:100%;height:100%;min-height:320px;max-height:460px;object-fit:cover;border-radius:18px}h3{font-size:clamp(32px,3.2vw,48px);line-height:1.1}b{color:#a30019}aside{padding:14px 0;border-top:1px solid #dfcfc3;font-size:16px}footer{font-size:15px}a:hover,header button:hover{text-decoration:underline}
 @media(max-width:800px){header button{font-size:14px;padding:6px 12px}section#home{font-size:clamp(13px,3.8vw,17px);padding:45px 6% 205px}section#home:before{inset:36% 0 0;background:var(--hero) center 72%/cover;mask-image:linear-gradient(transparent,black 50%)}section#home:after{inset:0;transform:none;mask-image:linear-gradient(black,transparent 27%,transparent 80%,black);background-size:130% 100%}h1{font-size:10vw}small{font-size:12px}main{margin-top:16px}.bar span{display:none}.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.dates button,.dates strong{font-size:14px}.dates button{padding:9px 0}.dates em{display:none}article{display:block}article img{min-height:0;height:215px;margin-bottom:17px}}
@@ -41,7 +42,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 @media screen{
  header{background:#983745;box-shadow:0 1px #ffdfa964}
  header button{border-color:#f6d9af;color:#fff3dc}
- section#home{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:3vw;padding:4vw 6% 4.8vw;background:#a63c49 var(--art) center/100% 100% no-repeat}
+ section#home{--art:url("../rose-hills.webp");--hero:url("cherry.webp");display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:3vw;padding:4vw 6% 4.8vw;background:#a63c49 var(--art) center/100% 100% no-repeat}
  section#home:before,section#home:after{content:none}
  #cover{font-size:clamp(14px,1.32vw,22px);line-height:1.6;color:#fff8e9;padding-block:3vw}
  #cover small{display:flex;align-items:center;gap:1em;font:600 clamp(12px,1vw,18px) system-ui;letter-spacing:.18em;color:#ffe7b9}
@@ -93,11 +94,21 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 #guideViewport:has(.wind-toggle[aria-pressed=true]) :is(.garden-pair div,.sakura i)::before,
 #guideViewport:has(.wind-toggle[aria-pressed=true]) .garden-pair div::after,
 #guideViewport:has(.wind-toggle[aria-pressed=true]) .sakura i{animation-play-state:paused}
+@media screen and (max-width:1199px){header>.actions{display:none}}
+@media screen and (max-width:600px){
+ section#home{background-image:url("hills-mobile.webp")}
+ .garden-pair div:first-child{background-image:image-set(url("sakura-mobile.avif") type("image/avif"),url("cherry.webp") type("image/webp"))}
+ .garden-pair div+div{background-image:url("garden-mobile.webp")}
+}
 @media print{.garden-pair{display:none}}
 
+.save-slides{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto 0;color:#71303b;font:15px/1.4 system-ui,sans-serif}
+.save-slides a{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:28px;background:#963744;color:#fff7e6;font-weight:600}
+.save-slides a:hover,.save-slides a:focus-visible{background:#742637;text-decoration:underline}
+@media(max-width:520px){.save-slides{flex-direction:column;gap:6px}.save-slides a{width:100%}}
 #video iframe[hidden]{display:none}
 #tourPoster{display:grid;grid-area:1/1;align-items:center;justify-items:center;padding:0;width:100%;overflow:hidden;border-radius:16px;background:#a63c49}
-#tourPoster img{grid-area:1/1;width:100%;height:auto;display:block}
+#tourPoster img{aspect-ratio:16/9;grid-area:1/1;width:100%;height:auto;display:block}
 #tourPoster svg{grid-area:1/1;width:clamp(46px,11%,76px);filter:drop-shadow(0 2px 6px #46132355)}
 #tourPoster:hover rect,#tourPoster:focus-visible rect{fill:#e30012}
 #tourPoster:focus-visible{outline:3px solid #983745;outline-offset:4px}
@@ -112,12 +123,12 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 </nav>
 <div class="actions"><a href="#pdf" target="_blank" rel="noopener">Full program (PDF)</a><button id="openSlides">View slides</button></div>
 </header>
-<div id="connectionNote" role="status" hidden></div><section id="home"><div class="sakura blossoms" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="cover"></div><div class="garden-pair"><div role="img" aria-label="Wild Himalayan cherry blossoms at Doi Ang Khang"></div><div role="img" aria-label="Flower beds at Mae Fah Luang Garden, Doi Tung"></div></div><button type="button" class="wind-toggle" aria-label="Pause motion" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"></button></section><main><div id="video" aria-labelledby="videoTitle">
+<div id="connectionNote" role="status" hidden></div><section id="home"><div class="sakura blossoms" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="cover"><small>5 – 11 January 2027</small><h1>Natural Heritage<i>of Northern Thailand</i></h1>7 days &nbsp;·&nbsp; 6 nights &nbsp; / &nbsp; Chiang Mai &amp; Chiang Rai</div><div class="garden-pair"><div role="img" aria-label="Wild Himalayan cherry blossoms at Doi Ang Khang"></div><div role="img" aria-label="Flower beds at Mae Fah Luang Garden, Doi Tung"></div></div><button type="button" class="wind-toggle" aria-label="Pause motion" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"></button></section><main><div id="video" aria-labelledby="videoTitle">
 <div class="videoIntro"><small>Asian Plus Travel Thailand</small><h2 id="videoTitle">Tour video</h2>
 <p></p>
 <a href="#watch" target="_blank" rel="noopener">Watch on YouTube</a></div>
 <button id="tourPoster" type="button" aria-label="Play Natural Heritage of Northern Thailand on YouTube">
-<img src="poster.webp" width="1920" height="1080" alt="" loading="lazy">
+<img data-poster="poster.webp" data-mobile="video-mobile.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="low">
 <svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#d32836"/><path fill="white" d="M28 13l19 11-19 11z"/></svg>
 </button>
 <iframe hidden title="Tour video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -126,6 +137,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge</button></div>
 <button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Natural Heritage · Slide 1" width="1920" height="1080" loading="lazy"></button>
 <div class="slideControls"><button id="inlineFirst">First slide</button><button id="inlinePrev">Previous</button><output aria-live="polite"></output><button id="inlineNext">Next</button></div>
+<div class="save-slides"><a href="Natural-Heritage-Slides-5-11-Jan-2027.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="21" height="21" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download slides (PDF)</a><span>18 slides · 11.8 MB</span></div>
 </div>
 <nav id="quick-access" aria-label="Quick Access">
 <a href="#flights"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M21 3c-1.2-1.2-3.2.2-4 1L13 8 4 5 2 7l8 5-4 5-3-.5L2 18l4 1.5L7.5 23 9 22l-.5-3 5-4 5 7 2-2-3-9 3.5-4.5Q23 4 21 3Z"/></svg>Flights</a>
@@ -246,9 +258,9 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 </details>
 </dialog>
 
-<script src="../trip-data.js?v=nhMobile2"></script>
-<script src="../program.js?v=nhMobile2"></script>
-<script src="../guide.js?v=nhMobile2"></script>
-<script src="../slides.js?v=nhFast1"></script>
-<script src="../navigation.js?v=mobile1"></script>
-<script src="../tools.js?v=nhMobile2"></script></body></html>
+<script defer src="../trip-data.js?v=nhMobile2"></script>
+<script defer src="../program.js?v=nhMobile2"></script>
+<script defer src="../guide.js?v=nhBloom3"></script>
+<script defer src="../slides.js?v=nhBloom3"></script>
+<script defer src="../navigation.js?v=mobile1"></script>
+<script defer src="../tools.js?v=nhBloom3"></script></body></html>

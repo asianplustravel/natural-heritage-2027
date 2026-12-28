@@ -15,11 +15,24 @@ const todayIndex=(now=new Date())=>{
 const clampDay=i=>Math.min(days.length-1,Math.max(0,i))
 const write=(selector,markup)=>one(selector).innerHTML=markup
 document.title=[trip.title,trip.subtitle].filter(Boolean).join(' ')+' | Asian Plus Travel'
-one('#home').style.setProperty('--hero','url("'+asset(trip.hero)+'")')
-one('#home').style.setProperty('--art','url("'+asset(trip.art)+'")')
-write('#cover','<small>'+range(0,days.length-1)+'</small><h1>'+esc(trip.title)+'<i>'+esc(trip.subtitle)+'</i></h1>'+days.length+' days &nbsp;·&nbsp; '+(days.length-1)+' nights &nbsp; / &nbsp; '+esc(trip.route))
 all('a[href="#pdf"]').forEach(a=>a.href=asset(trip.pdf))
 if(!trip.video)one('#video').hidden=true
+// Reserve the poster's space, but only fetch it close to the viewport.
+const posterImage=one('#tourPoster img')
+function loadPoster(){
+ if(!trip.video||!posterImage.isConnected||posterImage.hasAttribute('src'))return
+ posterImage.srcset=posterImage.dataset.mobile+' 720w, '+posterImage.dataset.poster+' 1080w'
+ posterImage.sizes='(max-width:600px) min(88vw, 360px), 650px'
+ posterImage.src=posterImage.dataset.poster
+}
+if('IntersectionObserver' in window){
+ const posterObserver=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return
+  posterObserver.disconnect()
+  loadPoster()
+ },{rootMargin:'160px'})
+ posterObserver.observe(posterImage)
+}else loadPoster()
 const tourPlayer=one('#video iframe')
 tourPlayer.title=trip.title+' '+trip.subtitle
 one('#tourPoster').addEventListener('click',event=>{

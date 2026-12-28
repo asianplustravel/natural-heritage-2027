@@ -2,13 +2,18 @@ const deck=document.querySelector('#deck'),slide=document.querySelector('#slide'
 let page=1
 const presentation=document.querySelector('#presentation')
 const preview=presentation.querySelector('img')
-const narrow=matchMedia('(max-width: 600px)')
+// Match the inline slide to physical screen pixels. Enlarged slides stay Full HD.
+function slideWidth(){
+  if(deck.open)return 1920
+  const pixels=(preview.clientWidth||window.innerWidth*.88)*(window.devicePixelRatio||1)
+  return pixels<=960?960:pixels<=1280?1280:1920
+}
 const nextImage=new Image()
 nextImage.fetchPriority='low'
 let nearby=false
 function slideURL(n){
   const original=trip.slides[n-1]
-  const width=deck.open||!narrow.matches?1920:960
+  const width=slideWidth()
   return asset(original.replace(/\.png(?=\?|$)/, '-'+width+'.webp'))
 }
 function prepareNext(){
@@ -35,8 +40,8 @@ if('IntersectionObserver' in window){
     if(nearby)prepareNext()
   },{rootMargin:'240px'}).observe(preview)
 }
-narrow.addEventListener('change',()=>{
-  if(!deck.open&&preview.hasAttribute('src'))showImage(preview)
+window.addEventListener('resize',()=>{
+  if(!deck.open&&preview.hasAttribute('src')&&preview.src!==slideURL(page))showImage(preview)
 })
 function display(n){
   page=(n-1+trip.slides.length)%trip.slides.length+1
