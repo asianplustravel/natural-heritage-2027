@@ -1,5 +1,7 @@
 // Add one entry per published tour. Dates use YYYY-MM-DD in Thailand.
 const trips=[
+ {name:'Northern Highlands Discovery',route:'Chiang Mai · Doi Angkhang · Doi Tung · Mae Sai',
+  start:'2027-01-10',end:'2027-01-14',cover:'northern-highlands-2027/p5.webp',path:'northern-highlands-2027/'},
  {name:'Natural Heritage of Northern Thailand',route:'Chiang Mai & Chiang Rai',
   start:'2027-01-05',end:'2027-01-11',cover:'ang-khang.jpg',path:'natural-heritage-2027/'},
  {name:'CMU IMC 2026 · Chiang Mai Day Tours',route:'Chiang Mai · Hugchang & On Tai Farm',
