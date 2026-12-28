@@ -104,3 +104,27 @@ main #video{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap
 #slidePreview{touch-action:pan-y pinch-zoom}
 @media(max-width:850px){main #video{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px 0;margin-bottom:24px}#tourPoster{border-radius:12px}.videoIntro h2{font-size:29px}#pending{font-size:15px;padding:6px 12px}}
 @media(max-width:480px){#deck .bar{gap:5px}#deck button{padding:5px 8px;font-size:15px}#deck{padding:8px}#deck output{font-size:15px}#deck #deckFirst,#presentation #inlineFirst{border-color:transparent}}
+
+#deck[open]{display:flex;flex-direction:column;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;margin:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden;background:#193a2d}
+#deck .zoomTools,#deck .bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;flex-wrap:nowrap;line-height:1.15}
+#deck .zoomTools button,#deck .bar button{min-width:44px;min-height:44px;padding:4px 10px;font-size:16px;touch-action:manipulation}
+#deck .zoomTools button[data-step]{font-size:26px;background:#fff5ec;color:#18392b;border:0}
+#deck .zoomTools button:disabled{opacity:.45}
+#deck .zoomTools span{font:600 16px system-ui;min-width:54px}
+#deck #deckFirst{order:0;flex-basis:auto;text-decoration:none;border-color:#ffd7dc}
+#deck .bar output{font:600 15px system-ui;white-space:nowrap;min-width:55px}
+#deck .zoomStage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#10261f;cursor:zoom-in}
+#deck .zoomStage.zoomed{cursor:grab}
+#deck .zoomStage.zoomed:active{cursor:grabbing}
+#deck #slide{position:absolute;left:0;top:0;max-height:none;max-width:none;pointer-events:none;transform-origin:0 0}
+#deck .zoomHint{color:#ffe1e6;font:14px/1.3 system-ui;padding:0 3px 6px}
+#deck .fileLinks{display:flex;justify-content:center;gap:18px;font:15px/1.3 system-ui}
+#deck .fileLinks a{display:flex;align-items:center;text-decoration:underline;min-height:42px}
+@media(max-width:380px){#deck .bar button,#deck .zoomTools button{padding:4px 7px;font-size:15px}#deck .bar{gap:4px}}
+@media(max-height:510px) and (orientation:landscape){
+#deck[open]{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;grid-template-rows:100%;align-items:center}
+#deck .zoomStage{height:100%}
+#deck .zoomTools,#deck .bar{flex-direction:column;padding:2px;gap:5px}
+#deck .zoomTools button,#deck .bar button{font-size:14px;padding:3px 6px}
+#deck .zoomHint,#deck .fileLinks{display:none}
+}
