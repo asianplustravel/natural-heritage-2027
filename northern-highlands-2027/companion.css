@@ -50,3 +50,5 @@ img.hotelImage,.land,#snaps img{aspect-ratio:1.65;object-fit:cover;margin:10px 0
 #lookup output .trip-part{color:#234b38}
 .crew b .trip-icon,.vans h4 .trip-icon{color:var(--pine)}
 @media(max-width:520px){.alloc-nav{display:grid;grid-template-columns:1fr 1fr}.alloc-nav a{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:4px;padding:10px;border-radius:18px;line-height:1.3}.alloc-nav .trip-icon{margin:0;width:1.6em;height:1.6em}.paths #identity{width:100%;text-align:center}}
+
+@media(max-width:520px){.alloc-nav a{justify-content:flex-start;text-wrap:balance}.alloc-nav a .trip-icon{flex-shrink:0}.alloc-nav a{padding-inline:clamp(11px,4vw,20px)}}

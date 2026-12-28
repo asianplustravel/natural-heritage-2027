@@ -26,7 +26,7 @@
 .vans b{display:block;margin-bottom:8px}
 #room-allocation tr.chosen,.vans .chosen{background:#fadce1!important;outline:2px solid #812748;outline-offset:-2px}
 @media(max-width:600px){#room-allocation table{font-size:15px}#room-allocation th,#room-allocation td{padding:9px 5px}.alloc-nav{gap:7px}.alloc-nav a{font-size:15px;padding:11px 12px}}
-</style><link rel="stylesheet" href="companion.css?v=icons2"></head><body>
+</style><link rel="stylesheet" href="companion.css?v=icons3"></head><body>
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="../apt-logo-offwhite.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
 <nav id="tripMenu" aria-label="Trip navigation">
@@ -183,7 +183,7 @@ let current=0,slides=true
 function show(i){
  const n=slides?11:gallery.length
  current=(i+n)%n
- frame.src=slides&&current===10?'stays.svg?v=jan14':slides?'s'+(current+1)+'.webp'+(current===2?'?v=welcome3':''):gallery[current].src
+ frame.src=slides&&current===9?'day-five.svg':slides&&current===10?'stays.svg?v=jan14':slides?'s'+(current+1)+'.webp'+(current===2?'?v=welcome3':''):gallery[current].src
  frame.alt=slides?'Slide '+(current+1):gallery[current].alt
  one('#original').href=frame.src
  one('dialog output').textContent=frame.alt+' / '+n
