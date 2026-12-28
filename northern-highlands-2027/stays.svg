@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Arial,sans-serif" font-size="31" fill="#223c30">
+<title>Hotels and package details, Northern Highlands Discovery</title>
+<rect width="1920" height="1080" fill="#e6ecdc"/>
+<rect x="62" y="57" width="1796" height="416" rx="34" fill="#fffbf2"/>
+<g fill="#812748" font-weight="bold">
+<text x="106" y="128" font-size="48" font-family="Georgia,serif">Hotels</text>
+<text x="105" y="195">Location</text><text x="450" y="195">Hotel</text><text x="1040" y="195">Period</text><text x="1525" y="195">Room</text>
+<text x="100" y="570" font-size="48" font-family="Georgia,serif">Included</text><text x="1305" y="570" font-size="48" font-family="Georgia,serif">Excluded</text></g>
+<path d="M105 214H1790" stroke="#d0d8c3" stroke-width="3"/>
+<text x="105" y="264">Chiang Mai<tspan x="450">Dusit Princess Chiang Mai</tspan><tspan x="1040">10–12 Jan 2027 · 2 nights</tspan><tspan x="1525">Deluxe Room</tspan></text>
+<text x="105" y="319">Doi Tung<tspan x="450">Doi Tung Lodge</tspan><tspan x="1040">12–14 Jan 2027 · 2 nights</tspan><tspan x="1525">Deluxe Room</tspan></text>
+<text x="105" y="374">Chiang Mai<tspan x="450">Dusit Princess Chiang Mai</tspan><tspan x="1040">14–15 Jan 2027 · 1 night</tspan><tspan x="1525">Deluxe Room</tspan></text>
+<text x="105" y="434" fill="#812748" font-style="italic">Rejoin the main group on 14 January. On 15 January, continue to Wienglakor Hotel in Lampang for one night.</text>
+<g font-size="30">
+<text x="100" y="638">Hotel accommodation with breakfast as mentioned above or equivalent.
+<tspan x="100" dy="48">Air-conditioned Deluxe Van with an experienced driver.</tspan>
+<tspan x="100" dy="48">Services of a licensed English-speaking tour guide.</tspan>
+<tspan x="100" dy="48">Bottled drinking water provided during the tour.</tspan>
+<tspan x="100" dy="48">Meals as mentioned in the programme, including 5 lunches and 4 dinners.</tspan>
+<tspan x="100" dy="48">All entrance fees as mentioned in the itinerary.</tspan>
+<tspan x="100" dy="48">Tourist accident insurance covering up to THB 500,000 in case of injury.</tspan>
+<tspan x="100" dy="48">Medical expenses coverage of up to THB 100,000 in case of food poisoning.</tspan>
+<tspan x="100" dy="48">Government tax.</tspan></text>
+<text x="1305" y="638">Airfare.<tspan x="1305" dy="48">Meals and drinks not specified</tspan><tspan x="1305" dy="40">in the itinerary.</tspan><tspan x="1305" dy="48">Personal expenses and other</tspan><tspan x="1305" dy="40">items not mentioned.</tspan></text></g>
+<path d="M1290 1020Q1490 890 1630 970T1920 915V1080H1290Z" fill="#d0debf"/><path d="M1300 1080Q1460 942 1660 1030T1920 987V1080Z" fill="#a6bd99"/>
+</svg>
