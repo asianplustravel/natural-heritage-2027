@@ -8,7 +8,7 @@ const trip = {
   "hero": "ang-khang.jpg",
   "art": "art4.webp",
   "pdf": "Natural-Heritage-5-11-Jan-2027.pdf?v=TR696-TR699",
-  "video": "D-GnnAEc8W0",
+  "video": "ExYRzFBBicQ",
   "videoIntro": "Follow the route from Chiang Mai to Chiang Rai, through the gardens of Doi Tung and the cherry blossoms of Doi Ang Khang.",
   "slides": [
     "slides/1.png",
