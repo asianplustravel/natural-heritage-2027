@@ -163,6 +163,8 @@ main :focus-visible,dialog :focus-visible{outline:3px solid #b25720;outline-offs
 .social-icons a:hover{background:#ffffff26}
 .icon-facebook:before{content:"\f09a"}
 .icon-youtube-play:before{content:"\f16a"}
+#about .team-chat{margin-top:10px;gap:8px;font:600 1rem/1.5 system-ui;text-decoration:underline;text-underline-offset:4px}
+.team-chat .icon-whatsapp{font:25px AptSocial}
 .icon-whatsapp:before{content:"\f232"}
 #about .footer-bottom{border-top:1px solid #ffe1c767;margin-top:42px;padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -170,7 +172,7 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 #quick :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:6px;font:650 17px/1.1 system-ui;color:inherit;background:none;border:none;min-height:48px;min-width:48px;padding:0 11px;white-space:nowrap;text-decoration:none}
 #quick button{font-size:21px;padding:0}
 #quick button:disabled{opacity:.45}
-#quick a:first-of-type:before{content:"";height:23px;border-left:1px solid #b8917e;margin-right:6px}
+
 #quick a:last-child{background:var(--wine);color:white;border-radius:34px;padding:0 16px}
 #quick svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:920px){
@@ -182,7 +184,7 @@ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 @media(max-width:360px){
  #quick a,#quick a:last-child{padding-inline:6px;gap:3px;font-size:15px}
  #quick svg{width:17px}
- #quick a:first-of-type:before{margin-right:2px}
+
 }
 @media(max-height:460px){#quick{position:static;transform:none;width:max-content;margin:10px auto}#about{padding-bottom:18px}}
 @media print{#quick{display:none}}
