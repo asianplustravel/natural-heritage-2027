@@ -254,7 +254,7 @@ body{padding-bottom:0}
 #tripTools #larger{font-size:22px}
 #tripTools button:hover{background:#f9dce0}
 #tripTools button:disabled{opacity:.45}
-#tripTools #helpOpen{background:#234b38;color:white;padding:0 16px}
+
 #offlineOpen:before{content:"";height:22px;width:1px;background:#d9b8ae;margin-right:5px}
 #tripTools #size{position:absolute;bottom:105%;left:10px;background:#234b38;color:white;padding:8px 14px;border-radius:20px}
 .toolSheet{width:min(92vw,440px);padding:20px;text-align:left}
@@ -271,7 +271,7 @@ body{padding-bottom:0}
 @media(max-width:760px){
 #tripTools{left:50%;right:auto;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom,0px));font-size:15px}
 #tripTools button{padding:0 6px;min-width:44px}
-#tripTools #helpOpen{padding:0 10px}
+
 #tripTools svg{width:18px;height:18px}
 #about{padding:38px 6% calc(96px + env(safe-area-inset-bottom,0px));font-size:16px}
 #about .footer-top{grid-template-columns:1fr;gap:22px}
@@ -285,7 +285,7 @@ body{padding-bottom:0}
 @media(max-width:370px){
 #tripTools{font-size:14px;padding:3px;gap:0}
 #tripTools button{padding:0 4px;gap:4px}
-#tripTools #helpOpen{padding:0 7px}
+
 #offlineOpen:before{margin-right:1px}
 #memories .albumCards{grid-template-columns:1fr}
 }
@@ -317,3 +317,9 @@ body{padding-bottom:0}
 #video video[hidden],#tourPoster[hidden]{display:none}
 @media(max-width:850px){#video .videoIntro{row-gap:0}#video #pending{font-size:15px;margin:0}#tourPoster .filmPlay{width:15%}}
 @media(max-width:355px){#video .videoIntro h2{font-size:25px}#video #pending{font-size:14px;padding:6px 10px}}
+
+#tripTools #offlineOpen{background:#234b38;color:white;padding-inline:16px}
+#tripTools #offlineOpen:before{display:none}
+#about .social-icons{flex-wrap:wrap;gap:10px;contain-intrinsic-size:auto 110px}
+#about .social-icons a.chatOnly{display:flex;align-items:center;gap:10px;width:auto;padding:0 14px;border-radius:25px}
+.chatOnly span:last-child{font:600 15px/1.25 system-ui;white-space:nowrap}
