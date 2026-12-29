@@ -7,8 +7,6 @@
  #tripTools #larger{font-size:22px}
  #tripTools button:not(:disabled):hover,#tripTools button:focus-visible{background:#f7e6d7}
  #tripTools button:disabled{opacity:.48;cursor:default}
- #tripTools #helpOpen{background:var(--wine);color:white;padding:0 17px}
- #tripTools #helpOpen:hover{background:#610617}
  #offlineOpen:before{content:"";height:22px;width:1px;background:#d9b8ae;margin-right:6px}
  #tripTools #offlineOpen.ready{color:#195d44}
  #tripTools #offlineOpen.ready svg{display:none}
@@ -24,10 +22,6 @@
  .toolSheet p{font:inherit;text-align:left;margin:16px 0}
  .toolSheet a{text-decoration:underline;text-underline-offset:4px}
  .toolSheet #saveTrip{background:var(--wine);color:white;width:100%;border:0;min-height:54px;border-radius:14px;text-decoration:none}
- #team,#officeCall{display:grid;gap:12px;margin:16px 0}
- #team a,#officeCall a{display:flex;flex-direction:column;text-align:center;gap:4px;min-height:68px;border:0;border-radius:14px;color:#fff;background:var(--wine);padding:14px;font-size:calc(18px * var(--reading));overflow-wrap:anywhere}
- #team a{max-width:490px}
- #team a:hover,#officeCall a:hover{background:#610617}
  #offlineNote{border-left:3px solid var(--wine);background:#faeddb;padding:12px}
  #offlineNote.good{background:#e2f1e9;border-color:#305f49}
  #offlinePdf{margin-top:8px}
@@ -59,7 +53,6 @@
   .shortcuts,html[data-reading] #quick-access{grid-template-columns:repeat(2,minmax(0,1fr))}
   #tripTools{right:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 10px)}
   #tripTools button{padding:0 6px;min-width:44px}
-  #tripTools #helpOpen{padding:0 11px}
   .shortcuts a{padding:10px 6px;font-size:16px}
   .planActions{width:100%;margin-bottom:6px}
   .planActions .pill{flex:1 1 130px;padding:10px 6px}
@@ -69,11 +62,9 @@
   #tripTools{font-size:15px;gap:0}
   #tripTools #offlineOpen svg,#offlineOpen:before{display:none}
   #tripTools #offlineOpen{padding-inline:9px}
-  #tripTools #helpOpen{padding-inline:10px}
   html[data-reading] #quick-access,html[data-reading] .shortcuts{grid-template-columns:1fr}
  }
  @media(max-width:349px){
-  #tripTools #helpOpen svg{display:none}
   #tripTools{font-size:14px}
   #tripTools #offlineOpen{padding:0 5px}
   #tripTools #offlineOpen.ready span:before{content:''}
@@ -81,7 +72,6 @@
  }
  @media(max-width:290px){
   #tripTools{display:grid;grid-template-columns:44px 44px 1fr;border-radius:18px}
-  #tripTools #helpOpen{grid-column:1/-1}
   footer.footer{padding-bottom:120px}
   html{scroll-padding-bottom:120px}
  }
@@ -134,7 +124,7 @@
  #guideViewport{position:relative;flex:1 1 auto;min-height:0;overflow:auto;scroll-padding-top:var(--top-gap);scroll-padding-bottom:12px}
  #tripTools{position:relative;inset:auto;transform:none;flex:none;width:100%;max-width:none;border:0;border-top:1px solid #d8bbaa;border-radius:0;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 12px #4a08160c}
  #tripTools button{max-width:170px}
- #tripTools #offlineOpen,#tripTools #helpOpen{flex:1}
+ #tripTools #offlineOpen{flex:1}
  footer.footer{padding-bottom:24px}
  #menuPanel{max-height:calc(100dvh - var(--top-gap) - 82px - env(safe-area-inset-bottom,0px))}
 }

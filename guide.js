@@ -55,13 +55,10 @@ function hotelImages(h,id){
 write('#stays','<p>'+esc(trip.hotelNote)+'</p><p>Tap a photo to enlarge it. Photos are for reference. Your room and bed layout may vary.</p>'+trip.hotels.map((h,id)=>{
  const dates=days.flatMap((d,i)=>d.hotel===id?[i]:[])
  if(!dates.length)return ''
- return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address><a class="hotelPhone" href="tel:'+esc(h.tel)+'">'+esc(h.label)+'</a>'+'</div>'+hotelImages(h,id)+'<div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
+ return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address>'+'</div>'+hotelImages(h,id)+'<div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
 }).join(''))
 write('#terms',['included','excluded'].map(k=>'<h4>'+k[0].toUpperCase()+k.slice(1)+'</h4><ul>'+trip[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join(''))
 write('#transfer','<h3>'+esc(trip.arrival)+'</h3><p>'+esc(trip.transport)+'</p>'+fields([['Meeting point',trip.meeting||pending],['Luggage allowance',trip.luggage||pending]]))
-const call=(label,n)=>'<a class="pill" href="tel:'+n.replace(/[^+0-9]/g,'')+'">'+esc(label)+' · '+esc(n)+'</a>'
-write('#team',call('Asian Plus Travel office',trip.teamPhone)+(trip.guidePhone?call('Tour guide',trip.guidePhone):'')+(trip.hours?'<p>'+esc(trip.hours)+'</p>':''))
-all('.chat,[aria-label="WhatsApp"]').forEach(a=>a.href=trip.whatsapp)
 one('#insurance').textContent=trip.insurance
 write('.albums',days.map((d,i)=>d.album?'<a target="_blank" rel="noopener noreferrer" href="'+esc(d.album)+'"><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><small>Day '+(i+1)+' · '+fmt(i)+'</small><strong>'+esc(d.albumTitle)+'</strong></a>':'').join(''))
 const stay=d=>trip.hotels[d.hotel]?.name
@@ -227,7 +224,7 @@ async function loadVanAllocation(){
   if(location.hash==='#van-allocation')one('#van-allocation').scrollIntoView({block:'start'})
  }catch{
   fallback.hidden=false
-  fallback.textContent='Connect to the internet and reload to see your van and room. You can also contact the tour team below.'
+  fallback.textContent='Connect to the internet and reload to see your van and room.'
  }
 }
 function renderVanAllocation(vans){

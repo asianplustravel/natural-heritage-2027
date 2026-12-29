@@ -21,13 +21,13 @@ function setReading(level,feedback=true){
 one('#smaller').onclick=()=>setReading(scaleIndex-1)
 one('#larger').onclick=()=>setReading(scaleIndex+1)
 setReading(scaleIndex,false)
-for(const id of ['help','offline']){
+{
+ const id='offline'
  const sheet=one('#'+id+'Sheet')
  one('#'+id+'Open').onclick=()=>sheet.showModal()
  sheet.querySelector('.sheetTitle button').onclick=()=>sheet.close()
  sheet.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))sheet.close()})
 }
-for(const item of one('#team').children)one('#officeCall').append(item.cloneNode(true))
 const offlineBtn=one('#offlineOpen'),saveButton=one('#saveTrip'),offlineNote=one('#offlineNote')
 const cacheName='apt-natural-heritage-2027-guide-v1'
 const supported=window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
