@@ -6,7 +6,6 @@ function show(d){
  const now=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'});
  const today=now.startsWith('2027-01-')?Number(now.slice(-2))-18:-1;
  let index=today>=0&&today<11?today:0;
- $('welcome').textContent='Thailand';
  $('dates').textContent=d.dates;
  $('notes').innerHTML=d.notes.map(s=>'<p>'+s+'</p>').join('')+'<p>Bangkok guide · '+d.guides[0]+'<br>Chiang Rai and Chiang Mai guide · '+d.guides[1]+'</p><p>Asian Plus Travel · '+d.ref+'<br><a href="https://wa.me/66989098262">WhatsApp +66989098262 ↗</a></p>';
  $('pdf').href='Thailand-Itinerary.pdf';

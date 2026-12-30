@@ -1,6 +1,6 @@
 // Add one entry per published tour. Dates use YYYY-MM-DD in Thailand.
 const trips=[
- {name:'Private Thailand Journey',privateTour:true,route:'Bangkok · Chiang Rai · Chiang Mai',
+ {name:'Private Thailand Journey',privateTour:true,subtitle:'Bernd & Kerstin',route:'Bangkok · Chiang Rai · Chiang Mai',
   start:'2027-01-18',end:'2027-01-28',cover:'A2701114/mountain.webp',path:'A2701114/'},
  {name:'Amazing Wonders of Northern Thailand',route:'Chiang Mai · Lamphun · Lampang · Phrae · Nan · Phayao',
   start:'2027-01-14',end:'2027-01-21',cover:'amazing-wonders-2027/assets/train.jpg',path:'amazing-wonders-2027/'},
