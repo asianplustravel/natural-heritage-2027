@@ -9,3 +9,42 @@ article,details{border:1px solid var(--line);padding:16px;border-radius:15px;mar
 #tips{padding-top:12px}.weather a,#checks label{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 0;border-top:1px solid var(--line);line-height:1.4}.weather a{justify-content:space-between}.weather b,#clear{color:#8a471c}.source{font-size:13px}.source a{display:inline;text-decoration:underline}#checks input{width:22px;height:22px;flex:none;accent-color:#17443e}#checks label:has(:checked){color:#426755;text-decoration:line-through}#checks label{cursor:pointer}.side p{margin:6px 0 16px}nav{font-size:clamp(10px,2.85vw,13px);gap:1px}nav>*{min-width:0}nav a,nav [data-view=tips]{flex:1.24}#tips p:last-child{margin-bottom:2px}
 figure img[src="chao-phraya.webp"]{object-position:center 68%}
 @media(min-width:760px){figure img[src="chao-phraya.webp"]{object-position:center 39%}}
+
+/* Private journey header and welcome */
+header{height:76px;gap:15px}
+.journeyTitle{flex:1;text-align:left;border-left:1px solid #e7ca936e;padding-left:16px;font:500 clamp(18px,3vw,25px)/1.12 Play,Georgia,serif;color:#fff5de;text-wrap:balance}
+.bell{display:flex;gap:6px;align-items:center;color:#f6d598;font:600 13px Mont,sans-serif}
+.bell svg{width:26px;height:26px}
+#greeting{text-align:center;padding:18px 0 13px;border-bottom:1px solid #c6a77580}
+#greeting small{display:flex;align-items:center;justify-content:center;gap:12px;text-transform:uppercase;font-size:11px;letter-spacing:.17em}
+#greeting small:before,#greeting small:after{content:"";height:1px;width:clamp(26px,9vw,76px);background:#b48b4e}
+#welcome{display:block;font:550 clamp(30px,5vw,43px)/1.25 Play,Georgia,serif;color:#18493f}
+#stays article{overflow:hidden}
+.hotel-photo{position:relative;aspect-ratio:2.1;margin:-16px -16px 15px}
+.hotel-photo img{display:block;width:100%;height:100%;position:absolute;object-fit:cover}
+.credit{display:block;padding-top:14px;font-size:12px;color:#605543;font-weight:500;min-height:0}
+.expand{position:absolute;inset:0;width:100%;height:100%;color:white;cursor:zoom-in;border-radius:inherit}
+.expand svg{position:absolute;right:10px;top:10px;padding:9px;width:38px;height:38px;border-radius:50%;background:#0b2c28ac;border:1px solid #ffffff90;pointer-events:none}
+#viewer{inset:0;width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;background:#071a18;color:#fff;margin:0;padding:0;border-radius:0}
+#viewer[open]{display:flex;align-items:center;justify-content:center}
+#large{width:100%;height:100%;object-fit:contain;touch-action:pinch-zoom}
+#caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#06110edb);text-align:center;justify-content:center;margin:0;padding:30px 12px calc(20px + env(safe-area-inset-bottom));font-size:14px}
+.dismiss{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;color:white;background:#143b37dc;border:1px solid #fff9;z-index:2}
+body:has(dialog[open]){overflow:hidden}
+.ask{display:flex;width:100%;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);justify-content:space-between;color:#17443e;font:600 19px Play,Georgia,serif;margin-top:20px}
+.ask span{color:#855020;font:22px system-ui}
+#contact{padding:28px 22px 20px;max-width:435px}
+#contact h2{font-size:28px;margin:18px 0 10px}
+#contact .message,#contact .phone{width:100%;font-size:15px;border-radius:10px;min-height:50px}
+#contact .message{background:#175543;color:white}
+#team{padding-top:14px;border-top:1px solid var(--line)}
+#team p{display:flex;justify-content:space-between;font-size:14px;gap:10px;margin:6px 0}
+@media(max-width:620px){
+ header{height:68px;gap:9px}
+ header img{width:clamp(75px,23vw,100px);height:auto}
+ .journeyTitle{padding-left:12px;font-size:17px}
+ .bell{flex-direction:column;gap:1px;font-size:10px}
+ #greeting{padding:12px 0 10px}
+ #greeting small{font-size:10px}
+}
+@media(min-width:760px){#stays article{display:grid;grid-template-columns:40% 1fr;column-gap:24px;padding:22px}#stays article>*{grid-column:2}#stays .hotel-photo{grid-column:1;grid-row:1/6;margin:-22px 0 -22px -22px;aspect-ratio:auto}#stays h2{margin-bottom:2px}}

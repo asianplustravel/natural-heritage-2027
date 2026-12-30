@@ -3,12 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>Your private journey | Asian Plus Travel</title>
-<link rel="icon" href="../apt-favicon.svg"><link rel="stylesheet" href="guide.css?v=4"><script defer src="guide.js?v=6"></script></head>
-<body><header><img src="brand.svg" alt="Asian Plus Travel" width="106" height="36"><div><small>PRIVATE JOURNEY</small><strong id="welcome">Bernd &amp; Kerstin</strong></div></header>
+<title>Private Thailand Journey | Asian Plus Travel</title>
+<link rel="icon" href="../apt-favicon.svg"><link rel="stylesheet" href="guide.css?v=vip1"><script defer src="guide.js?v=vip1"></script></head>
+<body><header><img src="brand.svg" alt="Asian Plus Travel" width="106" height="36"><div class="journeyTitle">Private Thailand Journey</div>
+<button class="bell" aria-label="Your Travel Concierge" aria-haspopup="dialog" data-contact><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20M4 16a8 8 0 1 1 16 0M2 16h20M12 8V5M10 5h4"/></svg><span>Concierge</span></button></header>
 <main>
 <section id="lock"><p id="notice" role="status">Opening your itinerary…</p><noscript>Please enable JavaScript or <a href="Thailand-Itinerary.pdf">open the PDF</a>.</noscript></section>
 <div id="guide" hidden>
+<section id="greeting"><small>Welcome to Thailand,</small><strong id="welcome">Bernd &amp; Kerstin</strong></section>
 <div class="top"><div id="dates"></div><button id="all">All 11 days ▾</button></div>
 <section id="plan">
 <div id="strip" aria-label="Choose a day"></div>
@@ -25,6 +27,17 @@
 <strong>Doi Inthanon · January 26</strong><p>The summit can be much colder and windier than Chiang Mai. Bring a warm layer and a windproof jacket. Ask your guide about trail conditions the evening before.</p></article>
 <article><h2>What to pack</h2><p>Tap each item as you pack.</p><div id="checks"></div><button id="clear">Reset checklist</button></article>
 <article><h2>For your travel days</h2><div id="reminders"></div></article></section>
+<button class="ask" data-contact aria-haspopup="dialog">Your Travel Concierge <span aria-hidden="true">↗</span></button>
+<dialog id="contact" aria-labelledby="contactTitle">
+<button class="dismiss" aria-label="Close concierge">✕</button>
+<small>ASIAN PLUS TRAVEL</small>
+<h2 id="contactTitle">Your Travel Concierge</h2>
+<p>Need help finding your guide or changing a pickup? If your flight changes, please send us the new flight number and arrival time.</p>
+<a class="message" href="https://wa.me/66989098262" target="_blank" rel="noopener noreferrer">Message us on WhatsApp ↗</a>
+<a class="phone" href="tel:+66989098262">Call +66 98 909 8262</a>
+<div id="team"></div>
+</dialog>
+<dialog id="viewer" aria-label="Full-screen photo"><button class="dismiss" aria-label="Close photo">✕</button><img id="large" alt=""><p id="caption"></p></dialog>
 <div class="end"><a id="pdf" download="Thailand-Itinerary.pdf">↓ &nbsp; Save itinerary PDF</a><p>Save a copy to read offline.</p></div>
 <dialog id="list"><div class="top"><strong>Your full itinerary</strong><button id="closeList" aria-label="Close">✕</button></div><div id="rows"></div></dialog>
 </div>
