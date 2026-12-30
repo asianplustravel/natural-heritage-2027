@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Your private journey | Asian Plus Travel</title>
-<link rel="icon" href="../apt-favicon.svg"><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script></head>
+<link rel="icon" href="../apt-favicon.svg"><link rel="stylesheet" href="guide.css?v=2"><script defer src="guide.js?v=2"></script></head>
 <body><header><img src="brand.svg" alt="Asian Plus Travel" width="106" height="36"><div><small>PRIVATE JOURNEY</small><strong id="welcome">Guest access</strong></div></header>
 <main>
 <section id="lock"><small>ASIAN PLUS TRAVEL</small><h1>Your private travel guide</h1><p id="notice" role="status">Open the complete link from your travel advisor or paste it below.</p><form id="entry"><input aria-label="Private link or access key" placeholder="Private link or access key" type="password" required autocomplete="off"><button>Open my itinerary</button></form><noscript>Please enable JavaScript to open this guide.</noscript></section>
@@ -18,6 +18,13 @@
 </section>
 <section hidden id="hotels"><small>BOOKED BY YOU</small><h1>Your hotels</h1><div id="stays"></div></section>
 <section hidden id="flights"><small>ALL TIMES LOCAL</small><h1>Your flights</h1><div id="air"></div></section>
+<section hidden id="tips"><small>BEFORE YOU GO</small><h1>Trip Guidelines</h1>
+<article><h2>January weather</h2><p>Pack for sunny afternoons in Bangkok and cooler mornings in the north. January is usually dry. Tap a city to check its forecast.</p>
+<div class="weather"><a target="_blank" rel="noopener noreferrer" href="https://www.tmd.go.th/en/weather/province/bangkok">Bangkok ↗ <b>23–33°C</b></a><a target="_blank" rel="noopener noreferrer" href="https://www.tmd.go.th/en/weather/province/chiang-rai">Chiang Rai ↗ <b>14–29°C</b></a><a target="_blank" rel="noopener noreferrer" href="https://www.tmd.go.th/en/weather/province/chiang-mai">Chiang Mai ↗ <b>16–30°C</b></a></div>
+<p class="source">These are rounded January averages for daily lows and highs in the cities. <a href="https://ubonmet.tmd.go.th/files/MetInfo/climate_normal.pdf" target="_blank" rel="noopener noreferrer">Thai Meteorological Department, 1991–2020 ↗</a></p>
+<strong>Doi Inthanon · January 26</strong><p>The summit can be much colder and windier than Chiang Mai. Bring a warm layer and a windproof jacket. Ask your guide about trail conditions the evening before.</p></article>
+<article><h2>What to pack</h2><p>Tap each item as you pack.</p><div id="checks"></div><button id="clear">Reset checklist</button></article>
+<article><h2>For your travel days</h2><div id="reminders"></div></article></section>
 <div class="end"><a id="pdf" download="Thailand-Itinerary.pdf">↓ &nbsp; Save itinerary PDF</a><p>Save a copy to read offline. Please keep your personal link private.</p></div>
 <dialog id="list"><div class="top"><strong>Your full itinerary</strong><button id="closeList" aria-label="Close">✕</button></div><div id="rows"></div></dialog>
 </div>
@@ -26,5 +33,6 @@
 <button data-view="plan" disabled><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/></svg>Itinerary</button>
 <button data-view="hotels" disabled><svg viewBox="0 0 24 24"><path d="M2 20V5m0 11h20v4m-20-7h20v3m-12-3V8h9q3 0 3 3v2"/><circle cx="6" cy="10" r="2"/></svg>Hotels</button>
 <button data-view="flights" disabled><svg viewBox="0 0 24 24"><path d="M10 10V5q2-7 4 0v5l8 5v2l-8-2v4l2 2v1l-4-1-4 1v-1l2-2v-4l-8 2v-2z"/></svg>Flights</button>
+<button data-view="tips" disabled><svg viewBox="0 0 24 24"><path d="M3 4h6l3 2 3-2h6v16h-6l-3 2-3-2H3zM12 6v16"/></svg>Guidelines</button>
 <a href="https://wa.me/66989098262" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M4 16A9.5 9.5 0 1 1 8 21l-6 1z"/><path d="M8 7q-2 5 3 8t6 0l-3-2-1 1-4-4 1-1z"/></svg>WhatsApp</a>
 </nav></body></html>

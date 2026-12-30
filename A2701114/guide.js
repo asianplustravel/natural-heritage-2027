@@ -11,7 +11,19 @@ function show(d){
  $('notes').innerHTML=d.notes.map(s=>'<p>'+s+'</p>').join('')+'<p>Bangkok guide · '+d.guides[0]+'<br>Chiang Rai and Chiang Mai guide · '+d.guides[1]+'</p><p>Asian Plus Travel · '+d.ref+'<br><a href="https://wa.me/66989098262">WhatsApp +66989098262 ↗</a></p>';
  $('pdf').href=URL.createObjectURL(new Blob([Uint8Array.from(atob(d.pdf),v=>v.charCodeAt(0))],{type:'application/pdf'}));
  $('stays').innerHTML=d.hotels.map(([dates,name,tel],i)=>'<article><small>'+dates+'</small><h2>'+name+'</h2><p>'+d.addresses[i]+'</p><div class="actions">'+map('Open in Maps',name+' '+d.addresses[i])+'<a href="tel:'+tel.replaceAll(' ','')+'">'+tel+'</a></div></article>').join('');
- $('air').innerHTML=d.flights.map(([date,flight,route,time],i)=>'<article><small>'+date+' · '+flight+'</small><h2>'+route+'</h2><p>'+time+'</p><div class="actions">'+map(['Arrival airport','Departure airport','Departure airport'][i],d.maps[[0,3,10][i]][0])+'</div></article>').join('');
+ $('air').innerHTML=d.flights.map(([date,flight,route,time],i)=>'<article><small>'+date+' · '+flight+'</small><h2>'+route+'</h2><p>'+time+'</p></article>').join('');
+ $('checks').replaceChildren();
+ const storageKey='pack:'+location.pathname;
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{}
+ const items=['Passport, flight details and hotel confirmations','Phone, charger and a saved copy of your itinerary','Personal medication and travel insurance details','Light, breathable clothing and sun protection','A sleeved top and loose, full-length pants or a long skirt for temples','A warm layer and a windproof jacket','Walking shoes with good grip and socks','Insect repellent and a small daypack','A change of clothes and a bag for wet items'];
+ items.forEach((item,i)=>{
+ const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!saved[i];
+ c.onchange=()=>{saved[i]=c.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}};
+ l.append(c,item);$('checks').append(l);
+ });
+ $('clear').onclick=()=>{saved=[];document.querySelectorAll('#checks input').forEach(c=>c.checked=false);try{localStorage.removeItem(storageKey)}catch{}};
+ $('reminders').innerHTML=d.tips.map((s,i)=>'<p><strong>Jan '+(18+i)+' · '+d.days[i][0]+'</strong><br>'+s+'</p>').join('');
  const nav=[...document.querySelectorAll('[data-view]')];
  function view(v){for(const b of nav){const active=b.dataset.view===v;b.setAttribute('aria-pressed',active);$(b.dataset.view).hidden=!active}
  window.scrollTo(0,0);if(v==='plan')center()}
@@ -23,7 +35,7 @@ function show(d){
  const date=new Date(Date.UTC(2027,0,18+i)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
  $('day').innerHTML='<figure><img alt="'+d.alt[i]+'" src="'+d.images[i]+'.webp"><figcaption><small>DAY '+String(i+1).padStart(2,'0')+' &nbsp; / &nbsp; '+date+' · '+d.places[i]+'</small><h1>'+title+'</h1></figcaption></figure>'+
  '<div class="meet"><div><small>'+(i===0?'Arrival':i===3?'Planned':'Pickup')+'</small><b>'+time+'</b></div><div>'+parts.shift()+'<em>'+parts.join(' · ')+(i===3?'Your guide will reconfirm the pickup time.':'')+'</em></div></div>'+
- '<div><p class="story">'+body+'</p></div><div class="side"><small>Open in Google Maps</small><div class="maps">'+d.maps[i].map(m=>map(m)).join('')+'</div><small>'+(i===10?'Departure hotel':'Your hotel')+'</small><div class="maps">'+map(d.hotels[h][1],d.hotels[h][1]+' '+d.addresses[h])+'</div></div>';
+ '<div><p class="story">'+body+'</p></div><div class="side"><small>What to bring</small><p>'+d.tips[i]+'</p><small>'+(i===10?'Departure hotel':'Your hotel')+'</small><div class="maps">'+map(d.hotels[h][1],d.hotels[h][1]+' '+d.addresses[h])+'</div></div>';
  for(const k of ['strip','rows'])Array.from($(k).children).forEach((b,n)=>b.setAttribute('aria-current',n===i));
  $('prev').disabled=i===0;$('next').disabled=i===10;
  view('plan');
@@ -47,7 +59,7 @@ async function unlock(key){
  if(!/^[\w-]{43}$/.test(key))throw Error();
  const raw=Uint8Array.from(atob(key.replaceAll('-','+').replaceAll('_','/')+'='),v=>v.charCodeAt(0));
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const r=await fetch('journey.bin');if(!r.ok)throw Error();
+ const r=await fetch('journey-v2.bin');if(!r.ok)throw Error();
  const bytes=new Uint8Array(await r.arrayBuffer());
  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12));
  show(JSON.parse(new TextDecoder().decode(clear)));
