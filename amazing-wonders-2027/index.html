@@ -28,7 +28,21 @@
 .vans b{display:block;margin-bottom:8px}
 #room-allocation tr.chosen,.vans .chosen{background:#fadce1!important;outline:2px solid #812748;outline-offset:-2px}
 @media(max-width:600px){#room-allocation table{font-size:15px}#room-allocation th,#room-allocation td{padding:9px 5px}.alloc-nav{gap:7px}.alloc-nav a{font-size:15px;padding:11px 12px}}
-</style><link rel="stylesheet" href="../northern-highlands-2027/companion.css?v=slides01"><link rel="stylesheet" href="journey.css?v=6"></head><body>
+</style><link rel="stylesheet" href="../northern-highlands-2027/companion.css?v=slides01"><link rel="stylesheet" href="journey.css?v=6"><style>
+#video .videoIntro{display:block;min-width:0}
+#video .videoIntro p{display:block;margin:.55em 0 .9em;line-height:1.55;font-size:1.08rem}
+#video .videoIntro a,#tourLyrics summary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--wine);border-radius:28px;padding:8px 18px;font-size:1rem;font-weight:600;color:var(--wine);text-decoration:none}
+#tourLyrics{margin:10px 0 0;padding:0;border:0}
+#tourLyrics summary{list-style:none;gap:9px;cursor:pointer;background:var(--wine);color:var(--cream)}
+#tourLyrics summary::-webkit-details-marker{display:none}
+#video .videoIntro a:hover,#tourLyrics summary:hover{background:var(--pine);color:white}
+#tourLyrics:not([open]) .hideWords,#tourLyrics[open] .showWords{display:none}
+#tourLyrics .songWords{margin-top:12px;padding:18px;max-height:min(45vh,22rem);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--cream);color:#392b25}
+#tourLyrics h3{font:700 1.35rem/1.3 Georgia,serif;margin:0 0 15px;color:var(--wine)}
+#video:has(#tourLyrics[open]) #tourPoster{align-self:start}
+@media(max-width:850px){#video #tourPoster{order:-1}#video .videoIntro h2{margin:.3em 0}#video .videoIntro a,#tourLyrics summary{width:100%}}
+</style>
+</head><body>
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="assets/logo.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
 
@@ -74,7 +88,23 @@
 <div class="cta"><a class="pill" href="#itinerary">Explore itinerary ↓</a><button class="pill pale" data-slide="4">Route map ↗</button></div></section>
 <main><div id="video" role="region" aria-labelledby="videoTitle">
 <div class="videoIntro"><small>Asian Plus Travel Thailand</small><h2 id="videoTitle">Tour video</h2>
-<a href="https://www.youtube.com/watch?v=8AjzgrKvDWw&amp;t=0s" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:48px;color:var(--wine);font-size:1.05rem;font-weight:600;text-decoration:underline;text-underline-offset:4px">Watch on YouTube · 3:23</a></div>
+<p>Ride the train to Lamphun, explore the hills of Sapan and try natural tie-dyeing at On Tai Village. Sing along to our original song, <em>Thank God for Journey Mercies</em>.</p>
+<a href="https://www.youtube.com/watch?v=8AjzgrKvDWw&amp;t=0s" target="_blank" rel="noopener noreferrer">Watch on YouTube · 3:23</a>
+<details id="tourLyrics">
+<summary><span aria-hidden="true">♫</span> <span class="showWords">View lyrics</span><span class="hideWords">Hide lyrics</span></summary>
+<div class="songWords" role="region" aria-label="Thank God for Journey Mercies lyrics" tabindex="0">
+<h3>Thank God for Journey Mercies</h3>
+<p>Ooh<br>Thank God, thank God<br>For the road, for the light, for the love</p>
+<p>We came from Singapore with thankful hearts<br>To Chiang Mai skies where new days start<br>Hand in hand, we walk and smile<br>Feeling God's grace in every mile</p>
+<p>On the railway to Lamphun town<br>Terracotta gardens all around<br>Gentle giants, peaceful eyes<br>Under Lampang's golden skies</p>
+<p>Phrae's old houses, teak and time<br>Stories resting line by line<br>Bicycles and memories<br>Rolling softly in the breeze</p>
+<p>Sky Road rising, clouds below<br>Bo Kluea salt wells, rivers flow<br>Sapan Valley, calm and wide<br>God's creation by our side</p>
+<p>Thank God for the journey<br>Thank God for the day<br>Thank God for the people<br>Walking with us all the way<br>From Chiang Mai to Nan<br>Under heaven's open sky<br>Thank God for the wonders<br>Of Northern Thailand passing by</p>
+<p>Phayao Lake at evening light<br>Hot springs warm and flowers bright<br>Cooking, markets, colours true<br>Every moment feels brand new</p>
+<p>Thank God for the journey<br>Thank God for the day<br>Thank God for the friendship<br>And the memories we take away<br>From Chiang Mai to Nan<br>With joy we lift our eyes<br>Thank God for the wonders<br>Of Northern Thailand passing by</p>
+<p>With Asian Plus Travel leading the way<br>Through Northern wonders, day by day<br>Have a good trip, till we meet again<br>May His peace be with you, amen</p>
+</div>
+</details></div>
 <div id="tourPoster">
 <iframe title="Amazing Wonders of Northern Thailand 2027 | An Unforgettable Journey" loading="lazy" src="https://www.youtube-nocookie.com/embed/8AjzgrKvDWw?start=0&amp;playsinline=1&amp;rel=0&amp;cc_lang_pref=en" style="position:absolute;inset:0;width:100%;height:100%;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 </div></div>
