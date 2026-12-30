@@ -51,6 +51,6 @@ function show(d){
  $('all').onclick=()=>$('list').showModal();$('closeList').onclick=()=>$('list').close();
  $('lock').hidden=true;$('guide').hidden=false; day(index);
 }
-fetch('itinerary.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(show).catch(()=>{
+fetch('itinerary.json?v=daylight').then(r=>{if(!r.ok)throw Error();return r.json()}).then(show).catch(()=>{
  $('notice').innerHTML='Please refresh this page or <a href="Thailand-Itinerary.pdf">open the itinerary PDF</a>.';
 });
