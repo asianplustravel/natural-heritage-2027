@@ -170,8 +170,6 @@ footer img{width:145px}
 #categories a:hover,#categories a:focus-visible{background:var(--moss);color:white;text-decoration:none}
 #groups,#private-tours{scroll-margin-top:22px}
 #private-tours{margin-top:46px;border-top:1px solid var(--sand);padding-top:34px}
-#private-tours .state:before{display:none}
-#private-tours .state{background:#e3eee8;color:#19483c}
 #private-tours .view{background:#19483c;gap:20px}
 #private-tours .view:hover{background:var(--brown)}
 #private-tours .picture img{object-position:center}
@@ -198,14 +196,14 @@ footer img{width:145px}
 </div>
 <main class="wrap" id="directory">
 <div class="intro">
-<nav id="categories" aria-label="Browse by tour type"><a href="#groups">Group Tours ↓</a><a href="#private-tours">Private Tours (FIT) ↓</a></nav>
+<nav id="categories" aria-label="Browse by tour type"><a href="#groups">Group Tours ↓</a><a href="#private-tours">Private Tours ↓</a></nav>
 <label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search trips" aria-label="Search by trip name, city or date"></label>
 </div>
 <p id="saved" hidden>Only your saved Natural Heritage guide is shown offline. Connect to see all trips.</p>
 <section id="groups"><div class="intro"><h2>Group Tours</h2></div>
 <div id="trips" aria-live="polite"><a href="natural-heritage-2027/">Natural Heritage of Northern Thailand →</a></div>
 </section>
-<section id="private-tours" hidden><div class="intro"><h2>Private Tours (FIT)</h2></div><div id="fit" aria-live="polite"></div></section>
+<section id="private-tours" hidden><div class="intro"><h2>Private Tours</h2></div><div id="fit" aria-live="polite"></div></section>
 <section id="past-tours" hidden><div class="intro"><h2>Past Group Tours</h2></div><div id="archive"></div></section>
 <div id="empty"  hidden><p>No trips found. Try another name, city or date.</p><button type="button">Clear search</button></div>
 <template>
@@ -224,7 +222,7 @@ footer img{width:145px}
 <div class="end" id="assistance"><footer class="wrap">
 <a href="https://www.asianplustravel.com/" aria-label="Asian Plus Travel main website"><img src="apt-logo-offwhite.svg" width="174" height="58" alt="Asian Plus Travel"></a>
 <div><strong>Need help finding your trip?</strong><br><a href="tel:+66989098262">Call Asian Plus Travel · +66 98 909 8262</a></div>
-</footer></div><script src="trips.js?v=4"></script>
+</footer></div><script src="trips.js?v=5"></script>
 <script>
 const film=document.querySelector('.mast video'),control=document.querySelector('.film')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -257,7 +255,7 @@ function render(){
   const date=dateFormat.formatRange(start,end)
   const days=(end-start)/86400000+1
   const status=today<t.start?'Upcoming':today>t.end?'Completed':'Ongoing'
-  const text=[t.name,t.subtitle,t.route,t.start,t.end,date,status,t.privateTour?'Private Tours (FIT) Private Access':'Group Tours'].join(' ').toLowerCase()
+  const text=[t.name,t.subtitle,t.route,t.start,t.end,date,status,t.privateTour?'Private Tours':'Group Tours'].join(' ').toLowerCase()
   if(!query.every(word=>text.includes(word)))continue
   const card=document.querySelector('template').content.cloneNode(true)
   const get=s=>card.querySelector(s)
@@ -278,9 +276,6 @@ function render(){
   get('.view').setAttribute('aria-label','View trip · '+t.name)
   if(t.privateTour){
    if(status==='Completed')continue
-   get('.state').innerHTML='<svg width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg> Private Access'
-   get('.view').firstChild.textContent='Open private guide '
-   get('.view').setAttribute('aria-label','Open private guide · '+t.name)
    fit.push(card)
   }
   else if(status==='Completed')past.push({date:t.start,card})

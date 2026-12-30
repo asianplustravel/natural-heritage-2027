@@ -6,10 +6,10 @@ function show(d){
  const now=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'});
  const today=now.startsWith('2027-01-')?Number(now.slice(-2))-18:-1;
  let index=today>=0&&today<11?today:0;
- $('welcome').textContent=d.guests;
+ $('welcome').textContent='Thailand';
  $('dates').textContent=d.dates;
  $('notes').innerHTML=d.notes.map(s=>'<p>'+s+'</p>').join('')+'<p>Bangkok guide · '+d.guides[0]+'<br>Chiang Rai and Chiang Mai guide · '+d.guides[1]+'</p><p>Asian Plus Travel · '+d.ref+'<br><a href="https://wa.me/66989098262">WhatsApp +66989098262 ↗</a></p>';
- $('pdf').href=URL.createObjectURL(new Blob([Uint8Array.from(atob(d.pdf),v=>v.charCodeAt(0))],{type:'application/pdf'}));
+ $('pdf').href='Thailand-Itinerary.pdf';
  $('stays').innerHTML=d.hotels.map(([dates,name,tel],i)=>'<article><small>'+dates+'</small><h2>'+name+'</h2><p>'+d.addresses[i]+'</p><div class="actions">'+map('Open in Maps',name+' '+d.addresses[i])+'<a href="tel:'+tel.replaceAll(' ','')+'">'+tel+'</a></div></article>').join('');
  $('air').innerHTML=d.flights.map(([date,flight,route,time],i)=>'<article><small>'+date+' · '+flight+'</small><h2>'+route+'</h2><p>'+time+'</p></article>').join('');
  $('checks').replaceChildren();
@@ -52,20 +52,6 @@ function show(d){
  $('all').onclick=()=>$('list').showModal();$('closeList').onclick=()=>$('list').close();
  $('lock').hidden=true;$('guide').hidden=false; day(index);
 }
-async function unlock(key){
- if(!key)return;
- $('notice').textContent='Opening your itinerary…';
- try{
- if(!/^[\w-]{43}$/.test(key))throw Error();
- const raw=Uint8Array.from(atob(key.replaceAll('-','+').replaceAll('_','/')+'='),v=>v.charCodeAt(0));
- const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const r=await fetch('journey-v2.bin');if(!r.ok)throw Error();
- const bytes=new Uint8Array(await r.arrayBuffer());
- const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12));
- show(JSON.parse(new TextDecoder().decode(clear)));
- $('entry').reset();
- }catch{$('notice').textContent='Unable to open this guide. Check your internet connection and use the full link from your email, or contact us on WhatsApp.'}
-}
-$('entry').onsubmit=e=>{e.preventDefault();unlock(e.target.elements[0].value.trim().split('#').pop())};
-window.addEventListener('hashchange',()=>location.reload());
-unlock(location.hash.slice(1));
+fetch('itinerary.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(show).catch(()=>{
+ $('notice').innerHTML='Please refresh this page or <a href="Thailand-Itinerary.pdf">open the itinerary PDF</a>.';
+});
