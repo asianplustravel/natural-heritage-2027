@@ -74,7 +74,20 @@
  input.oninput=filter
  $('clearGuest').onclick=()=>{input.value='';filter();input.focus()}
  let font=100
- all('.wordTools button').forEach((b,i)=>b.onclick=()=>{
+ all('.nextPlan').forEach(b=>b.onclick=()=>{
+   choose(Number(b.dataset.next))
+   const title=$('itinerary').querySelector('h2')
+   title.tabIndex=-1
+   title.focus({preventScroll:true})
+ })
+ const song=$('tourLyrics')
+ $('songOpen').onclick=()=>song.showModal()
+ song.addEventListener('click',e=>{
+   if(e.target!==song)return
+   const r=song.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)song.close()
+ })
+ all('.wordTools>button').forEach((b,i)=>b.onclick=()=>{
    font=Math.max(90,Math.min(160,font+(i?10:-10)))
    $('tourLyrics').style.setProperty('--words',font+'%')
  })

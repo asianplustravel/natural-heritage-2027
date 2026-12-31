@@ -225,18 +225,18 @@ main #video{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap
 }
 
 @font-face{font-family:APTicons;src:url(../apt-icons.woff) format('woff');font-display:swap}
-#about{display:block;background:#234b38;color:#fff8eb;line-height:1.65;padding:58px 5% 104px;font-size:17px}
-#about .footer-top,#about .footer-bottom{margin:auto;max-width:1216px;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:32px;align-items:start}
-#about .brand{width:min(100%,220px)}
-#about .brand img{width:100%;height:auto}
-#about h3,#about strong{color:#fff9f0}
-#about h3{font-size:26px;margin:0 0 12px}
-#about .social-icons{display:flex;gap:12px;margin-top:12px}
-#about .social-icons a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid #ffdfdd88;font:24px APTicons}
-#about .social-icons a:hover{background:#812748;text-decoration:none}
+#contact{display:block;background:#234b38;color:#fff8eb;line-height:1.65;padding:58px 5% 104px;font-size:17px}
+#contact .footer-top,#contact .footer-bottom{margin:auto;max-width:1216px;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:32px;align-items:start}
+#contact .brand{width:min(100%,220px)}
+#contact .brand img{width:100%;height:auto}
+#contact h3,#contact strong{color:#fff9f0}
+#contact h3{font-size:26px;margin:0 0 12px}
+#contact .social-icons{display:flex;gap:12px;margin-top:12px}
+#contact .social-icons a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid #ffdfdd88;font:24px APTicons}
+#contact .social-icons a:hover{background:#812748;text-decoration:none}
 .icon-facebook:before{content:"\f09a"}.icon-youtube-play:before{content:"\f16a"}.icon-whatsapp:before{content:"\f232"}
-#about .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #ffffff55;padding-top:18px;margin-top:34px;font-size:16px}
-#about .footer-bottom span:first-child{margin-right:auto}
+#contact .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #ffffff55;padding-top:18px;margin-top:34px;font-size:16px}
+#contact .footer-bottom span:first-child{margin-right:auto}
 #memories .albumCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 #memories .albumCards a{display:block;background:white;border-radius:18px;overflow:hidden;text-decoration:none;border:1px solid #d6ddca}
 #memories .albumCards a:hover{border-color:#812748;box-shadow:0 4px 16px #234b3822}
@@ -265,18 +265,18 @@ body{padding-bottom:0}
 }
 @media(max-width:1050px){#memories .albumCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
-#about .footer-top{grid-template-columns:1fr 1fr}
-#about .brand{grid-column:1/-1}
+#contact .footer-top{grid-template-columns:1fr 1fr}
+#contact .brand{grid-column:1/-1}
 }
 @media(max-width:760px){
 #tripTools{left:50%;right:auto;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom,0px));font-size:15px}
 #tripTools button{padding:0 6px;min-width:44px}
 
 #tripTools svg{width:18px;height:18px}
-#about{padding:38px 6% calc(96px + env(safe-area-inset-bottom,0px));font-size:16px}
-#about .footer-top{grid-template-columns:1fr;gap:22px}
-#about .footer-bottom{margin-top:22px}
-#about .footer-top p{margin:0}
+#contact{padding:38px 6% calc(96px + env(safe-area-inset-bottom,0px));font-size:16px}
+#contact .footer-top{grid-template-columns:1fr;gap:22px}
+#contact .footer-bottom{margin-top:22px}
+#contact .footer-top p{margin:0}
 #memories .albumCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .albumCards span{font-size:1em;margin:0 10px 16px}
 .albumCards small{font-size:14px;margin:12px 10px 6px;letter-spacing:0}
@@ -297,10 +297,10 @@ body{padding-bottom:0}
  #room-allocation table tbody tr>th:first-child{font-size:16px;padding:7px}
  #room-allocation table tbody tr>td.bed-cell,#room-allocation table tbody tr>td.van-cell{font-size:16px}
 }
-#about{padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}
+#contact{padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}
 
 @media(max-width:480px){.landscape{background-image:url(hills-phone.webp)}}
-#about .social-icons{content-visibility:auto;contain-intrinsic-size:auto 50px}
+#contact .social-icons{content-visibility:auto;contain-intrinsic-size:auto 50px}
 @media screen and (max-width:480px) and (prefers-reduced-motion:reduce){#home{background-image:url(hills-phone.webp)}}
 
 #video .videoIntro{display:block;min-width:0}
@@ -318,6 +318,6 @@ body{padding-bottom:0}
 @media(max-width:850px){#video #tourPoster{order:-1}#video .videoIntro h2{margin:.3em 0}#video .videoIntro a,#tourLyrics summary{width:100%}}
 #tripTools #offlineOpen{background:#234b38;color:white;padding-inline:16px}
 #tripTools #offlineOpen:before{display:none}
-#about .social-icons{flex-wrap:wrap;gap:10px;contain-intrinsic-size:auto 110px}
-#about .social-icons a.chatOnly{display:flex;align-items:center;gap:10px;width:auto;padding:0 14px;border-radius:25px}
+#contact .social-icons{flex-wrap:wrap;gap:10px;contain-intrinsic-size:auto 110px}
+#contact .social-icons a.chatOnly{display:flex;align-items:center;gap:10px;width:auto;padding:0 14px;border-radius:25px}
 .chatOnly span:last-child{font:600 15px/1.25 system-ui;white-space:nowrap}

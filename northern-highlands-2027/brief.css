@@ -84,3 +84,42 @@ html[data-saved-copy] #video:before{content:'Saved guide · Connect to the inter
 #van-allocation summary{cursor:pointer;font-weight:650;color:var(--pine)}
 #van-allocation summary svg{vertical-align:middle;margin-right:8px}
 #van-allocation[open] summary{margin-bottom:16px}
+
+#songOpen,.nextPlan,#itinerary button.nextPlan,.wordTools form button{
+ display:block;background:var(--rose);color:#fffaf3;border:1px solid var(--rose);border-radius:26px;
+ padding:10px 19px;min-height:48px;font-weight:650;line-height:1.35
+}
+#songOpen,#details .nextPlan{margin-top:14px}
+#songOpen:hover,.nextPlan:hover,.wordTools form button:hover{background:var(--pine)}
+dialog#tourLyrics{margin:auto;width:min(94vw,620px);max-height:90dvh;padding:14px 16px 18px;border-radius:22px;background:var(--paper)}
+#tourLyrics::backdrop{background:rgba(14,37,26,.72)}
+#tourLyrics .songWords{max-height:min(65vh,65dvh);padding:22px 12px;overscroll-behavior:contain;line-height:1.65}
+#tourLyrics .wordTools{justify-content:center;background:var(--paper);gap:8px}
+#tourLyrics .wordTools button{padding:9px 16px}
+#arrival,#transport,#about,#care{margin-block:36px}
+#transport,#about{background:#e6eedf;border-radius:20px;padding:clamp(18px,3vw,36px)}
+#transport p,#about p,#care p{max-width:77ch}
+#transport small,#about small{font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rose)}
+#transport nav,#about nav{margin-bottom:0}
+#transport h2,#about h2{margin-bottom:16px}
+.flightTimes{width:100%;border-spacing:0;border-collapse:separate;border:1px solid #cad8c4;border-radius:16px;overflow:hidden;background:#fffaf3;color:var(--pine);text-align:left}
+.flightTimes :is(th,td){padding:14px;text-align:left;line-height:1.45}
+.flightTimes thead th{color:white;background:var(--pine)}
+.flightTimes tbody th{color:var(--rose);background:transparent}
+.flightTimes tr+tr>*{border-top:1px solid #cad8c4}
+.returnNote{padding:14px 20px;background:#f8e4e7;color:#682039;border-radius:14px}
+@media(max-width:900px){
+ .flightTimes,.flightTimes tbody{display:block;border:0;background:transparent;overflow:visible}
+ .flightTimes thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .flightTimes tbody tr{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;border:1px solid #cad8c4;background:#fffaf3;padding:16px;border-radius:16px;margin-bottom:12px}
+ .flightTimes tbody :is(th,td){padding:0;border:0}
+ .flightTimes td:first-of-type{font-weight:700}
+ .flightTimes td:nth-child(n+3){grid-column:1/-1}
+}
+@media(max-width:720px){
+ #songOpen,#details .nextPlan{width:100%}
+ #tourLyrics .wordTools button{padding:9px 12px}
+ #transport nav,#about nav{display:flex}
+ #transport nav a,#about nav a{width:100%}
+}
+@media(max-width:370px){.flightTimes tbody tr{grid-template-columns:1fr}}
