@@ -88,8 +88,8 @@
  const save=document.getElementById('saveTrip'),info=document.getElementById('saveInfo')
  const name='apt-highlands-2027-guide-1'
  const abs=path=>new URL(path,new URL('./',location.href)).href
- const urls=new Set(['./','index.html','daily-briefing.pdf','program.pdf','Northern-Highlands-2027-Slides.pdf?v=brief5','offline.html?v=trim1','../apt-icons.woff','s1.webp','s2.webp','stays.svg?v=jan14','tour-2-960.webp','tour-2-1440.webp'].map(abs))
- for(let i=3;i<=10;i++)for(const w of [960,1440,1920])urls.add(abs('daily-'+i+'-'+w+'.webp'))
+ const urls=new Set(['./','index.html','daily-briefing.pdf','program.pdf','Northern-Highlands-2027-Slides.pdf?v=canva68','offline.html?v=trim1','../apt-icons.woff'].map(abs))
+ for(let i=1;i<=11;i++)for(const w of [960,1440,1920])urls.add(abs('slides68/'+i+'-'+w+'.webp'))
  for(const el of document.querySelectorAll('link[href],script[src],img[src]')){
    const u=new URL(el.src||el.href,location.href)
    if(u.origin===location.origin&&!u.hash&&u.pathname!==location.pathname)urls.add(u.href)

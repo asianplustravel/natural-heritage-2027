@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northern Highlands Discovery | Asian Plus Travel</title>
 <link rel="preload" as="image" fetchpriority="high" href="hills-phone.webp" media="(max-width:480px)">
 <link rel="preload" as="image" fetchpriority="high" href="hills.webp" media="(min-width:481px)">
-<link rel="preload" as="image" href="tour-1-960.webp" media="(max-width: 700px)">
-<link rel="preload" as="image" href="tour-1-1440.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="slides68/1-960.webp" media="(max-width: 700px)">
+<link rel="preload" as="image" href="slides68/1-1440.webp" media="(min-width: 701px)">
 <meta name="description" content="A Scenic Journey through Northern Thailand’s Highlands · 10–14 January 2027. Chiang Mai, Doi Inthanon, Doi Angkhang, Doi Tung and Mae Sai."><meta name="theme-color" content="#234b38"><meta property="og:image" content="https://www.asianplustravel.net/northern-highlands-2027/s1.webp"><link rel="icon" href="highlands.svg" type="image/svg+xml">
 <link rel="icon" sizes="32x32" type="image/png" href="highlands-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="highlands-192.png">
@@ -107,7 +107,7 @@
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge &amp; zoom</button></div>
 <button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Northern Highlands Discovery · Slide 1" width="1920" height="1080" loading="eager" decoding="async"></button>
 <div class="slideControls"><button id="inlineFirst">First slide</button><button id="inlinePrev">Previous</button><output aria-live="polite"></output><button id="inlineNext">Next</button></div>
-<div class="saveSlides"><a href="Northern-Highlands-2027-Slides.pdf?v=brief5" download>↓ Download slides (PDF)</a></div>
+<div class="saveSlides"><a href="Northern-Highlands-2027-Slides.pdf?v=canva68" download>↓ Download slides (PDF)</a></div>
 </div>
 <section id="itinerary"><div class="planBar"><div class="briefTitle"><h2>DAILY BRIEFING</h2><p>Morning Devotion &amp; Departure Time Summary</p></div><div class="planActions"><button data-plan="today" class="pill"><span class="backPrefix" hidden>Back to&nbsp;</span>Today<span class="longPlan">’s Plan</span></button><button data-plan="tomorrow" class="pill">Tomorrow<span class="longPlan">’s Plan</span></button></div></div>
 <nav class="mobileDays" aria-label="Daily briefing dates">
@@ -183,13 +183,13 @@
 <button id="saveTrip">Save for offline use</button><p id="saveInfo" role="status">Save on your own device. The saved copy includes the group list.</p><details><summary>Add to Home Screen</summary><p>iPhone · In Safari, tap Share, then Add to Home Screen.</p><p>Android · In Chrome, open the menu and choose Add to Home screen or Install.</p><p>Open the trip icon while online, then select Offline and save this guide.</p></details><details><summary>What works offline?</summary><p>Daily plans, hotel details, slides and PDFs are saved on this device. Video, maps, WhatsApp and Google Photos require internet access.</p></details>
 <a href="offline.html?v=trim1" download="Northern-Highlands-Guide.html">Save trip guide (HTML)</a>
 <a href="daily-briefing.pdf" download>Daily Briefing (PDF)</a><a href="program.pdf" download="Northern-Highlands-Program.pdf">Full program (PDF)</a>
-<a href="Northern-Highlands-2027-Slides.pdf?v=brief5" download>Tour slides (PDF)</a></dialog>
+<a href="Northern-Highlands-2027-Slides.pdf?v=canva68" download>Tour slides (PDF)</a></dialog>
 <dialog id="deck" aria-label="Tour slides">
 <div class="zoomTools"><button data-step="-1" aria-label="Zoom out">−</button><span aria-live="polite">100%</span><button data-step="1" aria-label="Zoom in">+</button><button class="fitSlide">Fit</button><button autofocus onclick="this.closest('dialog').close()">Close</button></div>
 <div class="zoomHint">Pinch or double-tap to zoom · Drag to read</div>
 <div class="zoomStage"><img id="slide" alt="Tour presentation" draggable="false"></div>
 <div class="bar"><button id="deckFirst" aria-label="First slide">First</button><button id="prev">Previous</button><output aria-live="polite"></output><button id="next">Next</button></div>
-<div class="fileLinks"><a href="Northern-Highlands-2027-Slides.pdf?v=brief5" download>Download slides (PDF)</a><a id="fullSlide" target="_blank" rel="noopener">Open full size ↗</a></div></dialog>
+<div class="fileLinks"><a href="Northern-Highlands-2027-Slides.pdf?v=canva68" download>Download slides (PDF)</a><a id="fullSlide" target="_blank" rel="noopener">Open full size ↗</a></div></dialog>
 <dialog id="photoViewer" aria-label="Tour viewer"><div class="controls"><button id="photoPrev">← Previous</button><output aria-live="polite"></output><button id="photoNext">Next →</button><button id="photoClose" aria-label="Close">✕</button></div><div class="screen"><img alt=""></div><a id="original" target="_blank" rel="noopener">Open full size ↗</a></dialog>
 <script>
 const one=s=>document.querySelector(s),write=(s,h)=>one(s).innerHTML=h,esc=s=>s.replaceAll('&','&amp;')
@@ -288,8 +288,7 @@ if(location.hash)requestAnimationFrame(()=>go(location.hash))
 
 
 ;(() => {
-const trip={title:'Northern Highlands Discovery',slides:['s1.webp','s2.webp','s3.webp?v=welcome3','s4.webp','s5.webp','s6.webp','s7.webp','s8.webp','s9.webp','day-five.svg','stays.svg?v=jan14']}
-const asset=path=>path
+const slideCount=11
 const deck=document.querySelector('#deck'),slide=document.querySelector('#slide')
 let page=1
 const presentation=document.querySelector('#presentation')
@@ -297,18 +296,15 @@ const preview=presentation.querySelector('img')
 const smallScreen=matchMedia('(max-width: 700px)')
 const upcoming=new Image()
 upcoming.fetchPriority='low'
-const original=n=>n>=3&&n<=10?'daily-'+n+'-1920.webp':asset(trip.slides[n-1])
-function thumbnail(n){
-  if(n===11)return original(n)
-  if(n>=3)return 'daily-'+n+'-'+(smallScreen.matches?960:1440)+'.webp'
-  return asset('tour-'+n+'-'+(smallScreen.matches?960:1440)+(n===10?'.svg':'.webp'))
-}
+const slideURL=(n,width)=>'slides68/'+n+'-'+width+'.webp'
+const original=n=>slideURL(n,1920)
+const thumbnail=n=>slideURL(n,smallScreen.matches?960:1440)
 let nearby=!('IntersectionObserver' in window)
 function warmNext(){
   if(navigator.connection?.saveData||navigator.onLine===false||(!nearby&&!deck.open))return
   const active=deck.open?slide:preview
   if(!active.complete||!active.naturalWidth)return
-  const next=page%trip.slides.length+1
+  const next=page%slideCount+1
   const url=deck.open?original(next):thumbnail(next)
   if(upcoming.getAttribute('src')!==url)upcoming.src=url
 }
@@ -409,14 +405,14 @@ stage.onpointerup=e=>{
 }
 function display(n){
   if(deck.open)fit()
-  page=(n-1+trip.slides.length)%trip.slides.length+1
+  page=(n-1+slideCount)%slideCount+1
   for(const item of [presentation,deck])item.classList.toggle('firstPage',page===1)
   const target=deck.open?slide:preview
   const url=deck.open?original(page):thumbnail(page)
-  target.alt=trip.title+' · Slide '+page
+  target.alt='Northern Highlands Discovery · Slide '+page
   if(target.getAttribute('src')!==url)target.src=url
   document.querySelector('#fullSlide').href=original(page)
-  for(const area of [presentation,deck])area.querySelector('output').textContent=page+' / '+trip.slides.length
+  for(const area of [presentation,deck])area.querySelector('output').textContent=page+' / '+slideCount
 }
 smallScreen.addEventListener?.('change',()=>display(page))
 let slideOpener
@@ -517,4 +513,4 @@ function findGroup(){
 }
 guestNo.addEventListener('change',findGroup)
 findGroup()
-</script><script src="companion.js?v=trim1"></script><script src="brief.js?v=trim1"></script></body></html>
+</script><script src="companion.js?v=trim1"></script><script src="brief.js?v=slides68"></script></body></html>
