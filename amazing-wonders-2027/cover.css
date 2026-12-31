@@ -44,3 +44,8 @@ header,.footer{background:#792529}
 #home #motion{bottom:16px;right:14px}
 @media(min-width:721px){#home #motion{bottom:88px}}
 @media(max-width:420px){#home #motion{width:40px;height:40px}#home .cta{gap:6px}}
+
+#van-allocation .vehicleInfo{background:#f8ebd6;color:#392f29;padding:16px 20px;border-left:4px solid #c29d5e;border-radius:8px;margin:12px 0 22px}
+#van-allocation h4{margin:0 0 6px;font-size:calc(19px * var(--reading,1));line-height:1.35;color:#792529}
+#van-allocation .vehicleInfo p{margin:0}
+#quick-access a{overflow-wrap:anywhere;min-width:0}

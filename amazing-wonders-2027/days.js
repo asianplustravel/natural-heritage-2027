@@ -72,10 +72,10 @@ const days = [
     ],
     "paragraphs": [
       "08:30 Hrs. Check out from the hotel and depart for Chiang Mai Railway Station for a classic Thai train ride.",
-      "Take the local train from Chiang Mai to Lamphun Railway Station. Enjoy the 26-minute ride past rice fields and villages.",
-      "Upon arrival, visit The Terracotta Garden, a beautiful garden featuring handcrafted clay sculptures, shaded walkways, and lovely spots for photographs.",
+      "09:35–10:01 Hrs. 09:35–10:01 Hrs. Take the local train from Chiang Mai to Lamphun Railway Station. Enjoy the 26-minute ride past rice fields and villages.",
+      "Depart for The Terracotta Garden, a beautiful garden featuring handcrafted clay sculptures, shaded walkways, and lovely spots for photographs.",
       "Lunch is provided at The Terracotta Garden.",
-      "In the afternoon, visit the Thai Elephant Conservation Center, Thailand&#x27;s leading elephant conservation facility. Enjoy the Elephant Demonstration, featuring traditional elephant logging, mahout communication techniques, and the elephants&#x27; remarkable painting talents.",
+      "Depart for the Thai Elephant Conservation Center, Thailand&#x27;s leading elephant conservation facility. At 13:30, enjoy the Elephant Demonstration, featuring traditional elephant logging, mahout communication techniques, and the elephants&#x27; remarkable painting talents.",
       "Depart to Lampang, with a relaxing coffee break at Coconut Shell Café, a cozy stop known for its local coconut shell products and creative Japanese countryside setting.",
       "Transfer to your hotel for check-in and enjoy some free time to relax before dinner.",
       "Dinner is provided at a hotel restaurant."
@@ -182,10 +182,10 @@ const days = [
     "paragraphs": [
       "08:30 Hrs. Check out from the hotel and depart for Phrae Town (2 hours’ drive), a charming heritage town known for its traditional teakwood houses and peaceful atmosphere.",
       "Visit Vongburi Lanna House, a beautifully preserved pink teakwood mansion over 100 years old. Admire its delicate wood carvings and antique furniture, and discover how a prominent local family lived in the past.",
-      "Lunch is provided at a local restaurant.",
+      "Depart for lunch at a local restaurant.",
       "Continue towards Nan Town (2 hours’ drive), enjoying scenic views of the countryside and surrounding mountains.",
       "Along the way, visit the Vintage Bicycle House, featuring a fascinating collection of antique bicycles and memorabilia that may bring back fond memories of the good old days.",
-      "In the evening, enjoy free time at Nan Walking Street. Take a leisurely stroll, browse local handicrafts and souvenirs, and discover a variety of Northern Thai snacks and street food.",
+      "Depart for Nan Walking Street. Take a leisurely stroll, browse local handicrafts and souvenirs, and discover a variety of Northern Thai snacks and street food.",
       "Transfer to your hotel for check-in and some time to relax before dinner.",
       "Dinner is provided at a hotel restaurant."
     ],
@@ -283,8 +283,8 @@ const days = [
       "Continue to the Ancient Salt Wells of Bo Kluea, where local villagers still produce mountain salt using traditional methods passed down through generations.",
       "Continue to Sapan Village, a peaceful mountain village surrounded by lush hills, streams, and rice fields. Lunch is provided at a local restaurant in the village.",
       "In the afternoon, enjoy a leisurely walk, take photos, and experience the simple pleasures of village life. Stop for coffee at Yud Vela Café and enjoy the beautiful mountain views.",
-      "Return to Nan Town (2 hours’ drive) and enjoy a Scenic Tram Ride through its charming streets, passing traditional wooden houses, historic buildings, and local neighbourhoods.",
-      "Dinner is provided at a local restaurant before returning to your hotel."
+      "Return to Nan Town (2 hours’ drive) and at 17:00 enjoy a Scenic Tram Ride through its charming streets, passing traditional wooden houses, historic buildings, and local neighbourhoods.",
+      "Depart for dinner at a local restaurant before returning to your hotel."
     ],
     "route": [
       "Nan",
@@ -381,10 +381,10 @@ const days = [
       "- Fresh Herbal Foot Soak - Relax and refresh tired feet.",
       "- Traditional Herbal Steam - Enjoy the soothing aroma of local herbs.",
       "- Herbal Knee Care - Relax your knees with a traditional herbal wrap.",
-      "Lunch is provided at a local restaurant.",
-      "Depart for Phayao Town (4 hours’ drive) and visit Mae Tam Local Fish &amp; Souvenir Market. Browse a variety of freshwater fish, local delicacies, regional snacks, and souvenirs.",
+      "Depart for lunch at a local restaurant.",
+      "Depart for Phayao Town (4 hours’ drive) and at 16:00 visit Mae Tam Local Fish &amp; Souvenir Market. Browse a variety of freshwater fish, local delicacies, regional snacks, and souvenirs.",
       "Transfer to your hotel for check-in and enjoy some free time by Phayao Lake, the largest freshwater lake in Northern Thailand, known for its peaceful atmosphere and beautiful mountain backdrop. Take a leisurely stroll along the lakeside promenade and capture the beautiful evening scenery before dinner.",
-      "Dinner is provided at a local restaurant."
+      "Depart for dinner at a local restaurant."
     ],
     "route": [
       "Nan",
@@ -473,9 +473,9 @@ const days = [
     "paragraphs": [
       "08:00 Hrs. Check out of the hotel and depart for Mae Kachan Hot Springs, enjoying scenic views of the mountains and countryside along the way. Make a brief stop for a short break and photos before continuing towards Chiang Mai.",
       "Lunch is provided at On Tai Farm.",
-      "In the afternoon, visit On Tai Creative Industry Village, a charming local community known for its traditional handicrafts and textiles. Join a hands-on Natural Tie-Dye Workshop and learn how natural dyes are made from local plants. Create your own colourful handmade souvenir to take home as a special memory of your trip.",
+      "Depart for On Tai Creative Industry Village, a charming local community known for its traditional handicrafts and textiles. At 13:30, join a hands-on Natural Tie-Dye Workshop and learn how natural dyes are made from local plants. Create your own colourful handmade souvenir to take home as a special memory of your trip.",
       "Transfer to your hotel for check-in and enjoy some free time to relax before dinner.",
-      "Dinner is provided at a local restaurant."
+      "Depart for dinner at a local restaurant."
     ],
     "route": [
       "Phayao",
@@ -569,7 +569,7 @@ const days = [
     ],
     "paragraphs": [
       "08:30 Hrs. Depart from your hotel to visit a local market with the chef to learn about fresh Thai herbs, spices, and ingredients.",
-      "Continue to Grandma’s Home Cooking School for a hands-on Thai Cooking Class. Upon arrival, enjoy a welcome drink and a walk through the organic garden before preparing your own authentic Thai dishes, including Tom Yum or Tom Kha Soup, Pad Thai, Green or Red Curry, Mango Sticky Rice, and a traditional Thai beverage.",
+      "Depart for Grandma’s Home Cooking School for a 10:00 hands-on Thai Cooking Class. Upon arrival, enjoy a welcome drink and a walk through the organic garden before preparing your own authentic Thai dishes, including Tom Yum or Tom Kha Soup, Pad Thai, Green or Red Curry, Mango Sticky Rice, and a traditional Thai beverage.",
       "Lunch is included as part of your cooking class experience.",
       "In the afternoon, enjoy free time for shopping at your preferred destination in Chiang Mai, with the following options: Warorot Market - Local delicacies, dried fruits, and souvenirs. Central Chiang Mai Airport - Fashion, lifestyle products, and cafés.  Big C Hypermarket - Thai snacks, groceries, and everyday essentials. Our team will split into smaller groups to assist you at each shopping location.",
       "Transfer back to the hotel and enjoy free time at leisure.",
@@ -660,8 +660,8 @@ const days = [
       "Lunch"
     ],
     "paragraphs": [
-      "09:00 Hrs. Check out of the hotel and visit Chiang Mai Flower Garden. Enjoy a leisurely stroll among colourful seasonal flowers and capture some lovely memories of your final morning in Northern Thailand.",
-      "Lunch is provided at a local restaurant.",
+      "09:00 Hrs. Check out of the hotel and depart for Chiang Mai Flower Garden. At 10:00, enjoy a leisurely stroll among colourful seasonal flowers and capture some lovely memories of your final morning in Northern Thailand.",
+      "Depart for lunch at a local restaurant.",
       "In the afternoon, transfer to Chiang Mai International Airport. Flight TR699 departs Chiang Mai at 16:40 and arrives in Singapore at 20:55 (local times).",
       "Thank you for travelling with us. We wish you a safe journey home and look forward to welcoming you back to Thailand again. “Khob Khun Krub &amp; God Bless You All!”"
     ],

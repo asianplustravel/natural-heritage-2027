@@ -106,7 +106,7 @@ function show(i){
  all('.dates button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)))
  all('#details article').forEach((a,j)=>a.hidden=j!==i)
  write('#brief','<div class="briefHead"><small>'+esc(b.routeTitle||d.place)+'</small><span>Day '+(i+1)+' of '+days.length+'</span></div><h3>'+when(i)+'</h3>'+(b.notice&&b.updated?'<p class="notice">'+esc(b.notice)+'</p>':'')+
- (i===0&&trip.meeting?fields([['Meeting point',b.meeting||trip.meeting]]):'')+dailySchedule(b)+fields([['Meeting point',i===0&&trip.meeting?'':b.meeting||(b.timeline?.length?'':pending)],...departureFields(b),['Key activities',b.highlights],['Meals',mealLabel(d.meals)],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
+ (i===0&&trip.meeting?fields([['Meeting point',b.meeting||trip.meeting]]):'')+dailySchedule(b)+fields([['Meeting point',i===0&&trip.meeting?'':b.meeting||(b.timeline?.length?'':pending)],...departureFields(b),['Transport',i===3?'Van · Bo Kluea and Sapan Village':i===1?'Swe-Trans bus and local train':'Swe-Trans bus'],['Key activities',b.highlights],['Meals',mealLabel(d.meals)],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
  const copy=one('#copyDay')
  copy.onclick=async()=>{
   const url=dayURL(i)
@@ -255,7 +255,7 @@ async function loadVanAllocation(){
   if(location.hash==='#van-allocation')one('#van-allocation').scrollIntoView({block:'start'})
  }catch{
   fallback.hidden=false
-  fallback.textContent='Connect to the internet and reload to see your van and room. You can also contact the tour team below.'
+  fallback.textContent='Connect to the internet and reload to see your room and 17 January van. You can also contact the tour team below.'
  }
 }
 function renderVanAllocation(vans){
@@ -312,7 +312,7 @@ function renderVanAllocation(vans){
    block.open=!!words.length
    groups.append(block)
   })
-  one('#vanResult').textContent=!searching?'Type part of a name or tap a van below.':count?count+(count===1?' traveller found':' travellers found'):'No match. Try a shorter name or check the spelling.'
+  one('#vanResult').textContent=!searching?'Type part of a name or choose a van for 17 January.':count?count+(count===1?' traveller found':' travellers found'):'No match. Try a shorter name or check the spelling.'
  }
  input.oninput=filter
  clear.onclick=()=>{input.value='';filter();input.focus({preventScroll:true})}

@@ -7,7 +7,7 @@ const trip = {
   "timeLabel": "Thailand",
   "hero": "assets/railway.webp",
   "art": "assets/rice-fields.webp",
-  "pdf": "program.pdf?v=aw31",
+  "pdf": "program.pdf?v=aw32",
   "video": "8AjzgrKvDWw",
   "videoIntro": "Ride the train to Lamphun, explore the hills of Sapan and try natural tie-dyeing at On Tai Village. Sing along to our original song, Thank God for Journey Mercies.",
   "slides": [
@@ -118,14 +118,14 @@ const trip = {
       "hours": "16:40 – 20:55"
     }
   ],
-  "transport": "Travel by Swe-Trans coach and take the local train from Chiang Mai to Lamphun on 15 January (09:35–10:01). On 17 January, travel by van to Bo Kluea and Sapan Village.",
+  "transport": "Travel by Swe-Trans bus on 14–16 and 18–21 January. On 15 January, take the train from Chiang Mai to Lamphun (09:35–10:01). Vans are used only on 17 January for the trip from Nan to Bo Kluea and Sapan Village.",
   "arrival": "Chiang Mai International Airport",
   "meeting": "Your guide will be waiting for you in the International Arrival Hall at Chiang Mai International Airport.",
   "hours": "",
   "hotelNote": "Deluxe rooms with breakfast at the hotels listed or equivalent.",
   "included": [
     "Hotel Accommodations with Breakfast as mentioned above or equivalent",
-    "Air-conditioned vehicle with an experienced driver:",
+    "Air-conditioned bus and vans with experienced drivers",
     "Services of a licensed English-speaking tour guide",
     "Bottled drinking water provided during the tour",
     "Meals as mentioned in the program: 8 Lunches + 7 Dinners",
@@ -140,5 +140,5 @@ const trip = {
     "Personal expenses and other items not mentioned"
   ],
   "insurance": "Ask the tour team for your group’s policy details, limits and claim procedure.",
-  "dailyPdf": "daily-briefing.pdf"
+  "dailyPdf": "daily-briefing.pdf?v=aw32"
 };
