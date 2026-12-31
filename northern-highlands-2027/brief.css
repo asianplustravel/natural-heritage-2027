@@ -1,0 +1,80 @@
+.briefHead span{font-weight:650;background:var(--rose);color:white;border-radius:22px;padding:5px 13px;font-size:16px}
+.briefHead small{flex:1 1 220px;line-height:1.5}
+.briefHead span{white-space:nowrap}
+.keyTimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.keyTimes div{display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--rose);border-radius:14px;background:#fffcf6;color:var(--rose);padding:clamp(10px,2vw,20px);line-height:1.25}
+.keyTimes div:last-child{background:var(--rose);color:white}
+.keyTimes strong{font:inherit;font-weight:650;overflow-wrap:anywhere}
+.keyTimes time{font-size:clamp(1.75rem,4vw,2.4rem);font-weight:700;margin-top:6px}
+.briefSchedule{padding:0;margin:0;list-style:none}
+.briefSchedule li{display:grid;grid-template-columns:5.4ch 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #e5cfb6;line-height:1.45}
+.briefSchedule time,.keyTimes time{font-variant-numeric:tabular-nums}
+.briefSchedule time,.briefSchedule .keyTime{font-weight:700;color:var(--rose)}
+.briefSchedule li:last-child{border:0}
+.keyTimes time,.briefSchedule time{white-space:nowrap;flex-shrink:0}
+.keyTimes strong{min-width:0}
+#itinerary .planBar,.planActions,.planLinks,.guideJump,.briefHead,.wordTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#itinerary .planBar,.briefHead{justify-content:space-between}
+.briefTitle p{margin:6px 0 12px}
+.planLinks,.guideJump,.dates{margin:20px 0}
+.dates,.food{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.dates strong{display:block}
+#itinerary button,.planLinks a,.guideJump a,.backBrief,.wordTools button,#clearGuest,.hotels button:not(.photo){border:1px solid var(--pine);color:var(--pine);background:#fffaf3;padding:10px 16px;min-height:48px;border-radius:26px;font:inherit;font-weight:650;text-align:center}
+#itinerary button[aria-pressed=true],#itinerary .planLinks a,.briefHead span,.guideJump a:hover,#itinerary button:hover:not(:disabled){background:var(--pine);color:white}
+#itinerary button:disabled{opacity:.43}
+#brief,.food>div{background:white;border:1px solid #cfdbca;border-radius:18px;padding:clamp(16px,3vw,36px)}
+#brief h3{margin:10px 0}
+#brief summary{cursor:pointer;font-weight:650;color:var(--rose)}
+.briefHead span{border-radius:28px;padding:6px 16px}
+#brief .briefSchedule li{grid-template-columns:5.9ch 1fr;gap:12px;border-color:#d7dece}
+#brief .keyTimes div:last-child{background:var(--pine);border-color:var(--pine)}
+#brief .keyTimes div:first-child{background:#fbe5e7}
+#period,#planMessage,.food b{font-weight:650;color:var(--rose)}
+.food{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.food p{margin:.45em 0}
+#lookup input{width:min(100%,340px);padding:10px;min-height:48px;font:inherit;border:1px solid var(--pine);border-radius:12px;margin:8px 6px 8px 0}
+#lookup label,#searchStatus{display:block}
+#tourLyrics .songWords p{font-size:var(--words,100%)}
+.wordTools{position:sticky;top:0;justify-content:flex-end}
+.mobileDays{display:none}
+.hotelSet{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.hotelSet button{padding:0;min-width:0}
+.hotelSet img.hotelImage{width:100%;height:auto;aspect-ratio:1.2;object-fit:cover}
+.planDay[hidden],#details article[hidden]{display:none!important}
+#details .backBrief{display:inline-block}
+@media(max-width:720px){
+#tripShortcuts,#menuPanel .actions,.dates,#presentation.firstPage #inlineFirst,#deck.firstPage #deckFirst{display:none!important}
+#menuPanel:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(92vw,430px);padding:10px}
+#menuPanel>a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-height:72px;padding:8px 4px;font-size:16px;line-height:1.25;background:#f9e6e6;color:var(--pine);border-radius:12px}
+.mobileDays{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;margin:16px 0}
+#itinerary .mobileDays button,.mobileDays select{min-width:0;padding:4px;border-radius:12px;font:inherit;font-weight:650;background:white;color:var(--pine);border:1px solid var(--pine)}
+.planActions,.planLinks,.guideJump{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.planLinks{grid-template-columns:1fr}
+#itinerary .planActions button,.guideJump a{padding:9px 5px;line-height:1.3;border-radius:14px}
+.longPlan{display:none}
+#brief .briefHead small{font-size:14px}
+#brief .keyTimes div{padding:10px;min-width:0}
+#brief .keyTimes time{font-size:1.75rem}
+#brief .briefSchedule li{gap:8px;overflow-wrap:anywhere}
+#brief .briefSchedule time{font-size:.95em}
+#brief .keyTimes{grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr))}
+#itinerary .briefTitle h2{font-size:clamp(24px,7vw,34px)}
+}
+#itinerary .keyTimes strong,.dates button strong{color:inherit}
+@media(max-width:720px){
+ header>.actions{display:none!important}
+ header .brand{width:136px;height:auto}
+ #tripMenu{margin-left:auto}
+ #menuPanel{max-height:calc(100dvh - 100px)}
+ #brief h3{font-size:1.18em}
+ #itinerary .planActions .pill[aria-pressed=true]{color:white}
+}
+
+#offlineSheet{max-height:85dvh;overflow:auto}
+#offlineSheet #saveTrip{padding:12px;background:var(--pine);color:white;border-radius:15px;font-weight:bold}
+#offlineSheet details{margin:12px 0}
+#offlineSheet summary{cursor:pointer;font-weight:650}
+#menuPanel a:last-child:nth-child(odd){grid-column:1/-1}
+html[data-saved-copy] #tourPoster{display:none}
+html[data-saved-copy] #video{display:block}
+html[data-saved-copy] #video:before{content:'Saved guide · Connect to the internet to watch the video.'}
