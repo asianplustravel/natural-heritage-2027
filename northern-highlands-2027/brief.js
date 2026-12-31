@@ -71,11 +71,6 @@
    sel.dispatchEvent(new Event('change'))
    $('searchStatus').textContent=q?(hits.length?hits.length+' found':'No matches. Try a name or number.'):''
  }
- function greet(){
-   $('greeting').hidden=!sel.value
-   $('greeting').textContent=sel.value?'Welcome, '+sel.selectedOptions[0].text.split(' · ').pop()+'!':''
- }
- sel.addEventListener('change',greet);greet()
  input.oninput=filter
  $('clearGuest').onclick=()=>{input.value='';filter();input.focus()}
  let font=100
@@ -93,7 +88,7 @@
  const save=document.getElementById('saveTrip'),info=document.getElementById('saveInfo')
  const name='apt-highlands-2027-guide-1'
  const abs=path=>new URL(path,new URL('./',location.href)).href
- const urls=new Set(['./','index.html','daily-briefing.pdf','program.pdf','Northern-Highlands-2027-Slides.pdf?v=brief5','offline.html?v=brief5','../apt-icons.woff','s1.webp','s2.webp','stays.svg?v=jan14','tour-2-960.webp','tour-2-1440.webp'].map(abs))
+ const urls=new Set(['./','index.html','daily-briefing.pdf','program.pdf','Northern-Highlands-2027-Slides.pdf?v=brief5','offline.html?v=trim1','../apt-icons.woff','s1.webp','s2.webp','stays.svg?v=jan14','tour-2-960.webp','tour-2-1440.webp'].map(abs))
  for(let i=3;i<=10;i++)for(const w of [960,1440,1920])urls.add(abs('daily-'+i+'-'+w+'.webp'))
  for(const el of document.querySelectorAll('link[href],script[src],img[src]')){
    const u=new URL(el.src||el.href,location.href)

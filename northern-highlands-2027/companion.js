@@ -36,30 +36,4 @@
   by('checks').onchange=packed
   by('clearPack').onclick=()=>{boxes.forEach(c=>c.checked=false);packed()}
   packed()
-  const days=['Chiang Mai & Chamcha Market','Doi Inthanon & Wachirathan','Doi Angkhang to Doi Tung','Doi Tung & Mae Sai','White Temple & Singha Park']
-  const events=[
-    [10,'11:05','Scoot TR696 · Chiang Mai Airport. Meet the team after customs.'],
-    [11,'08:00','Meet in the lobby at Dusit Princess Chiang Mai.'],
-    [12,'07:00','Check out of Dusit Princess Chiang Mai before departure. Bring your luggage.'],
-    [13,'08:45','Doi Tung Lodge after breakfast. Confirm the meeting spot with your guide.'],
-    [14,'08:45','Check out of Doi Tung Lodge before departure. Bring your luggage.']
-  ]
-  function refresh(){
-    const stamp=new Date(Date.now()+7*3600000).toISOString()
-    const day=Number(stamp.slice(0,10).replaceAll('-',''))-20270100
-    const i=Math.max(0,Math.min(day-10,4))
-    const after=day>14
-    by('when').textContent=day<10?'Coming up · 10 January':after?'Northern Highlands · 10–14 January':'Today’s Journey · '+day+' January'
-    by('journey').textContent=after?'Northern Highlands Discovery':days[i]
-    by('where').textContent=after?'Thank you for travelling with us.':'Day '+(i+1)+' of 5 · '+['Arrive in Chiang Mai','Day trip from Chiang Mai','Overnight at Doi Tung Lodge','Overnight at Doi Tung Lodge','Overnight at Dusit Princess Chiang Mai'][i]
-    by('dayLink').href='?day='+(i+1)+'#itinerary'
-    const event=events.find(([d,time])=>Date.now()<Date.parse('2027-01-'+d+'T'+time+':00'+'+07:00'))
-    const heading=by('departureTime').previousElementSibling
-    heading.textContent=event===events[0]?'Arrival · Chiang Mai time':'Next Departure · Thailand time'
-    by('departureTime').textContent=event?event[0]+' Jan · '+event[1]:'Chiang Mai'
-    by('meet').textContent=event?event[2]:'14 January · Dusit Princess Chiang Mai. Evening at Khum Khantoke with Amazing Wonders.'
-  }
-  refresh()
-  setInterval(refresh,30000)
-  document.addEventListener('visibilitychange',refresh)
 })()

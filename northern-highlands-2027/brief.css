@@ -78,3 +78,9 @@
 html[data-saved-copy] #tourPoster{display:none}
 html[data-saved-copy] #video{display:block}
 html[data-saved-copy] #video:before{content:'Saved guide · Connect to the internet to watch the video.'}
+
+@media(min-width:851px){#trip-info .hotels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#van-allocation{margin:1.25rem 0;padding:1em;border:1px solid #cad9c3;border-radius:16px}
+#van-allocation summary{cursor:pointer;font-weight:650;color:var(--pine)}
+#van-allocation summary svg{vertical-align:middle;margin-right:8px}
+#van-allocation[open] summary{margin-bottom:16px}
