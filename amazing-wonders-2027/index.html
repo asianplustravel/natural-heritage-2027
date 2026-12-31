@@ -56,7 +56,29 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 #tourPoster:hover rect,#tourPoster:focus-visible rect{fill:#e30012}
 #tourPoster:focus-visible{outline:3px solid #983745;outline-offset:4px}
 @media(max-width:850px){#tourPoster{border-radius:12px}}
-</style><link rel="stylesheet" href="cover.css?v=32"><meta name="robots" content="noindex,nofollow"></head><body><div id="guideViewport">
+</style><link rel="stylesheet" href="cover.css?v=32"><meta name="robots" content="noindex,nofollow"><style>
+#trip-guidelines .awTips{counter-reset:topic;overflow-wrap:anywhere}
+.awTips h4{font: bold calc(21px * var(--reading,1))/1.3 Georgia,serif;color:var(--pine);margin:1.25em 0 .45em}
+.awTips details{border:0;border-bottom:1px solid #d8bf97;padding:0;background:transparent}
+.awTips summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;min-height:58px;padding:13px 2px;font-size:calc(19px * var(--reading,1));font-weight:600;color:#513328}
+.awTips summary::-webkit-details-marker{display:none}
+.awTips summary:before{counter-increment:topic;content:counter(topic,decimal-leading-zero);font:600 16px/32px system-ui;color:#832730;text-align:center;flex:0 0 34px;border-radius:10px;background:#f3dfb9}
+.awTips summary:after{content:'+';font:normal 26px/1 Georgia;color:#81262a;margin-left:auto}
+.awTips details[open] summary:after{content:'−'}
+.awTips details[open]{padding-bottom:18px}
+.awTips details[open] summary{color:#832730}
+.awTips p,.awTips ul{margin:.5em 0 .85em;max-width:72ch}
+.awTips ul{padding-left:1.35em}
+.awTips li{margin-bottom:.35em}
+.awTips .pill{white-space:normal;max-width:100%;text-align:center}
+.awEmergency{padding:16px clamp(12px,3vw,26px);background:#fff9ec;border:1px solid #cfad79;border-radius:16px;margin-bottom:12px}
+.awEmergency h4{margin:0 0 12px}
+.awEmergency dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin:0 0 14px}
+.awEmergency dl div{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #ddc7a2;min-height:48px}
+.awEmergency dd{margin:0;font:bold calc(26px * var(--reading,1))/1.3 system-ui;color:#84252a}
+.awEmergency a,.awTips p a{color:#792529;text-decoration:underline}
+@media(max-width:760px){.awEmergency dl{grid-template-columns:1fr}.awTips summary{gap:8px}.awTips .tools{flex-wrap:wrap}}
+</style></head><body><div id="guideViewport">
 <header>
 <a href="#home" aria-label="Asian Plus Travel home"><img class="brand" src="apt-logo-offwhite.svg" width="165" height="55" alt="Asian Plus Travel Thailand"></a>
 <nav id="tripMenu" aria-label="Trip navigation">
@@ -147,19 +169,87 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <h2 id="guidelines-title">Trip Guidelines</h2>
 <nav aria-label="Trip guidelines topics" class="guidelineLinks">
 <a class="pill" href="#essentials">Travel Essentials</a>
-<a class="pill" href="#safety">Safety &amp; Assistance</a>
+<a class="pill" href="#safety">Safety &amp; Contacts</a>
 <a class="pill" href="#care">Comfort &amp; Care</a><a class="pill" href="#faq">Travel FAQ</a>
 </nav>
-<div id="essentials"><h3>Travel Essentials</h3>
-<details><summary>Documents</summary><p>Keep your passport, e-ticket, travel insurance details and hotel address handy. Save a copy of your itinerary before you leave.</p><a href="#pdf" class="pill" target="_blank" rel="noopener">Full program (PDF)</a></details>
-<details><summary>Packing</summary><p>Pack a warm layer for cool mornings, walking shoes with good grip, sun protection and rainwear. Keep your regular medication in your hand luggage.</p></details>
-<details><summary>Money / SIM</summary><p>Carry some Thai baht for small purchases. Check card fees, roaming or local SIM options, and pack your phone charger and a suitable plug adapter.</p></details>
-<details><summary>Travel Tips</summary><p>Check the weather before mountain visits. Review the walking notes for each day and let your guide know privately if you need assistance. Check the meeting time and place before leaving the group.</p><div class="tools"><a href="#itinerary" class="pill">View daily briefing</a><a class="pill" href="#care">Comfort &amp; Care</a></div></details>
+<div id="essentials" class="awTips">
+<h3>Travel Essentials</h3>
+<p>Welcome to Northern Thailand! Travel at your own pace and ask us for help whenever you need it. Tap a topic to open or close it.</p>
+<h4>Before you leave</h4>
+<details><summary>Travel Documents</summary>
+<p>Keep your valid passport, flight tickets, booking confirmations and travel insurance documents handy. Save your hotel addresses and emergency contacts. Keep a separate copy of important documents.</p>
+<a href="#pdf" class="pill" target="_blank" rel="noopener">Full program (PDF)</a></details>
+<details><summary>Weather &amp; Clothing</summary>
+<p>Mornings and evenings can feel chilly, especially in the mountains around Bo Kluea and Sapan. Pack a warm jacket or fleece, layers, long trousers and walking shoes with good grip.</p>
+<p>Bring a hat, sunglasses, sunscreen and a small umbrella or raincoat. Check the daily briefing for clothing advice.</p><a class="pill" href="#itinerary">Daily briefing</a></details>
+<details><summary>Packing Checklist</summary>
+<p><strong>Essentials</strong></p><ul><li>Passport, travel documents and Thai baht</li><li>Personal medication and toiletries</li><li>Phone, charger, power bank and universal adapter</li><li>Comfortable walking shoes</li></ul>
+<p><strong>In your day bag</strong></p><ul><li>Warm layer, tissues, wet wipes and hand sanitiser</li><li>Water, sunscreen and insect repellent</li><li>Walking stick and your usual motion sickness medication, if needed</li></ul></details>
+<details><summary>Health &amp; Medication</summary>
+<p>Bring enough medication for the trip. Carry essential medicines in your hand luggage in their original labelled containers, with your prescription. Keep a list of your medicines and allergies.</p>
+<p>Before travelling, check the <a href="https://en.fda.moph.go.th/our-services-new/our-services-frequently-asked-questions" target="_blank" rel="noopener">Thai FDA guidance</a> on medicines that may require advance permission.</p>
+<p>Drink water regularly, rest when needed and tell your guide privately about any health concerns or assistance you may need.</p></details>
+<h4>Money, phones &amp; charging</h4>
+<details><summary>Money &amp; Currency</summary>
+<p>Bring Thai baht (THB) in small notes for markets and village shops. Some accept cash only. Larger restaurants, hotels and shopping centres often accept cards.</p>
+<p>ATMs and currency exchange counters are available in major towns. Avoid carrying large amounts of cash.</p></details>
+<details><summary>Internet &amp; Communication</summary>
+<p>Arrange roaming, a local SIM or an eSIM. Ask your hotel about Wi-Fi. Save your guide’s number, keep your phone charged and check WhatsApp for updates.</p>
+<p>Reception can be patchy in the mountains. Save the briefing before leaving Nan, stay near your group and agree on a meeting point.</p>
+<a class="pill" href="daily-briefing.pdf?v=aw34" download>Save daily briefing (PDF)</a></details>
+<details><summary>Electricity &amp; Charging</summary>
+<p>Thailand uses 220 V, 50 Hz power. Bring a universal adapter for Singapore three-pin plugs, a phone charger, cables and a power bank. Check the voltage label on your devices.</p>
+<p>Check every socket for chargers before you leave your room.</p></details>
+<h4>During the journey</h4>
+<details><summary>Hotel Information</summary>
+<p><strong>On arrival</strong> — Check your room number, breakfast arrangements, Wi-Fi, hotel facilities and nearest emergency exit. Ask for luggage assistance or a room near a lift or on the ground floor, subject to availability.</p>
+<p><strong>Before check-out</strong> — Check the safe, wardrobe, bathroom and sockets. Pack your passport, medicines and chargers. Check your bags, return the room key and go to the meeting point.</p>
+<a class="pill" href="#hotels">View your hotels</a></details>
+<details><summary>Food &amp; Drinking Water</summary>
+<p>Choose bottled water with an intact seal and drink regularly. Tell your guide about allergies or dietary needs in advance and check ingredients before eating.</p>
+<p>Ask for milder dishes or help at the buffet. Special meals depend on availability.</p></details>
+<details><summary>Transportation &amp; Luggage</summary>
+<p>Be at the meeting point <strong>5 minutes before departure</strong>. Tag your main luggage. Keep valuables and medication in your day bag.</p>
+<p>Travel by Swe-Trans bus on 15–16 and 18–21 January. Your tour guide will show you to your seat. On 15 January, take the Chiang Mai–Lamphun train from 09:35 to 10:01.</p>
+<p><strong>17 January only</strong> — Check your van for Bo Kluea and Sapan Village before leaving Nan.</p>
+<p>Before getting off, check your belongings and confirm where and when to meet again. Longer drives include restroom and refreshment stops. Ask your guide if you need another break.</p>
+<div class="tools"><a class="pill" href="#transport">Transport details</a><a class="pill" href="#van-allocation">Find your van &amp; room</a></div></details>
+<details><summary>Local Customs &amp; Etiquette</summary>
+<p>Cover shoulders and knees at temples, remove shoes where required and speak quietly in places of worship. Respect village customs, ask before photographing people and follow local photography rules.</p></details>
+<details><summary>Comfort &amp; Care</summary>
+<p>Walk at your own pace. Ask for help on steps or uneven paths, or for a shorter route where available. You can sit out an activity. Agree on a comfortable waiting place and a time to meet your guide.</p>
+<a class="pill" href="#care">Walking and rest stops</a></details>
 </div>
-<div id="safety"><h3>Safety &amp; Assistance</h3>
-<details><summary>Personal care &amp; medical assistance</summary><p>Keep your regular medication and emergency contact details with you. Tell your guide privately about any mobility needs, allergies or concerns that may affect the day’s activities.</p><p>If you need help at a clinic or hospital, ask the team for help with transport or communication. Let them know whom you would like contacted.</p><p>Keep your personal travel insurance details and your insurer’s assistance number handy. Ask your insurer which expenses are covered.</p></details><details><summary>If you feel unwell or get separated</summary><p>For a medical emergency, call 1669 immediately, then alert the tour team. If you feel unwell, stop in a safe place and tell your guide.</p><p>If separated, stay somewhere safe and easy to identify. Message the team using the WhatsApp link at the bottom of this page and share a nearby landmark or your location privately.</p></details>
-<details><summary>Lost belongings</summary><p>Tell your guide where you last saw the item. Ask for help contacting the venue or Tourist Police. If you lose your passport, contact your embassy.</p></details>
-<details><summary>Insurance &amp; assistance</summary><p id="insurance"></p><p>Keep your receipts and relevant documents. Discuss health, mobility or accessibility requests privately with the team.</p></details></div>
+<div id="safety" class="awTips">
+<h3>Safety &amp; Contacts</h3>
+<div class="awEmergency"><h4>Emergency Contacts</h4>
+<dl><div><dt>Medical emergency</dt><dd>1669</dd></div><div><dt>Police</dt><dd>191</dd></div><div><dt>Tourist Police</dt><dd>1155</dd></div><div><dt>Fire</dt><dd>199</dd></div></dl>
+<p>Dial the number on your phone in Thailand. Give your location and explain what happened. Then alert your guide.</p>
+<a href="https://www.thailand.go.th/issue-focus-detail/003_003" target="_blank" rel="noopener">Thailand’s emergency directory</a></div>
+<details><summary>Medical Assistance</summary>
+<p><strong>For a medical emergency, call 1669 immediately.</strong> Give your location, follow the emergency team’s instructions and alert your guide or tour manager.</p>
+<p>Tell your guide as soon as you feel unwell, dizzy, unusually tired or nauseous. We can help find a clinic or hospital, arrange transport, communicate with medical staff and contact your family, travel companion or insurer.</p></details>
+<details><summary>Vehicle Safety</summary>
+<p>Stay seated with your seat belt fastened. Avoid distracting the driver. Wait for a complete stop before standing up. Use the handrails or ask for help getting on and off. Check for traffic before crossing the road.</p></details>
+<details><summary>Mountain Travel</summary>
+<p>For the winding roads to Bo Kluea and Sapan on 17 January, tell your guide before leaving if you get motion sickness. Keep water and your usual medication within reach.</p>
+<p>Stay seated and buckled in. Use the planned breaks and ask early if you need another stop. Road conditions, weather and traffic may change travel times.</p></details>
+<details><summary>Walking &amp; Outdoor Safety</summary>
+<p>Wear shoes with good grip, use handrails and stay on marked paths. Take extra care on steps, slopes, uneven ground and wet surfaces near waterfalls. Stop somewhere safe before taking photos. Ask for help or a rest whenever needed.</p></details>
+<details><summary>Personal Belongings</summary>
+<p>Keep your passport, wallet and phone secure. Close your bag in crowds, use the hotel safe when appropriate and keep copies of travel documents separately. Check your seat before leaving.</p>
+<p><strong>Lost something?</strong> Tell your guide where you last saw it. We can help contact the venue or local authorities. If you lose your passport, contact your embassy.</p></details>
+<details><summary>If You Get Separated</summary>
+<p>Stay in a safe, recognisable place. Contact your guide or use WhatsApp at the bottom of this page. Share your location or a photo of a nearby landmark privately. Wait for instructions instead of walking further to find the group.</p>
+<p><strong>No signal?</strong> Stay at the agreed meeting point if safe. Ask nearby uniformed staff, hotel reception or an information desk to help contact your guide. Show them your tour contact details.</p></details>
+<details><summary>Travel Insurance</summary>
+<p>Before leaving, check your personal policy for illness, injury, medical evacuation, delays, cancellations and lost luggage. Review limits and exclusions and save your insurer’s assistance number.</p>
+<p>If you need treatment, contact your insurer promptly. Keep medical reports, receipts and claim documents. Our team can help with hospital arrangements and communication.</p>
+<p>Tour accident cover depends on the policy and may exclude illness or pre-existing conditions. <span id="insurance"></span></p></details>
+<details><summary>Contact Asian Plus Travel</summary>
+<p>For travel assistance, special requests or questions, speak to your guide or message Asian Plus Travel &amp; Service Co., Ltd.</p><p>contact@asianplustravel.com</p>
+<a href="#contact" class="pill">Go to WhatsApp in the footer</a></details>
+</div>
 </section>
 <div id="care" class="block">
 <h2>Comfort &amp; Care</h2>
