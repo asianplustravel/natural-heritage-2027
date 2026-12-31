@@ -224,3 +224,41 @@
  #itinerary .planActions .pill{display:block;min-height:50px;overflow-wrap:normal;white-space:nowrap}
  #itinerary.returnToday .planActions{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(148px * var(--reading,1))),1fr))}
 }
+
+/* Natural Heritage travel guide */
+#trip-guidelines .guideGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+#trip-guidelines .guideGroup h4,#trip-guidelines .guideNumbers h4{font:700 21px/1.3 system-ui;color:var(--wine);margin:12px 0}
+#trip-guidelines .guideTopic{border:1px solid #dfcdb7;border-radius:14px;background:#fffdf9;margin:0 0 10px;padding:0;scroll-margin-top:var(--top-gap,88px)}
+#trip-guidelines .guideTopic summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:14px 12px;min-height:64px;font:650 18px/1.4 system-ui;color:var(--wine);cursor:pointer;list-style:none;overflow-wrap:anywhere}
+.guideTopic summary::-webkit-details-marker{display:none}
+#trip-guidelines .guideTopic summary::after{content:'+';font:500 24px/1 system-ui}
+#trip-guidelines .guideTopic[open] summary::after{content:'−'}
+#trip-guidelines .guideTopic[open] summary{background:#faeedf;border-radius:14px 14px 0 0}
+.guideBody{padding:0 16px 15px;line-height:1.55;overflow-wrap:anywhere}
+.guideBody h5{font:700 1.05em/1.4 system-ui;margin:16px 0 6px;color:var(--wine)}
+.guideBody ul{padding-left:1.2em;margin:14px 0}
+.guideBody li{margin:7px 0;list-style:disc}
+.guideBody .pill{width:100%;margin-top:10px;text-align:center}
+.guideBody .closeGuide{background:var(--wine);color:white}
+.guideStaff>div{display:grid;gap:4px;border-bottom:1px solid #e6d6c6;padding:15px 0}
+.guideStaff b,.guideStaff strong{color:var(--wine)}
+.guideNumbers{border-radius:16px;background:#f7ead9;padding:16px 22px;margin:12px 0 18px}
+#trip-guidelines .guideNumbers h4{margin:0 0 10px}
+#trip-guidelines .guideNumbers dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+#trip-guidelines .guideNumbers dl div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;border:0}
+#trip-guidelines .guideNumbers dd{font:700 1.55em/1.25 Georgia;color:var(--wine);margin:0}
+#trip-guidelines #faq{margin-top:22px}
+@media(max-width:1000px){
+ #trip-guidelines .guideGroups{grid-template-columns:1fr;gap:5px}
+ #trip-guidelines .guidelineLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #trip-guidelines .guidelineLinks a{padding:9px 5px;line-height:1.3}
+}
+@media(max-width:720px){
+ #trip-guidelines .guideNumbers dl{grid-template-columns:1fr;gap:0}
+ #trip-guidelines .guideNumbers dl div{flex-direction:row;justify-content:space-between;gap:8px;border-top:1px solid #dfcdb7}
+ #trip-guidelines .guideNumbers{padding:16px}
+}
+@media(max-width:370px){#trip-guidelines .guidelineLinks{grid-template-columns:1fr}}
+html[data-reading] #trip-guidelines :is(.guideGroups,.guidelineLinks){grid-template-columns:1fr}
+html[data-reading] #trip-guidelines .guideTopic summary{grid-template-columns:1fr auto}
+html[data-reading] .guideTopic summary span[aria-hidden]{display:none}

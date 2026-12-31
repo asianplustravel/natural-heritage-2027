@@ -93,3 +93,16 @@ document.querySelectorAll('.copyStay').forEach(button=>{
     }
   }
 })
+
+document.querySelectorAll('.guideTopic').forEach(topic=>{
+ const summary=topic.querySelector('summary')
+ topic.querySelector('.closeGuide').onclick=()=>{
+  topic.open=false
+  summary.focus({preventScroll:true})
+  topic.scrollIntoView({block:'start'})
+ }
+ topic.addEventListener('toggle',()=>{
+  if(topic.open && topic.getBoundingClientRect().top < bar.getBoundingClientRect().bottom)
+   topic.scrollIntoView({block:'start'})
+ })
+})
