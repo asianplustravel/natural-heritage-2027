@@ -140,5 +140,5 @@ const trip = {
     "Personal expenses and other items not mentioned"
   ],
   "insurance": "Ask the tour team for your group’s policy details, limits and claim procedure.",
-  "dailyPdf": "daily-briefing.pdf?v=aw33"
+  "dailyPdf": "daily-briefing.pdf?v=aw34"
 };
