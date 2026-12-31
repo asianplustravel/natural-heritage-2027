@@ -123,3 +123,56 @@ dialog#tourLyrics{margin:auto;width:min(94vw,620px);max-height:90dvh;padding:14p
  #transport nav a,#about nav a{width:100%}
 }
 @media(max-width:370px){.flightTimes tbody tr{grid-template-columns:1fr}}
+
+/* Northern Highlands travel guide */
+#trip-guidelines :is(#essentials,#safety,#faq){margin-top:2em}
+#trip-guidelines #care{margin:0}
+#trip-guidelines>p,#emergency p{max-width:76ch}
+.topicGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px}
+.topicGroup{border:1px solid #ccd9c5;background:#fffcf6;border-radius:18px;overflow:hidden}
+.topicGroup h4,#emergency h4{font-size:1.06em;line-height:1.35;padding:17px;margin:0;background:#e2ebda;color:var(--pine)}
+#safety .topicGroup h4{background:#f8dfe4;color:var(--rose)}
+.topicGroup .guideTopic{border-top:1px solid #dce3d6}
+.guideTopic summary{display:grid;grid-template-columns:1.35em 1fr 1em;align-items:center;gap:10px;padding:17px 14px;color:var(--pine);list-style:none;line-height:1.4;min-height:68px}
+.guideTopic summary::-webkit-details-marker{display:none}
+.guideTopic summary svg{width:1.28em;height:1.28em;fill:none;stroke:var(--rose);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.guideTopic summary:after{content:'+';font-size:1.3em;color:var(--rose);text-align:center}
+.guideTopic[open] summary:after{content:'−'}
+.guideTopic summary:hover,.guideTopic[open] summary{background:#f5f6ed;color:var(--rose)}
+.guideTopic summary:focus-visible{outline:3px solid var(--rose);outline-offset:-4px}
+.topicBody{padding:16px 18px 20px;line-height:1.58}
+.topicBody p{margin:0 0 .9em}
+.topicBody a{color:var(--rose);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.topicBody .guideJump{display:grid;grid-template-columns:1fr;gap:8px}
+.topicBody .guideJump a{text-decoration:none;color:var(--pine)}
+.topicBody .guideJump a:hover{color:white}
+.topicBody .land{margin-top:14px;width:100%;border-radius:12px}
+.foldTopic,#packing #clearPack{display:block;padding:9px 17px;margin-top:16px;min-height:46px;background:var(--pine);color:white;font-weight:600;border-radius:24px}
+#packing #clearPack{background:var(--rose)}
+#packing #count{margin-top:14px;font-weight:650}
+#emergency{border:1px solid #e4c4ca;background:#fffcf6;border-radius:18px;margin-bottom:20px;overflow:hidden}
+#emergency h4{background:var(--pine);color:#fffaf3;text-align:center}
+#emergency dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px}
+#emergency dl div{background:#f9e3e6;color:#71203f;border-radius:13px;padding:14px;text-align:center}
+#emergency dt{font-weight:650;line-height:1.35}
+#emergency dd{font-size:1.75em;font-weight:750;line-height:1.3;margin:4px 0 0}
+#emergency p{margin:16px auto;padding:0 18px}
+.contactNumber{font-variant-numeric:tabular-nums;color:var(--rose);font-weight:650}
+@media(max-width:980px){
+ .topicGrid{grid-template-columns:1fr;gap:16px}
+ .guideTopic summary{min-height:58px;padding:14px}
+ .topicBody .land{max-width:420px}
+}
+@media(max-width:720px){
+ #emergency dl{grid-template-columns:1fr;margin:10px;gap:8px}
+ #emergency dl div{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 12px}
+ #emergency dd{font-size:1.38em;flex-shrink:0;margin:0}
+ #emergency p{padding:0 12px}
+ .topicBody{padding:14px}
+}
+
+@media(max-width:720px){
+ #trip-guidelines>.guideJump{align-items:stretch}
+ #trip-guidelines>.guideJump a{display:flex;align-items:center;justify-content:center}
+ #trip-guidelines>.guideJump a:last-child{grid-column:1/-1}
+}
