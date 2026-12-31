@@ -134,6 +134,7 @@ function choosePlan(mode,index,now=todayIndex()){
  const desired=mode==='today'?now:mode==='tomorrow'?now+1:index
  selectedDay=clampDay(desired)
  show(selectedDay)
+ one('#itinerary').classList.toggle('returnToday',now>=0&&now<days.length&&selectedDay!==now)
  briefDate.value=String(selectedDay)
  one('#earlierDay').disabled=selectedDay===0
  one('#laterDay').disabled=selectedDay===days.length-1
@@ -169,6 +170,7 @@ function linkedDay(){
 function openPlan(mode,index){
  choosePlan(mode,index)
  const url=dayURL(selectedDay)
+ if(mode==='today'&&matchMedia('(max-width:720px)').matches)url.searchParams.delete('day')
  if(location.href!==url.href)history.pushState(null,'',url)
  one('#itinerary').scrollIntoView({block:'start'})
 }

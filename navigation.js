@@ -1,4 +1,5 @@
 const menuSymbols={
+ 'program-files':'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6',
  home:'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10',
  itinerary:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 7h2m4 0h2m-8 4h2',
  'trip-info':'M9 7V4h6v3M3 7h18v13H3zM7 7v13M17 7v13',
@@ -24,6 +25,8 @@ const compact=matchMedia('(max-width: 1199px)')
 function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
 const mobileLinks={home:'Home',itinerary:'Daily Briefing','van-allocation':'Van & Room List','trip-info':'Trip Info','trip-guidelines':'Trip Guidelines',gallery:'Gallery'}
 const mobileMore={presentation:'Tour Slides',video:'Tour Video',included:'What’s Included','program-files':'Program PDFs'}
+const phoneMenu=matchMedia('(max-width:720px)')
+phoneMenu.addEventListener('change',layout)
 function layout(){
  setOpen(false)
  toggle.querySelector('span').textContent=compact.matches?'Menu':'More'
@@ -31,7 +34,9 @@ function layout(){
  write('#primaryLinks',compact.matches?'':links(primaryLinks))
  panel.innerHTML=(compact.matches?links(primaryLinks)+'<small>More</small>':'')+links(moreLinks)+`<a href="../">All trips</a>`
  if(compact.matches){
-  panel.innerHTML=links(mobileLinks)+'<small>More</small>'+links(mobileMore)
+  panel.innerHTML=phoneMenu.matches
+   ?links({home:'Home',itinerary:'Daily Briefing','van-allocation':'Van & Room List','program-files':'Program PDFs','trip-info':'Trip Info','trip-guidelines':'Trip Guidelines',presentation:'Tour Slides',gallery:'Gallery',video:'Tour Video',included:'What’s Included'})
+   :links(mobileLinks)+'<small>More</small>'+links(mobileMore)
   for(const link of panel.querySelectorAll('a')){
    const id=link.hash.slice(1)||'directory'
    if(menuSymbols[id])link.insertAdjacentHTML('afterbegin',menuIcon(id))

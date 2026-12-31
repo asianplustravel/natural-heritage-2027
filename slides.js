@@ -45,6 +45,7 @@ window.addEventListener('resize',()=>{
 })
 function display(n){
   page=(n-1+trip.slides.length)%trip.slides.length+1
+  for(const area of [presentation,deck])area.classList.toggle('firstPage',page===1)
   showImage(deck.open?slide:preview)
   for(const area of [presentation,deck])area.querySelector('output').textContent=page+' / '+trip.slides.length
 }

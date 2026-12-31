@@ -74,7 +74,7 @@ async function saveOffline(){
  saving=true
  offlineUI()
  try{
-  const registration=await navigator.serviceWorker.register(asset('trip-worker.js'),{scope:asset('./')})
+  const registration=await navigator.serviceWorker.register(asset('trip-worker.js'),{scope:asset('./'),updateViaCache:'none'})
   let timer
   try{
    await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{
@@ -102,3 +102,5 @@ readSnapshot().catch(()=>{offlineNote.textContent='Storage is unavailable. Downl
 window.addEventListener('online',offlineUI)
 window.addEventListener('offline',offlineUI)
 compact.addEventListener('change',offlineUI)
+
+phoneMenu.addEventListener('change',offlineUI)

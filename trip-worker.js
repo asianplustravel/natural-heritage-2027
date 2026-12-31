@@ -6,11 +6,12 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||url.origin!==location.origin||!url.href.startsWith(self.registration.scope))return
  event.respondWith((async()=>{
   const cached=await caches.match(req,{cacheName:guideCache,ignoreSearch:req.mode==='navigate'})
-  if(!cached)return fetch(req)
+  const options=req.mode==='navigate'&&url.pathname.includes('/natural-heritage-2027/')?{cache:'no-cache'}:{}
+  if(!cached)return fetch(req,options)
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),5000)
   try{
-   const result=await fetch(req,{signal:controller.signal})
+   const result=await fetch(req,{...options,signal:controller.signal})
    if(result.status<500)return result
   }catch{}finally{clearTimeout(timer)}
   if(req.mode==='navigate'&&cached.headers.get('Content-Type')?.includes('text/html')){
