@@ -58,24 +58,40 @@ write('#stays','<p>'+esc(trip.hotelNote)+'</p><p>Tap a photo to enlarge it. Phot
  return '<div class="stay"><div class="stayBody"><small>'+range(dates[0],dates.at(-1)+1)+' · '+esc(h.location)+'</small><strong>'+esc(h.name)+'</strong><address>'+esc(h.address)+'</address>'+'</div>'+hotelImages(h,id)+'<div class="hotelTools"><a href="'+esc(h.map)+'" target="_blank" rel="noopener">Google Maps</a><button type="button" class="copyStay">Copy address</button><output aria-live="polite"></output></div></div>'
 }).join(''))
 write('#terms',['included','excluded'].map(k=>'<h4>'+k[0].toUpperCase()+k.slice(1)+'</h4><ul>'+trip[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join(''))
-write('#transfer','<h3>'+esc(trip.arrival)+'</h3><p>'+esc(trip.transport)+'</p>'+fields([['Meeting point',trip.meeting||pending],['Luggage allowance',trip.luggage||pending]]))
+write('#transfer','<h3>'+esc(trip.arrival)+'</h3><p>'+esc(trip.transport)+'</p>'+fields([['Meeting point',trip.meeting||pending]]))
 one('#insurance').textContent=trip.insurance
 write('.albums',days.map((d,i)=>d.album?'<a target="_blank" rel="noopener noreferrer" href="'+esc(d.album)+'"><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><small>Day '+(i+1)+' · '+fmt(i)+'</small><strong>'+esc(d.albumTitle)+'</strong></a>':'').join(''))
 const stay=d=>trip.hotels[d.hotel]?.name
 const when=i=>fmt(i,{...full,weekday:'long'})
 write('.dates',days.map((d,i)=>'<button aria-label="'+when(i)+'"><strong>'+fmt(i)+'</strong>'+fmt(i,{weekday:'short'})+'</button>').join(''))
+const briefDate=one('#briefDate')
+days.forEach((_,i)=>briefDate.add(new Option(fmt(i,{weekday:'short',day:'numeric',month:'short',year:'numeric'}),String(i))))
+briefDate.onchange=()=>openPlan('date',Number(briefDate.value))
+one('#earlierDay').onclick=()=>openPlan('date',selectedDay-1)
+one('#laterDay').onclick=()=>openPlan('date',selectedDay+1)
+function dailySchedule(b){
+ if(!b.timeline?.length)return ''
+ const labels={arrival:'Flight arrival',devotion:'Morning devotion',departure:'Departure'}
+ const times=b.timeline.filter(e=>labels[e.kind]).map(e=>
+  '<div><strong>'+labels[e.kind]+'</strong><time>'+esc(e.time)+'</time></div>').join('')
+ const rows=b.timeline.map(e=>'<li'+(labels[e.kind]?' class="keyTime"':'')+'><time>'+esc(e.time)+'</time><span>'+esc(e.text)+'</span></li>').join('')
+ return '<div class="keyTimes">'+times+'</div><ol class="briefSchedule" aria-label="Daily schedule">'+rows+'</ol>'
+}
 function departureFields(b){
+ if(b.timeline?.length)return []
  if(b.departure)return [['Confirmed departure',b.departure]]
  return [['Planned departure',b.scheduled],['Confirmed departure',pending]]
 }
 function mealLabel(meals){return meals.length < 2 ? meals.join('') : meals.slice(0,-1).join(', ') + ' & ' + meals[meals.length-1]}
 function departureNote(b){
+ if(b.timeline?.length)return ''
  if(b.departure)return '<p class="departureNote"><strong>Confirmed departure · '+esc(b.departure)+'</strong></p>'
  if(!b.scheduled)return ''
  return '<p class="departureNote"><strong>Planned departure · '+esc(b.scheduled)+'</strong><br>Check the final time with your guide.</p>'
 }
 write('#details',days.map((d,i)=>{
- return '<article><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><div><b>Day '+(i+1)+' · '+fmt(i)+' · '+esc(d.place)+'</b><h3>'+esc(d.title)+'</h3>'+departureNote(d.briefing)+d.paragraphs.map(line=>'<p>'+line+'</p>').join('')+'<aside>'+(stay(d)?'Overnight at '+esc(stay(d))+'<br>':'')+esc(mealLabel(d.meals))+'</aside></div></article>'
+ const f=trip.flights.filter(f=>f.day===i+1).map(f=>'<div class="flight"><strong>'+esc(f.number)+'</strong> · '+esc(f.route)+' · '+esc(f.hours)+'</div>').join('')
+ return '<article><img loading="lazy" src="'+esc(asset(d.photo))+'" alt=""><div><b>Day '+(i+1)+' · '+fmt(i)+' · '+esc(d.place)+'</b><h3>'+esc(d.title)+'</h3>'+f+departureNote(d.briefing)+d.paragraphs.map(line=>'<p>'+line+'</p>').join('')+'<aside>'+(stay(d)?'Overnight at '+esc(stay(d))+'<br>':'')+esc(mealLabel(d.meals))+'</aside></div></article>'
 }).join(''))
 function dayGuide(d,i){
  if(!d.route?.length)return ''
@@ -89,8 +105,8 @@ function show(i){
  one('#period').textContent=(t<0?'Trip starts on '+fmt(0,full):t>=days.length?'Trip completed · '+range(0,days.length-1):'Today · '+when(t))+' · '+trip.timeLabel+' time'
  all('.dates button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)))
  all('#details article').forEach((a,j)=>a.hidden=j!==i)
- write('#brief','<div class="briefHead"><small>Daily Briefing</small><span>Day '+(i+1)+' of '+days.length+'</span></div><h3>'+when(i)+'</h3>'+(b.notice&&b.updated?'<p class="notice">'+esc(b.notice)+'</p>':'')+
- fields([['Meeting point',b.meeting||(i===0?trip.meeting:'')||pending],...departureFields(b),['Key activities',b.highlights],['Meals',mealLabel(d.meals)],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
+ write('#brief','<div class="briefHead"><small>'+esc(b.routeTitle||d.place)+'</small><span>Day '+(i+1)+' of '+days.length+'</span></div><h3>'+when(i)+'</h3>'+(b.notice&&b.updated?'<p class="notice">'+esc(b.notice)+'</p>':'')+
+ (i===0&&trip.meeting?fields([['Meeting point',b.meeting||trip.meeting]]):'')+dailySchedule(b)+fields([['Meeting point',i===0&&trip.meeting?'':b.meeting||(b.timeline?.length?'':pending)],...departureFields(b),['Key activities',b.highlights],['Meals',mealLabel(d.meals)],['Overnight',stay(d)],['Walking',b.walking],['What to bring',b.bring],['Comfort tip',b.comfort],['Last updated',b.updated]])+dayGuide(d,i)+'<div class="dayActions"><a href="'+esc(dayURL(i,'details').href)+'">Full itinerary for Day '+(i+1)+' ↓</a><button type="button" id="copyDay">Copy Day '+(i+1)+' link</button></div><div id="dayStatus" role="status"></div>')
  const copy=one('#copyDay')
  copy.onclick=async()=>{
   const url=dayURL(i)
@@ -118,7 +134,11 @@ function choosePlan(mode,index,now=todayIndex()){
  const desired=mode==='today'?now:mode==='tomorrow'?now+1:index
  selectedDay=clampDay(desired)
  show(selectedDay)
+ briefDate.value=String(selectedDay)
+ one('#earlierDay').disabled=selectedDay===0
+ one('#laterDay').disabled=selectedDay===days.length-1
  const message=one('#planMessage')
+ message.classList.toggle('outOfRange',mode==='tomorrow'&&(desired<0||desired>=days.length))
  message.replaceChildren()
  if(mode==='tomorrow'){
   if(desired<0)message.textContent='No tour tomorrow. Previewing Day 1, '+when(0)+'.'
@@ -164,7 +184,15 @@ all('[data-plan]').forEach(el=>el.addEventListener('click',event=>{
  openPlan(el.dataset.plan)
 }))
 restorePlan()
-if(!location.hash&&linkedDay()!==null)requestAnimationFrame(()=>one('#itinerary').scrollIntoView({block:'start'}))
+// Only the unanchored trip link follows the local tour calendar.
+function openingSection(dayIndex,explicitDay){
+ return explicitDay!==null||(dayIndex>=0&&dayIndex<days.length)?'#itinerary':'#home'
+}
+if(!location.hash)requestAnimationFrame(()=>{
+ if(location.hash)return
+ const section=openingSection(calendarDay,linkedDay())
+ one(section).scrollIntoView({block:'start',behavior:'instant'})
+})
 window.addEventListener('popstate',()=>{
  const day=linkedDay()
  if(day!==null&&day!==selectedDay)choosePlan('date',day)
@@ -216,7 +244,7 @@ hotelViewer.addEventListener('close',()=>photoTrigger?.focus({preventScroll:true
 async function loadVanAllocation(){
  const fallback=one('#vanFallback')
  try{
-  const response=await fetch(asset('natural-heritage-2027/van-allocation.json?v=20261228'),{cache:'no-store',credentials:'omit'})
+  const response=await fetch(asset('natural-heritage-2027/van-allocation.json?v='+one('#vanDate').dateTime.replaceAll('-','')),{cache:'no-store',credentials:'omit'})
   if(!response.ok)throw Error('Allocation unavailable')
   const vans=await response.json()
   if(!Array.isArray(vans)||!vans.length)throw Error('Empty allocation')
@@ -224,35 +252,47 @@ async function loadVanAllocation(){
   if(location.hash==='#van-allocation')one('#van-allocation').scrollIntoView({block:'start'})
  }catch{
   fallback.hidden=false
-  fallback.textContent='Connect to the internet and reload to see your van and room.'
+  fallback.textContent='Connect to the internet and reload to see your van and room. You can also contact the tour team below.'
  }
 }
 function renderVanAllocation(vans){
  const input=one('#vanSearch'),groups=one('#vanGroups')
- const normalize=value=>value.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+ const roomsAll=vans.flat()
+ one('#vanTotals').textContent=vans.length+' vans · '+roomsAll.flatMap(r=>r.guests).length+' travellers · '+roomsAll.length+' rooms'
+ const clear=one('#clearVan')
+ const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
  function filter(){
   const words=input.value.trim().split(/\s+/).map(normalize).filter(Boolean)
+  clear.hidden=!input.value
+  const searching=!!input.value.trim()
+  groups.classList.toggle('filtered',searching)
   let count=0
   groups.replaceChildren()
   vans.forEach((rooms,k)=>{
-   const matches=name=>words.every(word=>normalize(name).includes(word))
+   const matches=name=>(!searching||words.length>0)&&words.every(word=>normalize(name).includes(word))
    const selected=rooms.filter(room=>room.guests.some(matches))
    if(!selected.length)return
    const total=rooms.flatMap(room=>room.guests).length
    const block=document.createElement('details')
    const summary=document.createElement('summary')
    const icon=(id,width,height)=>'<svg aria-hidden="true" width="'+width+'" height="'+height+'"><use href="#'+id+'"/></svg>'
-   summary.innerHTML=icon('minivan',37,25)+'<strong>Van '+(k+1)+'</strong><span>'+total+' travellers</span>'
+   summary.innerHTML=icon('minivan',37,25)+'<strong>Van '+(k+1)+'</strong><span>'+(searching?selected.length+(selected.length===1?' room':' rooms'):total+' travellers')+'</span>'
    block.append(summary)
    for(const room of selected){
     const row=document.createElement('div')
     row.className='roomRow'
     const guests=document.createElement('div')
-    for(const name of room.guests){
+    const names=searching?[...room.guests].sort((a,b)=>Number(matches(b))-Number(matches(a))):room.guests
+    for(const name of names){
      const found=matches(name)
      if(found)count++
      const person=document.createElement(found&&words.length?'mark':'span')
      person.textContent=name
+     if(searching){
+      const label=document.createElement('small')
+      label.textContent=found?'Name match':'Roommate'
+      guests.append(label)
+     }
      guests.append(person)
     }
     const bed=document.createElement('div')
@@ -267,12 +307,35 @@ function renderVanAllocation(vans){
    block.open=!!words.length
    groups.append(block)
   })
-  one('#vanResult').textContent=!words.length?'Select a van to see who shares each room and the bed type.':count?count+(count===1?' match':' matches'):'No matches. Check the spelling or ask your guide.'
+  one('#vanResult').textContent=!searching?'Type part of a name or tap a van below.':count?count+(count===1?' traveller found':' travellers found'):'No match. Try a shorter name or check the spelling.'
  }
  input.oninput=filter
+ clear.onclick=()=>{input.value='';filter();input.focus({preventScroll:true})}
+ one('#vanLookup').onsubmit=event=>{
+  event.preventDefault()
+  input.blur()
+  one('#vanLookup').scrollIntoView({block:'start'})
+ }
  filter()
  one('#vanRoster').hidden=false
  one('#vanFallback').hidden=true
 }
 loadVanAllocation()
 window.addEventListener('online',()=>{if(one('#vanRoster').hidden)loadVanAllocation()})
+
+const lyricsDialog=one('#lyricsDialog')
+let lyricsScale=0
+function scaleLyrics(step){
+ lyricsScale=Math.min(3,Math.max(0,lyricsScale+step))
+ lyricsDialog.style.setProperty('--lyric-size',(18+3*lyricsScale)+'px')
+ one('#lyricsLess').disabled=lyricsScale===0
+ one('#lyricsMore').disabled=lyricsScale===3
+}
+one('#lyricsOpen').onclick=()=>{
+ lyricsDialog.showModal()
+ one('.lyricsBody').scrollTop=0
+}
+one('#lyricsClose').onclick=()=>lyricsDialog.close()
+one('#lyricsLess').onclick=()=>scaleLyrics(-1)
+one('#lyricsMore').onclick=()=>scaleLyrics(1)
+scaleLyrics(0)

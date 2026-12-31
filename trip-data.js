@@ -7,7 +7,7 @@ const trip = {
   "timeLabel": "Thailand",
   "hero": "natural-heritage-2027/cherry.webp",
   "art": "rose-hills.webp",
-  "pdf": "Natural-Heritage-5-11-Jan-2027.pdf?v=TR696-TR699-nh38rooms",
+  "pdf": "Natural-Heritage-5-11-Jan-2027.pdf?v=brief31",
   "video": "ExYRzFBBicQ",
   "videoIntro": "Follow the route from Chiang Mai to Chiang Rai, through Mae Fah Luang Garden at Doi Tung and the cherry blossoms of Doi Ang Khang.",
   "slides": [
@@ -16,15 +16,15 @@ const trip = {
     "slides/3.png?v=nh38rooms",
     "slides/4.png?v=nh38rooms",
     "slides/5.png?v=nh38rooms",
-    "slides/6.png?v=nhRose2",
+    "slides/6.png?v=full31d",
     "slides/7.png?v=nhRose2",
-    "slides/8.png?v=nhRose2",
+    "slides/8.png?v=full31d",
     "slides/9.png?v=nhRose2",
-    "slides/10.png?v=nhRose2",
+    "slides/10.png?v=full31d",
     "slides/11.png?v=nhRose2",
-    "slides/12.png?v=nhRose2",
+    "slides/12.png?v=full31d",
     "slides/13.png?v=nhRose2",
-    "slides/14.png?v=nhRose2",
+    "slides/14.png?v=full31d",
     "slides/15.png?v=nhRose2",
     "slides/16.png?v=nhRose2",
     "slides/17.png?v=nh38rooms",
@@ -136,8 +136,7 @@ const trip = {
   ],
   "transport": "Air-conditioned deluxe vans with an English-speaking guide in each van.",
   "arrival": "Chiang Mai International Airport",
-  "meeting": "",
-  "luggage": "",
+  "meeting": "Your guide will be waiting for you in the International Arrival Hall at Chiang Mai International Airport.",
   "hours": "",
   "hotelNote": "All four stays are confirmed in Deluxe rooms.",
   "included": [
@@ -157,5 +156,6 @@ const trip = {
     "Meals and drinks not specified in the itinerary",
     "Personal expenses and other items not mentioned"
   ],
-  "insurance": "Ask the tour team for your group’s policy details, limits and claim procedure."
+  "insurance": "Ask the tour team for your group’s policy details, limits and claim procedure.",
+  "dailyPdf": "Daily-Briefing-5-11-Jan-2027.pdf"
 };

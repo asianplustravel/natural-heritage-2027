@@ -16,12 +16,14 @@ const menuSymbols={
 function menuIcon(id){
  return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+menuSymbols[id]+'"/></svg>'
 }
-const primaryLinks={home:'Home',itinerary:'Itinerary','trip-info':'Trip Info','trip-guidelines':'Trip Guidelines',gallery:'Gallery'}
-const moreLinks={'van-allocation':'Van Allocation',care:'Comfort & Care',faq:'Travel FAQ',about:'About APT',presentation:'Tour Slides',included:'What’s Included',video:'Tour Video'}
+const primaryLinks={home:'Home',itinerary:'Daily Briefing','trip-info':'Trip Info','trip-guidelines':'Trip Guidelines',gallery:'Gallery'}
+const moreLinks={'van-allocation':'Van & Room List',care:'Comfort & Care',faq:'Travel FAQ',about:'About APT',presentation:'Tour Slides',included:'What’s Included',video:'Tour Video'}
 const links=obj=>Object.entries(obj).map(([id,label])=>'<a href="#'+id+'">'+esc(label)+'</a>').join('')
 const panel=one('#menuPanel'),toggle=one('#more'),menu=one('#tripMenu'),bar=one('header'),actions=one('.actions')
 const compact=matchMedia('(max-width: 1199px)')
 function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+const mobileLinks={home:'Home',itinerary:'Daily Briefing','van-allocation':'Van & Room List','trip-info':'Trip Info','trip-guidelines':'Trip Guidelines',gallery:'Gallery'}
+const mobileMore={presentation:'Tour Slides',video:'Tour Video',included:'What’s Included','program-files':'Program PDFs'}
 function layout(){
  setOpen(false)
  toggle.querySelector('span').textContent=compact.matches?'Menu':'More'
@@ -29,6 +31,7 @@ function layout(){
  write('#primaryLinks',compact.matches?'':links(primaryLinks))
  panel.innerHTML=(compact.matches?links(primaryLinks)+'<small>More</small>':'')+links(moreLinks)+`<a href="../">All trips</a>`
  if(compact.matches){
+  panel.innerHTML=links(mobileLinks)+'<small>More</small>'+links(mobileMore)
   for(const link of panel.querySelectorAll('a')){
    const id=link.hash.slice(1)||'directory'
    if(menuSymbols[id])link.insertAdjacentHTML('afterbegin',menuIcon(id))

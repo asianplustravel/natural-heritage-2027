@@ -3,12 +3,11 @@ const days = [
     "place": "Chiang Rai",
     "title": "Chiang Mai Arrival / White Temple / ASEAN Flower Festival / Chiang Rai",
     "paragraphs": [
-      "11:05 Hrs. Arrive at Chiang Mai International Airport on flight <strong>TR696</strong>. The Asian Plus Travel team will meet you, assist with luggage and take you to lunch.",
-      "After lunch, depart by scenic drive to Chiang Rai (approximately 3 hours’ drive). On the way, make a short stop at <strong>Mae Kachan Hot Spring</strong>. Take a brief rest and observe the natural hot spring vents and mineral water channels, where locals traditionally boil quail eggs using the geothermal heat. You may also enjoy a quick foot-soak before continuing the journey to Chiang Rai.",
-      "Upon arrival in Chiang Rai, visit the <strong>White Temple (Wat Rong Khun)</strong>. Fragments of mirrored glass catch the light across the white façade. Then transfer to the hotel for check-in and time to rest and refresh after the journey.",
-      "Dinner will be specially arranged at a quality local restaurant in a calm and pleasant atmosphere.",
-      "In the evening, proceed to the <strong>ASEAN Flower Festival</strong> for a captivating Illumination Night experience. As night falls, the landscaped gardens transform into a magical display of glowing flowers and artistic light installations, enhanced by light and sound presentations. Enjoy a relaxed stroll through the beautifully arranged <strong>Four Seasons Flower Garden</strong>, offering a memorable and photogenic introduction to Northern Thailand’s winter charm.",
-      "Return to the hotel for leisure time."
+      "<strong>11:05</strong> · Arrive at Chiang Mai International Airport on flight TR696. Meet your guide in the International Arrival Hall. At <strong>12:00</strong>, leave for lunch at Suan Tweechol Restaurant.",
+      "<strong>13:15</strong> · Depart for Chiang Rai. Stop at Mae Kachan Hot Spring at <strong>14:00</strong> for a short break. At <strong>14:30</strong>, continue to the White Temple. Look for the natural hot spring vents and the mineral water channels where local vendors boil quail eggs. There is time for a brief foot soak before continuing north.",
+      "<strong>16:30</strong> · Visit the White Temple (Wat Rong Khun). Look closely at the tiny mirrored tiles that catch the light across the white façade. The artist Chalermchai Kositpipat designed the temple as a contemporary interpretation of Buddhist art.",
+      "<strong>17:30</strong> · Leave for dinner at Kong Garden Restaurant.",
+      "<strong>18:30</strong> · Depart for the ASEAN Flower Festival. Explore the illuminated gardens and floral displays at your own pace. At <strong>20:00</strong>, leave for Wiang Inn Hotel in Chiang Rai. The garden paths lead past displays of seasonal flowers and light installations at the Four Seasons Flower Garden."
     ],
     "photo": "1.jpg",
     "album": "https://photos.app.goo.gl/FAs3YtoWP1VHDhwK9",
@@ -21,32 +20,75 @@ const days = [
     "briefing": {
       "meeting": "",
       "departure": "",
-      "scheduled": "",
+      "scheduled": "12:00",
       "highlights": "Mae Kachan Hot Spring • White Temple • ASEAN Flower Festival",
       "walking": "An evening stroll through the flower gardens.",
       "bring": "A light layer for the evening and comfortable shoes.",
       "updated": "",
       "notice": "",
-      "comfort": "Keep a light layer with you for the evening. If you prefer to rest after the flight, ask your guide about the evening arrangements."
+      "comfort": "Keep a light layer with you for the evening. If you prefer to rest after the flight, ask your guide about the evening arrangements.",
+      "routeTitle": "Arrival → Chiang Mai → Chiang Rai",
+      "timeline": [
+        {
+          "time": "11:05",
+          "text": "Arrival at Chiang Mai International Airport by flight TR696",
+          "kind": "arrival"
+        },
+        {
+          "time": "12:00",
+          "text": "Depart for lunch at Suan Tweechol Restaurant",
+          "kind": "departure"
+        },
+        {
+          "time": "13:15",
+          "text": "Depart for Chiang Rai"
+        },
+        {
+          "time": "14:00",
+          "text": "Comfort Break at Mae Kachan Hot Spring"
+        },
+        {
+          "time": "14:30",
+          "text": "Depart for the White Temple (Wat Rong Khun)"
+        },
+        {
+          "time": "16:30",
+          "text": "Visit the White Temple (Wat Rong Khun)"
+        },
+        {
+          "time": "17:30",
+          "text": "Depart for Dinner at Kong Garden Restaurant"
+        },
+        {
+          "time": "18:30",
+          "text": "Depart for the ASEAN Flower Festival (Illumination Night)"
+        },
+        {
+          "time": "20:00",
+          "text": "Depart for Wiang Inn Hotel, Chiang Rai and free time at leisure"
+        }
+      ]
     },
     "route": [
       "Chiang Mai Airport",
+      "Suan Tweechol Restaurant",
       "Mae Kachan Hot Spring",
       "White Temple",
-      "Wiang Inn Hotel",
-      "ASEAN Flower Festival"
+      "Kong Garden Restaurant",
+      "ASEAN Flower Festival",
+      "Wiang Inn Hotel"
     ]
   },
   {
     "place": "Golden Triangle",
     "title": "A cruise on the Mekong",
     "paragraphs": [
-      "Check out and depart for a visit to a <strong>Long Neck (Karen) community village</strong>. Learn about the traditional way of life of this ethnic group, originally from Shan State in Myanmar. The women are known for wearing brass rings around their necks, a cultural practice passed down through generations as a symbol of identity and heritage, offering meaningful insight into their unique traditions.",
-      "Proceed to the <strong>Golden Triangle</strong>, where Thailand, Laos, and Myanmar meet. Enjoy a Boat Cruise along the majestic <strong>Mekong River</strong>, taking in panoramic views of the three-country border landscape.",
-      "Lunch will be provided at a selected local restaurant, offering a pleasant dining experience with well-balanced dishes prepared from fresh local ingredients.",
-      "Visit the <strong>Opium Museum</strong>, which presents the history of opium and the <strong>Golden Triangle</strong> region. The museum displays artifacts over 100 years old collected from Thailand and neighboring countries.",
-      "Proceed to Doi Tung (approximately 1 hour’s drive) along picturesque mountain routes. Upon arrival, transfer to the hotel for check-in and leisure time.",
-      "Dinner will be served at a carefully chosen local restaurant, featuring comforting regional specialties designed to conclude the day in a warm and satisfying manner."
+      "<strong>06:00</strong> · Breakfast opens. Bring luggage to the lobby at <strong>07:45</strong> for check-out. Morning devotion is at <strong>08:00</strong> in the restaurant, followed by a break at <strong>08:30</strong>.",
+      "<strong>08:45</strong> · Depart for the Long Neck (Karen) Village to learn about local traditions. At <strong>10:30</strong>, leave for lunch at Krua Thai Restaurant. The community traces its roots to Shan State in Myanmar. Some women wear brass neck rings, a tradition passed down through generations.",
+      "<strong>12:30</strong> · Depart for the Golden Triangle, where Thailand, Laos and Myanmar meet. At <strong>13:00</strong>, take a boat cruise along the Mekong River.",
+      "<strong>14:00</strong> · Leave for the Opium Museum to explore the history of the Golden Triangle through its exhibits and artefacts. The collection includes objects more than a century old from Thailand and neighbouring countries.",
+      "<strong>15:00</strong> · Depart for Doi Tung Lodge. Check in and enjoy some time to rest. The mountain road winds through wooded hills on the way to Doi Tung.",
+      "<strong>18:00</strong> · Leave for dinner at Krua Tamnak Doi Tung. Return to the lodge at <strong>19:30</strong> for a free evening."
     ],
     "photo": "2.jpg",
     "album": "https://photos.app.goo.gl/UxHzRdRqdvPosCcz6",
@@ -60,32 +102,87 @@ const days = [
     "briefing": {
       "meeting": "",
       "departure": "",
-      "scheduled": "08:30",
+      "scheduled": "08:45",
       "highlights": "Karen village • Mekong cruise • Opium Museum",
       "walking": "The route includes boarding a boat. Ask the guide if you need assistance.",
       "bring": "A sun hat and a small day bag.",
       "updated": "",
       "notice": "",
-      "comfort": "Ask about the step down to the boat before boarding. If you prefer to stay ashore, agree on a waiting place and meeting time first."
+      "comfort": "Ask about the step down to the boat before boarding. If you prefer to stay ashore, agree on a waiting place and meeting time first.",
+      "routeTitle": "Chiang Rai → Golden Triangle → Doi Tung",
+      "timeline": [
+        {
+          "time": "06:00",
+          "text": "Breakfast restaurant opens"
+        },
+        {
+          "time": "07:45",
+          "text": "Luggage to lobby for hotel check-out"
+        },
+        {
+          "time": "08:00",
+          "text": "Morning devotion at the restaurant",
+          "kind": "devotion"
+        },
+        {
+          "time": "08:30",
+          "text": "Comfort Break (Restroom & Refreshment)"
+        },
+        {
+          "time": "08:45",
+          "text": "Depart for the Long Neck (Karen) Village",
+          "kind": "departure"
+        },
+        {
+          "time": "10:30",
+          "text": "Depart for lunch at Krua Thai Restaurant"
+        },
+        {
+          "time": "12:30",
+          "text": "Depart for the Golden Triangle"
+        },
+        {
+          "time": "13:00",
+          "text": "Boat cruise along the Mekong River"
+        },
+        {
+          "time": "14:00",
+          "text": "Depart for the Opium Museum"
+        },
+        {
+          "time": "15:00",
+          "text": "Depart for Doi Tung Lodge, Doi Tung"
+        },
+        {
+          "time": "18:00",
+          "text": "Depart for Dinner at Krua Tamnak Doi Tung"
+        },
+        {
+          "time": "19:30",
+          "text": "Return to hotel and free time at leisure"
+        }
+      ]
     },
     "route": [
       "Chiang Rai",
       "Karen village",
+      "Krua Thai Restaurant",
       "Golden Triangle & Mekong cruise",
       "Opium Museum",
-      "Doi Tung Lodge"
+      "Doi Tung Lodge",
+      "Krua Tamnak Doi Tung"
     ]
   },
   {
     "place": "Doi Tung",
     "title": "Royal gardens & Mae Sai",
     "paragraphs": [
-      "After breakfast at the hotel, begin a relaxed morning visit to the nearby <strong>Doi Tung Royal Villa</strong>, the former residence of the late Princess Mother. The villa, gracefully designed in a blend of Northern Thai and Swiss chalet styles, reflects her dedication to sustainable development and the well-being of local communities.",
-      "Continue with a leisurely stroll through the beautifully landscaped <strong>Mae Fah Luang Garden</strong>, where seasonal winter flowers and ornamental plants are thoughtfully arranged along gentle, easy walking paths. The cool mountain climate and peaceful surroundings provide a pleasant and comfortable experience, especially suitable for senior guests.",
-      "Lunch will be arranged at a comfortable local restaurant, presenting a delightful selection of regional favorites prepared with care and suitable for all tastes.",
-      "In the afternoon, depart for <strong>Mae Sai Town</strong>, Thailand’s northernmost town at the Thai–Myanmar border. Visit the symbolic northernmost marker and enjoy views across the <strong>Sai River</strong> toward Myanmar. A short and easy walk-through part of the <strong>local border market</strong> allows guests to observe the lively cross-border atmosphere at a relaxed pace.",
-      "Return to Doi Tung Lodge for leisure time and rest.",
-      "Dinner will be served at a carefully selected local restaurant, concluding the day in a warm and comfortable atmosphere."
+      "<strong>07:00</strong> · Breakfast opens. Join morning devotion in the restaurant at <strong>08:00</strong> and take a short break at <strong>08:30</strong>.",
+      "<strong>08:45</strong> · Depart for Doi Tung Royal Villa, the former residence of the Princess Mother. Visit Mae Fah Luang Garden at <strong>10:00</strong> and follow the paths through terraces of seasonal flowers. The villa combines northern Thai architecture with features of a Swiss chalet. In the garden below, gentle paths lead past cool-climate flowers and ornamental plants.",
+      "<strong>11:30</strong> · Leave for lunch at Chan Ka Phak Restaurant.",
+      "<strong>14:00</strong> · Depart for the Mae Sai border. Visit Doi Wao Skywalk at <strong>14:30</strong>, then stop at Thailand’s northernmost point marker at <strong>15:00</strong>. Look across the Sai River towards Myanmar and see how closely the two border towns sit together.",
+      "<strong>16:00</strong> · Return to Doi Tung Lodge for some free time.",
+      "<strong>18:00</strong> · Depart for dinner at Punyamantra Resort. Return to the lodge at <strong>19:30</strong>."
     ],
     "photo": "3.jpg",
     "album": "https://photos.app.goo.gl/L4sVXGA3GKxs8c5TA",
@@ -99,32 +196,86 @@ const days = [
     "briefing": {
       "meeting": "",
       "departure": "",
-      "scheduled": "08:30",
+      "scheduled": "08:45",
       "highlights": "Doi Tung Royal Villa • Mae Fah Luang Garden • Mae Sai",
       "walking": "Garden paths and a short walk through the market.",
       "bring": "Walking shoes and a light jacket.",
       "updated": "",
       "notice": "",
-      "comfort": "Ask which paths have fewer steps at the garden. Before exploring the market, note a landmark and the time to meet your guide."
+      "comfort": "Ask which paths have fewer steps at the garden. Before exploring the market, note a landmark and the time to meet your guide.",
+      "routeTitle": "Doi Tung → Mae Sai → Doi Tung",
+      "timeline": [
+        {
+          "time": "07:00",
+          "text": "Breakfast restaurant opens"
+        },
+        {
+          "time": "08:00",
+          "text": "Morning devotion at the restaurant",
+          "kind": "devotion"
+        },
+        {
+          "time": "08:30",
+          "text": "Comfort Break (Restroom & Refreshment)"
+        },
+        {
+          "time": "08:45",
+          "text": "Depart for Doi Tung Royal Villa",
+          "kind": "departure"
+        },
+        {
+          "time": "10:00",
+          "text": "Visit Mae Fah Luang Garden"
+        },
+        {
+          "time": "11:30",
+          "text": "Depart for lunch at Chan Ka Phak Restaurant"
+        },
+        {
+          "time": "14:00",
+          "text": "Depart for Mae Sai Border"
+        },
+        {
+          "time": "14:30",
+          "text": "Visit the Doi Wao Skywalk"
+        },
+        {
+          "time": "15:00",
+          "text": "Visit the Northernmost Point of Thailand marker"
+        },
+        {
+          "time": "16:00",
+          "text": "Return to Doi Tung Lodge and free time at leisure"
+        },
+        {
+          "time": "18:00",
+          "text": "Depart for Dinner at Punyamantra Resort"
+        },
+        {
+          "time": "19:30",
+          "text": "Return to hotel and free time at leisure"
+        }
+      ]
     },
     "route": [
-      "Doi Tung Lodge",
       "Doi Tung Royal Villa",
       "Mae Fah Luang Garden",
-      "Mae Sai",
-      "Doi Tung Lodge"
+      "Chan Ka Phak Restaurant",
+      "Mae Sai & Doi Wao Skywalk",
+      "Doi Tung Lodge",
+      "Punyamantra Resort"
     ]
   },
   {
     "place": "Mae Salong",
     "title": "Tea hills & flower gardens",
     "paragraphs": [
-      "Check out from the hotel and depart for <strong>Doi Mae Salong</strong>, enjoying scenic mountain views along the way. Upon arrival, take a gentle walk through the <strong>Tea Plantations</strong>, where neatly arranged rows of tea bushes cover the surrounding hills, and visit a local co-operative store offering regional products such as mountain tea, homemade goods, and locally grown herbs.",
-      "Then visit <strong>Santi Khiri Village</strong>, a Yunnanese Chinese community established by descendants of the former KMT Nationalist army who settled in Northern Thailand decades ago. The village retains its distinctive cultural character, reflected in its hillside houses, local tea culture, and traditional lifestyle.",
-      "Lunch will be served at a selected local restaurant in a comfortable setting.",
-      "Depart to <strong>Roi Jai Rak Flower Garden</strong> (approximately 1 hour’s drive), a beautifully landscaped garden developed under Royal initiative, offering scenic mountain views, colorful seasonal blooms, and a peaceful atmosphere ideal for relaxation and photography. Visit a charming <strong>local community market</strong> near the Thai–Myanmar border, featuring local handicrafts, fresh produce, and traditional northern snacks.",
-      "Thereafter, proceed to Fang Town (approximately 45 minutes’ drive) via picturesque mountain routes. Upon arrival, transfer to the hotel for check-in and leisure time.",
-      "Dinner will be arranged at a carefully selected local restaurant, concluding the day in a warm and comfortable setting."
+      "<strong>07:00</strong> · Breakfast opens. Bring luggage to the lobby at <strong>07:45</strong> for check-out. Morning devotion is at <strong>08:00</strong> in the restaurant, with a break at <strong>08:30</strong>.",
+      "<strong>08:45</strong> · Leave for Doi Mae Salong. Visit the tea plantations at <strong>10:30</strong> and take in the rows of tea bushes sweeping across the hills. The local co-operative sells mountain tea, homemade goods and herbs grown nearby.",
+      "<strong>11:30</strong> · Depart for lunch at Mae Salong Villa Restaurant. At <strong>13:00</strong>, leave for Santi Khiri Village to explore its Yunnanese heritage. The hillside houses and local tea culture reflect the history of families who settled here from Yunnan.",
+      "<strong>14:00</strong> · Depart for Roi Jai Rak Flower Garden. Follow the paths through colourful flower beds surrounded by mountain scenery. The garden is part of a royal development project near the Thai–Myanmar border.",
+      "<strong>15:45</strong> · Visit the local community market. At <strong>16:15</strong>, depart for Sleeping Tree Hotel in Fang. Look for local handicrafts, fresh produce and traditional northern snacks.",
+      "<strong>18:00</strong> · Leave for dinner at a local restaurant. Return to the hotel at <strong>19:30</strong> for a free evening."
     ],
     "photo": "4.jpg",
     "album": "https://photos.app.goo.gl/xyG8x5Fka9i8Dtfq8",
@@ -138,33 +289,91 @@ const days = [
     "briefing": {
       "meeting": "",
       "departure": "",
-      "scheduled": "08:30",
+      "scheduled": "08:45",
       "highlights": "Tea plantations • Santi Khiri • Roi Jai Rak Flower Garden",
       "walking": "Expect short walks at the tea plantations and gardens.",
       "bring": "Comfortable shoes and a layer for the hills.",
       "updated": "",
       "notice": "",
-      "comfort": "Keep your day bag with you after checkout. Tell your guide before the mountain drive if you would like a rest stop or a different seat."
+      "comfort": "Keep your day bag with you after checkout. Tell your guide before the mountain drive if you would like a rest stop or a different seat.",
+      "routeTitle": "Doi Tung → Doi Mae Salong → Fang",
+      "timeline": [
+        {
+          "time": "07:00",
+          "text": "Breakfast restaurant opens"
+        },
+        {
+          "time": "07:45",
+          "text": "Luggage to lobby for hotel check-out"
+        },
+        {
+          "time": "08:00",
+          "text": "Morning devotion at the restaurant",
+          "kind": "devotion"
+        },
+        {
+          "time": "08:30",
+          "text": "Comfort Break (Restroom & Refreshment)"
+        },
+        {
+          "time": "08:45",
+          "text": "Depart for Doi Mae Salong",
+          "kind": "departure"
+        },
+        {
+          "time": "10:30",
+          "text": "Visit the tea plantations"
+        },
+        {
+          "time": "11:30",
+          "text": "Depart for lunch at Mae Salong Villa Restaurant"
+        },
+        {
+          "time": "13:00",
+          "text": "Depart for Santi Khiri Village"
+        },
+        {
+          "time": "14:00",
+          "text": "Depart for Roi Jai Rak Flower Garden"
+        },
+        {
+          "time": "15:45",
+          "text": "Visit the local community market"
+        },
+        {
+          "time": "16:15",
+          "text": "Depart for Sleeping Tree Hotel, Fang"
+        },
+        {
+          "time": "18:00",
+          "text": "Depart for Dinner at a local restaurant"
+        },
+        {
+          "time": "19:30",
+          "text": "Return to hotel and free time at leisure"
+        }
+      ]
     },
     "route": [
-      "Doi Tung Lodge",
-      "Doi Mae Salong",
+      "Doi Mae Salong tea plantations",
+      "Mae Salong Villa Restaurant",
       "Santi Khiri Village",
       "Roi Jai Rak Flower Garden",
-      "Fang"
+      "Community market",
+      "Sleeping Tree Hotel, Fang",
+      "Local restaurant"
     ]
   },
   {
     "place": "Doi Ang Khang",
     "title": "Mountain blossoms & Hinoki Land",
     "paragraphs": [
-      "Check out and depart for <strong>Doi Ang Khang</strong> (approximately 1 hour’s drive), a high mountain area covering more than 8,000 acres along the Thai–Myanmar border (1,400 meters above sea level), home to several hill tribe communities.",
-      "Visit the <strong>Royal Ang Khang Agricultural Station Project</strong>, established as a research and experimental station for temperate crops such as winter vegetables, fruits, and flowers. One of the highlights during the season is the Cherry Blossom (known locally as “Phaya Seur-Klong”), a beautiful northern blossom naturally distributed in the mountainous regions of Thailand.",
-      "Lunch will be enjoyed at a local restaurant serving a variety of freshly cooked dishes, highlighting the gentle flavors of Thai cuisine in a natural environment.",
-      "Depart for <strong>Hinoki Land</strong> (approximately 1 hour’s drive), a Japanese-themed cultural park and the first and only Hinoki wood kingdom in Thailand. This unique attraction showcases authentic Japanese-inspired architecture constructed from fragrant hinoki cypress wood, beautifully harmonized with the scenic Northern Thai Mountain landscape.",
-      "Stroll through traditional Japanese-style buildings, admire the iconic red torii gates and castle replica, and enjoy the peaceful atmosphere that blends cultural elegance with natural beauty, perfect for photography and a relaxing cultural experience.",
-      "Proceed to Chiang Mai (approximately 2½ hours’ drive) along picturesque mountain routes. Upon arrival, transfer to the hotel for check-in and leisure time.",
-      "In the evening, enjoy a traditional Northern Thai dinner at <strong>Khum Khantoke</strong> in Chiang Mai, accompanied by Lanna music and dance."
+      "<strong>07:00</strong> · Breakfast opens. Bring luggage to the lobby at <strong>07:45</strong> for check-out. Join morning devotion in the restaurant at <strong>08:00</strong> and take a break at <strong>08:30</strong>.",
+      "<strong>08:45</strong> · Depart for Doi Ang Khang. Visit the Royal Ang Khang Agricultural Station Project at <strong>10:00</strong> and look for seasonal cherry blossoms at <strong>11:00</strong>. The research station grows temperate vegetables, fruits and flowers high in the mountains near the Thai–Myanmar border.",
+      "<strong>11:30</strong> · Enjoy lunch at Ang Khang Royal Project.",
+      "<strong>12:30</strong> · Depart for Hinoki Land. Explore the Japanese-style gardens, bridges and timber buildings at a relaxed pace. The scent of hinoki cypress, red torii gates and a castle replica give the park its distinctive character.",
+      "<strong>14:30</strong> · Leave for Dusit Princess Chiang Mai. The drive takes about 2½ hours.",
+      "<strong>18:30</strong> · Depart for dinner and a cultural show at Khum Khantoke. Enjoy traditional northern Thai food, music and dance before returning to the hotel at <strong>20:30</strong>."
     ],
     "photo": "5.jpg",
     "album": "https://photos.app.goo.gl/Hb4PJmdSzNbwkdzt5",
@@ -178,19 +387,73 @@ const days = [
     "briefing": {
       "meeting": "",
       "departure": "",
-      "scheduled": "08:30",
-      "highlights": "Royal Ang Khang Agricultural Station • Hinoki Land • Khum Khantoke",
+      "scheduled": "08:45",
+      "highlights": "Royal Angkhang Agricultural Station • Hinoki Land",
       "walking": "The route includes outdoor gardens and mountain roads.",
       "bring": "A warm layer and comfortable walking shoes.",
       "updated": "",
       "notice": "",
-      "comfort": "Keep your jacket out of your suitcase for the mountain visit. Check the next restroom stop before the drive to Chiang Mai."
+      "comfort": "Keep your jacket out of your suitcase for the mountain visit. Check the next restroom stop before the drive to Chiang Mai.",
+      "routeTitle": "Fang → Doi Ang Khang → Chiang Mai",
+      "timeline": [
+        {
+          "time": "07:00",
+          "text": "Breakfast restaurant opens"
+        },
+        {
+          "time": "07:45",
+          "text": "Luggage to lobby for hotel check-out"
+        },
+        {
+          "time": "08:00",
+          "text": "Morning devotion at the restaurant",
+          "kind": "devotion"
+        },
+        {
+          "time": "08:30",
+          "text": "Comfort Break (Restroom & Refreshment)"
+        },
+        {
+          "time": "08:45",
+          "text": "Depart for Doi Ang Khang",
+          "kind": "departure"
+        },
+        {
+          "time": "10:00",
+          "text": "Visit the Royal Ang Khang Agricultural Station Project"
+        },
+        {
+          "time": "11:00",
+          "text": "View the seasonal cherry blossoms"
+        },
+        {
+          "time": "11:30",
+          "text": "Lunch at Ang Khang Royal Project"
+        },
+        {
+          "time": "12:30",
+          "text": "Depart for Hinoki Land"
+        },
+        {
+          "time": "14:30",
+          "text": "Depart for Dusit Princess Chiang Mai (2½ hours drive)"
+        },
+        {
+          "time": "18:30",
+          "text": "Depart for Dinner and Cultural Show at Khum Khantoke"
+        },
+        {
+          "time": "20:30",
+          "text": "Return to hotel and free time at leisure"
+        }
+      ]
     },
     "route": [
       "Fang",
       "Doi Ang Khang",
+      "Ang Khang Royal Project",
       "Hinoki Land",
-      "Chiang Mai",
+      "Dusit Princess Chiang Mai",
       "Khum Khantoke"
     ]
   },
@@ -198,12 +461,11 @@ const days = [
     "place": "Doi Inthanon",
     "title": "Thailand’s highest peak",
     "paragraphs": [
-      "Pick up from the hotel lobby and depart for <strong>Doi Inthanon National Park</strong>, renowned for its cool mountain climate, lush evergreen forests, and beautiful natural scenery.",
-      "Upon arrival, visit <strong>Wachirathan Waterfall</strong>, one of Northern Thailand’s most impressive waterfalls, cascading dramatically down a high cliff into the valley below. The waterfall is easily accessible and offers excellent photo opportunities in a scenic natural setting.",
-      "Visit <strong>Mae Klang Luang</strong>, a Karen village surrounded by terraced rice fields and coffee plantations. Learn how local families grow coffee in the highlands.",
-      "Enjoy lunch at Hmong Kitchen.",
-      "Drive up to the summit area of <strong>Doi Inthanon</strong> to visit Thailand’s highest peak at 2,565 meters above sea level. Enjoy a gentle walk along the <strong>Angka Nature Trail</strong>, a short and well-maintained wooden boardwalk surrounded by moss-covered trees and highland vegetation, offering a refreshing and comfortable nature experience. Stop at the <strong>Hmong Market</strong> before returning to Chiang Mai.",
-      "Join the group for a farewell dinner at Dusit Princess Chiang Mai."
+      "<strong>06:00</strong> · Breakfast opens. Morning devotion starts at <strong>07:15</strong> in the restaurant, followed by a short break at <strong>07:45</strong>.",
+      "<strong>08:00</strong> · Depart for Doi Inthanon National Park. Visit Wachirathan Waterfall at <strong>10:00</strong>. At <strong>11:00</strong>, leave for Mae Klang Luang Karen Village, surrounded by rice terraces and coffee fields. Wachirathan Waterfall tumbles over a high cliff into the valley. The nearby village is surrounded by terraced rice fields and coffee farms that support local families.",
+      "<strong>12:00</strong> · Depart for lunch at the Royal Project Restaurant, Doi Inthanon.",
+      "<strong>13:15</strong> · Leave for the summit of Doi Inthanon. At <strong>13:45</strong>, take a short walk and photos at Thailand’s highest point. Leave for Hmong Market at <strong>14:30</strong> and return to Dusit Princess Chiang Mai at <strong>15:30</strong>. The summit stands 2,565 metres above sea level. The nearby Ang Ka Nature Trail winds through moss-covered trees and highland vegetation on a raised boardwalk.",
+      "<strong>18:30</strong> · Join the farewell dinner at Dusit Princess Chiang Mai. Enjoy free time from <strong>20:00</strong>."
     ],
     "photo": "6.jpg",
     "album": "https://photos.app.goo.gl/kbweF39q3Pj1MTeV8",
@@ -217,31 +479,88 @@ const days = [
     "briefing": {
       "meeting": "",
       "departure": "",
-      "scheduled": "08:30",
-      "highlights": "Wachirathan Waterfall • Mae Klang Luang • Angka Nature Trail • Hmong Market",
+      "scheduled": "08:00",
+      "highlights": "Wachirathan Waterfall • Mae Klang Luang • Doi Inthanon • Hmong Market",
       "walking": "The trail includes a wooden boardwalk. Ask about an alternative if needed.",
       "bring": "A jacket and shoes with a good grip.",
       "updated": "",
       "notice": "",
-      "comfort": "Take small steps on damp surfaces. Before the boardwalk, ask your guide about a shorter walk or a nearby resting place."
+      "comfort": "Take small steps on damp surfaces. Before the boardwalk, ask your guide about a shorter walk or a nearby resting place.",
+      "routeTitle": "Chiang Mai → Doi Inthanon → Chiang Mai",
+      "timeline": [
+        {
+          "time": "06:00",
+          "text": "Breakfast restaurant opens"
+        },
+        {
+          "time": "07:15",
+          "text": "Morning devotion at the restaurant",
+          "kind": "devotion"
+        },
+        {
+          "time": "07:45",
+          "text": "Comfort Break (Restroom & Refreshment)"
+        },
+        {
+          "time": "08:00",
+          "text": "Depart for Doi Inthanon National Park",
+          "kind": "departure"
+        },
+        {
+          "time": "10:00",
+          "text": "Visit Wachirathan Waterfall"
+        },
+        {
+          "time": "11:00",
+          "text": "Depart for Mae Klang Luang Karen Village"
+        },
+        {
+          "time": "12:00",
+          "text": "Depart for lunch at the Royal Project Restaurant, Doi Inthanon"
+        },
+        {
+          "time": "13:15",
+          "text": "Depart for the summit of Doi Inthanon"
+        },
+        {
+          "time": "13:45",
+          "text": "Enjoy a short walk and photo stop at Thailand’s highest point."
+        },
+        {
+          "time": "14:30",
+          "text": "Depart for Hmong Market"
+        },
+        {
+          "time": "15:30",
+          "text": "Return to Dusit Princess Chiang Mai"
+        },
+        {
+          "time": "18:30",
+          "text": "Farewell Dinner at Dusit Princess Chiang Mai"
+        },
+        {
+          "time": "20:00",
+          "text": "Free time at leisure"
+        }
+      ]
     },
     "route": [
       "Chiang Mai",
       "Wachirathan Waterfall",
-      "Mae Klang Luang",
-      "Hmong Kitchen",
-      "Doi Inthanon & Angka Trail",
+      "Mae Klang Luang Karen Village",
+      "Royal Project Restaurant, Doi Inthanon",
+      "Doi Inthanon summit",
       "Hmong Market",
-      "Chiang Mai"
+      "Dusit Princess Chiang Mai"
     ]
   },
   {
     "place": "Chiang Mai",
     "title": "Royal Flora Ratchaphruek / Chiang Mai Departure",
     "paragraphs": [
-      "Check out and depart to visit <strong>Royal Flora Ratchaphruek</strong>, featuring beautifully landscaped flower gardens, organic demonstration plots, and a diverse collection of tropical plants. Enjoy a relaxing tram ride around the expansive park, passing international garden zones, themed pavilions, and vibrant seasonal flower displays set against a scenic mountain backdrop.",
-      "Lunch will be served at a selected local restaurant, providing a relaxed and unhurried final taste of Northern Thai hospitality before transferring to the airport.",
-      "16:40 Hrs. Depart from Chiang Mai International Airport on flight <strong>TR699</strong>."
+      "<strong>06:00</strong> · Breakfast opens. Bring luggage to the lobby at <strong>07:00</strong> for check-out. Join morning devotion in the restaurant at <strong>08:00</strong> and take a break at <strong>08:45</strong>.",
+      "<strong>09:00</strong> · Depart for Royal Flora Ratchaphruek. Take a garden tram ride at <strong>10:00</strong>. At <strong>11:30</strong>, leave for lunch at Chom Café. The tram passes international gardens, themed pavilions and seasonal flower displays. The park also has organic demonstration plots and a collection of tropical plants.",
+      "<strong>13:00</strong> · Transfer to Chiang Mai International Airport. Flight TR699 departs at <strong>16:40</strong> and arrives in Singapore at <strong>20:55</strong> local time. All flight times are local to each airport. Please keep your passport and travel documents with you."
     ],
     "photo": "natural-heritage-2027/day-7.webp",
     "album": "https://photos.app.goo.gl/mJNCpt3y4viCigdDA",
@@ -260,12 +579,59 @@ const days = [
       "bring": "Passport, flight details and all personal belongings.",
       "updated": "",
       "notice": "",
-      "comfort": "After checkout, keep your passport, flight details and medication in your hand luggage. Check your seat and overhead space when leaving the van."
+      "comfort": "After checkout, keep your passport, flight details and medication in your hand luggage. Check your seat and overhead space when leaving the van.",
+      "routeTitle": "Chiang Mai → Departure",
+      "timeline": [
+        {
+          "time": "06:00",
+          "text": "Breakfast restaurant opens"
+        },
+        {
+          "time": "07:00",
+          "text": "Luggage to lobby for hotel check-out"
+        },
+        {
+          "time": "08:00",
+          "text": "Morning devotion at the restaurant",
+          "kind": "devotion"
+        },
+        {
+          "time": "08:45",
+          "text": "Comfort Break (Restroom & Refreshment)"
+        },
+        {
+          "time": "09:00",
+          "text": "Depart for Royal Flora Ratchaphruek",
+          "kind": "departure"
+        },
+        {
+          "time": "10:00",
+          "text": "Enjoy a tram ride around the gardens"
+        },
+        {
+          "time": "11:30",
+          "text": "Depart for lunch at Chom Café"
+        },
+        {
+          "time": "13:00",
+          "text": "Transfer to Chiang Mai International Airport"
+        },
+        {
+          "time": "16:40",
+          "text": "Depart for Singapore by flight TR699"
+        },
+        {
+          "time": "20:55",
+          "text": "Arrive in Singapore (local time)"
+        }
+      ]
     },
     "route": [
       "Chiang Mai",
       "Royal Flora Ratchaphruek",
-      "Chiang Mai Airport"
+      "Chom Café",
+      "Chiang Mai Airport",
+      "Singapore"
     ]
   }
 ];

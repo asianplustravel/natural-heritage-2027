@@ -41,7 +41,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 @media(max-width:700px){footer.footer{padding-top:38px}.footer-top{grid-template-columns:1fr;gap:24px;padding-bottom:30px}.footer .brand,.footer-social{grid-column:1/-1}.footer .brand{max-width:165px}.footer-top>div{gap:14px}.footer-bottom{flex-wrap:wrap}}
 @media print{footer.footer{display:none}}
 </style><link rel="stylesheet" href="../navigation.css?v=van1">
-<link rel="stylesheet" href="../guide.css?v=hotel1"><link rel="stylesheet" href="../tools.css?v=footerWA1"><style>
+<link rel="stylesheet" href="../guide.css?v=nh31d"><link rel="stylesheet" href="../tools.css?v=nh31d"><style>
 @media screen{
  header{background:#983745;box-shadow:0 1px #ffdfa964}
  header button{border-color:#f6d9af;color:#fff3dc}
@@ -133,7 +133,8 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <div id="connectionNote" role="status" hidden></div><section id="home"><div class="sakura blossoms" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="cover"><small>5 – 11 January 2027</small><h1>Natural Heritage<i>of Northern Thailand</i></h1>7 days &nbsp;·&nbsp; 6 nights &nbsp; / &nbsp; Chiang Mai &amp; Chiang Rai</div><div class="garden-pair"><div role="img" aria-label="Wild Himalayan cherry blossoms at Doi Ang Khang"></div><div role="img" aria-label="Flower beds at Mae Fah Luang Garden, Doi Tung"></div></div><button type="button" class="wind-toggle" aria-label="Pause motion" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"></button></section><main><div id="video" aria-labelledby="videoTitle">
 <div class="videoIntro"><small>Asian Plus Travel Thailand</small><h2 id="videoTitle">Tour video</h2>
 <p></p>
-<a href="#watch" target="_blank" rel="noopener">Watch on YouTube</a></div>
+<a href="#watch" target="_blank" rel="noopener">Watch on YouTube</a>
+<button id="lyricsOpen" type="button" aria-haspopup="dialog" aria-controls="lyricsDialog"><span aria-hidden="true">♫</span> Song Lyrics</button></div>
 <button id="tourPoster" type="button" aria-label="Play Natural Heritage of Northern Thailand on YouTube">
 <img data-poster="poster.webp" data-mobile="video-mobile.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="low">
 <svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#d32836"/><path fill="white" d="M28 13l19 11-19 11z"/></svg>
@@ -144,11 +145,19 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <div class="slideHeading"><h2 id="slidesTitle">Tour slides</h2><button id="expandSlides" aria-haspopup="dialog">Enlarge</button></div>
 <button id="slidePreview" aria-label="Enlarge current slide" aria-haspopup="dialog"><img alt="Natural Heritage · Slide 1" width="1920" height="1080" loading="lazy"></button>
 <div class="slideControls"><button id="inlineFirst">First slide</button><button id="inlinePrev">Previous</button><output aria-live="polite"></output><button id="inlineNext">Next</button></div>
-<div class="save-slides"><a href="Natural-Heritage-Slides-5-11-Jan-2027.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="21" height="21" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download slides (PDF)</a></div>
+<div class="save-slides"><a href="Natural-Heritage-Slides-5-11-Jan-2027.pdf?v=full31d" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="21" height="21" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download slides (PDF)</a></div>
 </div>
+<div id="itinerary" class="block"><div class="bar"><div class="briefTitle"><h2>DAILY BRIEFING</h2><p>Morning Devotion &amp; Departure Time Summary</p></div><div class="planActions"><button data-plan="today" class="pill">Today<span class="longPlan">’s Plan</span></button><button data-plan="tomorrow" class="pill">Tomorrow<span class="longPlan">’s Plan</span></button></div></div>
+<nav class="mobileDays" aria-label="Daily briefing dates">
+<button type="button" id="earlierDay" aria-label="Previous day">←</button>
+<select id="briefDate" aria-label="Choose a day"></select>
+<button type="button" id="laterDay" aria-label="Next day">→</button>
+</nav>
+<p id="period"></p><nav class="dates" aria-label="Choose a day"></nav>
+<div role="status" id="planMessage" hidden></div><div id="brief" aria-live="polite"></div><nav id="program-files" class="programFiles" aria-label="Tour PDFs"><a href="../Daily-Briefing-5-11-Jan-2027.pdf" target="_blank" rel="noopener">Daily Briefing (PDF)</a><a href="#pdf" target="_blank" rel="noopener">Full Program (PDF)</a></nav><div id="details"></div></div>
 <nav id="quick-access" aria-label="Quick Access">
 <a href="#flights"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M21 3c-1.2-1.2-3.2.2-4 1L13 8 4 5 2 7l8 5-4 5-3-.5L2 18l4 1.5L7.5 23 9 22l-.5-3 5-4 5 7 2-2-3-9 3.5-4.5Q23 4 21 3Z"/></svg>Flights</a>
-<a href="#van-allocation"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M3 18H1V6q0-2 2-2h12q2 0 3 2l4 6 1 1v5h-2M8 18h8M1 12h21M8 5v7m6-7v7"/><circle cx="5.5" cy="18" r="2.3"/><circle cx="18.5" cy="18" r="2.3"/></svg>Van Allocation</a>
+<a href="#van-allocation"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M3 18H1V6q0-2 2-2h12q2 0 3 2l4 6 1 1v5h-2M8 18h8M1 12h21M8 5v7m6-7v7"/><circle cx="5.5" cy="18" r="2.3"/><circle cx="18.5" cy="18" r="2.3"/></svg>Van &amp; Room List</a>
 <a href="#hotels"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M2 5v15m20 0v-7a3 3 0 0 0-3-3h-8v6M2 16h20"/><circle cx="6.5" cy="11" r="2.4"/></svg>Hotels</a>
 <a href="#gallery"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 6"/></svg>Gallery</a>
 </nav>
@@ -160,20 +169,21 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <div class="flights" id="flights"><table><caption>Flight details</caption><thead><tr><th>Date</th><th>Flight</th><th>Route</th><th>Schedule</th></tr></thead><tbody></tbody></table>
 <p>Times are local to each airport. Check your latest e-ticket before travel.</p>
 </div>
-<div id="itinerary" class="block"><div class="bar"><h2>Day by day</h2><div class="planActions"><button data-plan="today" class="pill">Today’s Plan</button><button data-plan="tomorrow" class="pill">Tomorrow’s Plan</button></div></div>
-<p id="period"></p><nav class="dates" aria-label="Choose a day"></nav>
-<div role="status" id="planMessage" hidden></div><div id="brief" aria-live="polite"></div><div id="details"></div></div>
 <details id="hotels"><summary>Hotels, addresses &amp; maps</summary><a class="travelLink" href="#hotel-care">Check-in, accessibility &amp; checkout tips</a><div id="stays"></div></details>
 <details id="included"><summary>What’s included &amp; excluded</summary><div id="terms"></div></details>
 <p><a id="print-guide" href="#pdf" target="_blank" rel="noopener">Open full program (PDF)</a></p>
 <div class="block" id="transport"><small>Arrival &amp; transfers</small><h2>Transport</h2><a href="#pace" class="travelLink">Mountain roads, walking &amp; rest stops</a><div class="panel"><div id="transfer"></div>
 <section id="van-allocation" aria-labelledby="van-heading">
-<h3 id="van-heading">Van Allocation</h3>
-<p>5 vans · 38 travellers · 20 rooms · As of 28 December 2026</p>
+<h3 id="van-heading">Van &amp; Room List</h3>
+<p class="vanStats"><strong id="vanTotals">5 vans · 38 travellers · 20 rooms</strong> <span>As of <time id="vanDate" datetime="2026-12-28">28 December 2026</time></span></p>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="minivan" viewBox="0 0 44 28"><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22H2V7Q2 3 6 3H29Q32 3 34 7L38 14L41 16V22H38M30 22H14M3 14H38M12 4V14M22 4V14M29 4V14M39 18H41M22 17H25"/><circle cx="9.5" cy="22" r="3.5"/><circle cx="34" cy="22" r="3.5"/></g></symbol><symbol id="narrow" viewBox="0 0 26 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12V5Q4 2 7 2H19Q22 2 22 5V12M2 19H24V15L21 11H5L2 15ZM2 15H24M4 19V22M22 19V22"/><rect x="8" y="6" width="10" height="5" rx="1.5"/></g></symbol><symbol id="wide" viewBox="0 0 40 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12V5Q4 2 7 2H33Q36 2 36 5V12M2 19H38V15L35 11H5L2 15ZM2 15H38M4 19V22M36 19V22"/><rect x="7" y="6" width="12" height="5" rx="1.5"/><rect x="21" y="6" width="12" height="5" rx="1.5"/></g></symbol></defs></svg>
 <div id="vanRoster" hidden>
-<label for="vanSearch">Find your van and room by name</label>
-<input type="search" autocomplete="off" spellcheck="false" id="vanSearch" placeholder="Enter a name">
+<form id="vanLookup" role="search" aria-label="Traveller search">
+<label for="vanSearch">Find your van and room</label>
+<div class="vanInput"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" autocomplete="off" autocorrect="off" enterkeyhint="search" spellcheck="false" id="vanSearch" placeholder="First or last name">
+<button type="button" id="clearVan" hidden>Clear</button></div>
+</form>
 <p role="status" id="vanResult"></p>
 <div id="vanGroups"></div>
 </div>
@@ -184,6 +194,7 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <nav aria-label="Trip guidelines topics" class="guidelineLinks">
 <a class="pill" href="#essentials">Travel Essentials</a>
 <a class="pill" href="#safety">Safety &amp; Assistance</a>
+<a class="pill" href="#care">Comfort &amp; Care</a><a class="pill" href="#faq">Travel FAQ</a>
 </nav>
 <div id="essentials"><h3>Travel Essentials</h3>
 <details><summary>Documents</summary><p>Keep your passport, e-ticket, travel insurance details and hotel address handy. Save a copy of your itinerary before you leave.</p><a href="#pdf" class="pill" target="_blank" rel="noopener">Full program (PDF)</a></details>
@@ -233,18 +244,28 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <img alt="">
 <div class="bar"><button type="button" id="photoPrev">Previous</button><output aria-live="polite"></output><button type="button" id="photoNext">Next</button></div>
 </dialog>
+<dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
+<div class="lyricsBar"><strong>Song Lyrics</strong><button type="button" aria-label="Decrease lyrics text size" id="lyricsLess">A−</button><button type="button" aria-label="Increase lyrics text size" id="lyricsMore">A+</button><button type="button" id="lyricsClose" autofocus>Close</button></div>
+<div class="lyricsBody" tabindex="0"><h2 id="lyricsTitle">Wings Above the Northern Hills</h2>
+<p>From Singapore we lift our eyes<br>To mountains dressed in morning light<br>Chieng Mai wakes beneath the sky<br>Chieng Rai shines where rivers wind<br>In every flower, every view<br>We see the world made new by You<br>Across the valleys, green and wide<br>Your goodness walks on every side</p>
+<p>Thank God for the journey<br>Thank God for the grace<br>Thank God for the beauty<br>We will see in this place<br>With thankful hearts together<br>In faith and joy we sing<br>Forty Thirty-One Ministry<br>Rising on eagle’s wings</p>
+<p>By Mekong River, calm and wide<br>At Doi Toong where the flowers bloom<br>May Fah Luang in colors bright<br>Tea hills rolling in soft sunlight<br>Mae Sa-long and Doi Ang-khang high<br>Cherry blossoms praise the sky<br>Doi In-ta-non, clear and strong<br>Leads our grateful hearts in song</p>
+<p>Thank God for the journey<br>Thank God for the grace<br>Thank God for the beauty<br>We will see in this place<br>With thankful hearts together<br>In faith and joy we sing<br>Forty Thirty-One Ministry<br>Rising on eagle’s wings<br>Lovely Group from Singapore<br>Welcome hearts are at the door<br>With Asian Plus Travel by your side<br>May beautiful memories forever shine</p>
+</div></dialog>
 <dialog id="deck" aria-label="Tour slides"><img id="slide" alt="Tour presentation"><div class="bar"><button id="deckFirst">First slide</button><button id="prev">Previous</button><output aria-live="polite"></output><button id="next">Next</button><button onclick="this.closest('dialog').close()">Close</button></div><p>For the daily schedule, please follow the <a style="text-decoration:underline" href="#pdf" target="_blank" rel="noopener">full program (PDF)</a>.</p></dialog>
+<nav class="tripEnd"><a href="#about">About Asian Plus Travel</a><a href="../">All trips</a></nav>
 <footer id="contact" class="footer wrap"><div class="footer-top"><a href="https://www.asianplustravel.com/" target="_blank" rel="noopener" class="brand"><img src="../apt-logo-offwhite.svg" alt="Asian Plus Travel Thailand" loading="lazy" width="720" height="240"></a><p><strong>Asian Plus Travel Thailand</strong><br>Asian Plus Travel and Service Co., Ltd.<br>259/208 Mahidol Road, Chang Klan,<br>Muang, Chiang Mai 50100, Thailand<br><br>License No.: 21/00808<br>Tax ID: 0505568025440</p><div class="footer-social"><h3>Connect With Us</h3><a href="https://www.asianplustravel.com/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">www.asianplustravel.com</a><a href="https://wa.me/message/EOUIMMHVPNECG1" target="_blank" rel="noopener noreferrer" class="footer-whatsapp"><span class="icon-whatsapp" aria-hidden="true"></span>WhatsApp +66 98 909 8262</a><div class="social-icons"><a href="https://www.facebook.com/AsianPlusTravel" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><span class="icon-facebook" aria-hidden="true"></span></a><a href="https://www.youtube.com/@asianplustravelservice" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><span class="icon-youtube-play" aria-hidden="true"></span></a></div></div></div><div class="footer-bottom"><span>&copy; <span id="year">2026</span> Asian Plus Travel Thailand. All rights reserved.</span><a href="#">Back to top</a></div></footer>
 </div><div id="tripTools" role="group" aria-label="Travel tools">
 <button id="smaller" aria-label="Decrease text size">A−</button><button id="larger" aria-label="Increase text size">A+</button>
 <button id="offlineOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Offline</span></button>
-<output id="scaleFeedback" aria-live="polite" hidden></output>
+<a id="teamChat" href="https://wa.me/message/EOUIMMHVPNECG1" target="_blank" rel="noopener">WhatsApp</a><output id="scaleFeedback" aria-live="polite" hidden></output>
 </div>
 <dialog class="toolSheet" id="offlineSheet" aria-labelledby="offlineTitle">
 <div class="sheetTitle"><h2 id="offlineTitle">Offline guide</h2><button autofocus>Close</button></div>
 <p id="offlineNote" role="status"></p>
 <button id="saveTrip" type="button">Save for offline use</button>
-<a href="#pdf" id="offlinePdf" download>Download program PDF</a>
+<a href="#pdf" id="offlinePdf" download>Download full program PDF</a>
+<a href="../Daily-Briefing-5-11-Jan-2027.pdf" download>Download daily briefing PDF</a>
 <details id="pinGuide">
 <summary><img src="sakura-180.png" width="38" height="38" alt="">Add to Home Screen</summary>
 <p><strong>iPhone · Safari</strong><br>Tap Share, choose Add to Home Screen, then tap Add.</p>
@@ -252,15 +273,15 @@ footer.footer{display:block;background:#85061a;color:#e8e7e2;padding:64px max(6%
 <p>Open the blossom icon while online. Tap Offline and save the guide there before travelling.</p>
 </details>
 <details><summary>What works offline?</summary>
-<p><strong>Saved on this device</strong><br>Daily plans, flights, hotel details and photos, travel advice and the full program PDF.</p>
+<p><strong>Saved on this device</strong><br>Daily plans, flights, hotel details and photos, travel advice and both program PDFs.</p>
 <p><strong>Internet needed</strong><br>Van and room assignments, YouTube, tour slides, maps, shared albums, WhatsApp and external websites.</p>
 <p>Reopen this link in the same browser. Clearing browser data removes your copy.</p>
 </details>
 </dialog>
 
-<script defer src="../trip-data.js?v=footerWA1"></script>
-<script defer src="../program.js?v=nhMobile2"></script>
-<script defer src="../guide.js?v=footerWA1"></script>
+<script defer src="../trip-data.js?v=nh31d"></script>
+<script defer src="../program.js?v=nh31d"></script>
+<script defer src="../guide.js?v=nh31d"></script>
 <script defer src="../slides.js?v=nhBloom3"></script>
-<script defer src="../navigation.js?v=mobile1"></script>
-<script defer src="../tools.js?v=footerWA1"></script></body></html>
+<script defer src="../navigation.js?v=nh31d"></script>
+<script defer src="../tools.js?v=nh31d"></script></body></html>
