@@ -45,9 +45,9 @@
   packed()
 
  const continuing=new URLSearchParams(location.search).get('from')==='highlands'
- const events=days.map((d,i)=>[14+i,d.time,i===0?'Scoot TR676 · Meet the team after customs at Chiang Mai Airport.':d.title+' · Confirm the departure point with your guide.'])
+ const events=days.map((d,i)=>[14+i,d.time,i===0?'Scoot TR696 · Meet the team after customs at Chiang Mai Airport.':d.title+' · Confirm the departure point with your guide.'])
  if(continuing)events[0]=[14,'08:00','Follow Day 5 of Northern Highlands Discovery from Doi Tung. Confirm your meeting time with your guide.']
- events.push([21,'16:40','Scoot TR681 · Chiang Mai to Singapore'])
+ events.push([21,'16:40','Scoot TR699 · Chiang Mai to Singapore'])
  function refresh(){
   const date=new Date(Date.now()+7*3600000).toISOString().slice(0,10)
   const day=Math.floor((Date.parse(date)-Date.parse('2027-01-14'))/86400000)
@@ -59,7 +59,7 @@
   const event=events.find(([d,time])=>Date.now()<Date.parse('2027-01-'+d+'T'+time+':00+07:00'))
   by('departureTime').previousElementSibling.textContent=event===events[0]&&!continuing?'Arrival · Chiang Mai time':event?'Next departure · Thailand time':'Singapore time'
   by('departureTime').textContent=event?event[0]+' Jan · '+event[1]:'21 Jan · 20:55'
-  by('meet').textContent=event?event[2]:'Scoot TR681 · Arrival in Singapore.'
+  by('meet').textContent=event?event[2]:'Scoot TR699 · Arrival in Singapore.'
  }
  refresh()
  setInterval(refresh,30000)

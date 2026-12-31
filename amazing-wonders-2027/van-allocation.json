@@ -1,0 +1,195 @@
+[
+  [
+    {
+      "type": "Double",
+      "guests": [
+        "ONG TECK CHIN"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "LEE LI ENG",
+        "LAI ALICE HOW KUEN"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "YEE SHUN MIN",
+        "YEE SIEW LIAN LILY NEE LING"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "YAP LAI CHOO",
+        "WONG CECILIA SUI LIN"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Twin",
+      "guests": [
+        "LIM LI ENG LINDA",
+        "LIM LI SUAN DIANA"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "NG FIFIEN LAY HONG",
+        "NG LAY KHIM JANE"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "ANG SOO TIONG",
+        "TAN BENG HA"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "KIANG TAY PENG",
+        "YANG MEI LING"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Double",
+      "guests": [
+        "LEE CHOY LIP",
+        "LEE ARLENE MARIA"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "TAN LI CHENG NEE LEE",
+        "NG KIM LIAN IRENE"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "YEO ELIZABETH GERALDINE GUAK CHOO",
+        "ONG PEARLY GEK HONG"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "ONG TECK CHYE",
+        "ONG HELEN NEE KHOO"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "SIN LEAN AUN NEE ONG BEE BEE"
+      ],
+      "mate": "CHEE YUN XUAN CHRYSTALLE · Van 5"
+    }
+  ],
+  [
+    {
+      "type": "Twin",
+      "guests": [
+        "QUAH SWEE KEE",
+        "QUAH SWEE BEE MARIAN"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "QUAH SIEW HOCK",
+        "CRESSWELL CATHARINE CRAWFORD"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "QUAH SWEE HOON JOAN",
+        "TAY HUEI LING DENISE"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "NG LAY CHENG",
+        "TEO SEOK HIANG"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Twin",
+      "guests": [
+        "CHEE YUN XUAN CHRYSTALLE"
+      ],
+      "mate": "SIN LEAN AUN NEE ONG BEE BEE · Van 3"
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "WONG LAI HENG",
+        "CHEE SONG SEAH"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "LIM GEK PENG",
+        "LOW SIAN JENG"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "CHIA LENIE",
+        "LAM JENNY SG"
+      ]
+    },
+    {
+      "type": "Double",
+      "guests": [
+        "GOH CHONG BENG",
+        "LAM PEY KIAN"
+      ]
+    }
+  ],
+  [
+    {
+      "type": "Twin",
+      "guests": [
+        "LIM SAI IMM",
+        "PEH WOON BIN"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "HENG PUAY KWANG",
+        "KOK FLORENCE KIEW KUAN"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "KANG POH GEK",
+        "KOW SOO LEE"
+      ]
+    },
+    {
+      "type": "Twin",
+      "guests": [
+        "CHENG SIEW FEN",
+        "CHENG SIEW FEI"
+      ]
+    }
+  ]
+]
